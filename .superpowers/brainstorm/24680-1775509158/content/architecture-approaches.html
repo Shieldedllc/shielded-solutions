@@ -1,0 +1,96 @@
+<h2>Architecture Approaches for Shielded Solutions</h2>
+<p class="subtitle">Three approaches balancing cost, complexity, and capability. Click to select your preference.</p>
+
+<div class="section">
+  <p style="color: #8b949e; font-size: 0.9rem; margin-bottom: 1.5rem;">
+    All approaches use: <strong>Next.js + Supabase (free tier) + Vercel (free tier) + Stripe (pay-per-use) + Cal.com (free)</strong><br>
+    Monthly cost at launch: <strong>$0/mo</strong> (only Stripe transaction fees when revenue flows)
+  </p>
+</div>
+
+<div class="options">
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>Monolith — Single Next.js App</h3>
+      <p><strong>Everything in one repo, one deployment.</strong> Marketing pages, customer portal, admin dashboard, document signing — all routes in a single Next.js app on Vercel.</p>
+      <div class="pros-cons" style="margin-top: 1rem;">
+        <div class="pros">
+          <h4>Pros</h4>
+          <ul>
+            <li>Simplest to build and deploy</li>
+            <li>One codebase, one Vercel project</li>
+            <li>Shared components and auth logic</li>
+            <li>Easiest for you to maintain long-term</li>
+            <li>Free hosting on single Vercel project</li>
+          </ul>
+        </div>
+        <div class="cons">
+          <h4>Cons</h4>
+          <ul>
+            <li>Marketing + portal tightly coupled</li>
+            <li>Deploy marketing changes = redeploy everything</li>
+            <li>Slightly larger bundle for public pages</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>Split — Marketing Site + Portal App</h3>
+      <p><strong>Two Next.js apps.</strong> Public marketing site (shielded.solutions) and a separate customer/admin portal (portal.shielded.solutions). Shared Supabase backend.</p>
+      <div class="pros-cons" style="margin-top: 1rem;">
+        <div class="pros">
+          <h4>Pros</h4>
+          <ul>
+            <li>Marketing site stays lightweight and fast</li>
+            <li>Portal can evolve independently</li>
+            <li>Clear separation of concerns</li>
+          </ul>
+        </div>
+        <div class="cons">
+          <h4>Cons</h4>
+          <ul>
+            <li>Two Vercel projects (both free tier works)</li>
+            <li>Shared components need a strategy (copy or package)</li>
+            <li>More deployment complexity</li>
+            <li>Harder for one person to maintain</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="c" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>Hybrid — Monolith with Route Groups</h3>
+      <p><strong>One app, but architecturally separated.</strong> Next.js route groups: <code>(marketing)</code>, <code>(portal)</code>, <code>(admin)</code>. Each group has its own layout, middleware, and loading behavior. Single deploy, clean boundaries.</p>
+      <div class="pros-cons" style="margin-top: 1rem;">
+        <div class="pros">
+          <h4>Pros</h4>
+          <ul>
+            <li>Clean separation without deployment overhead</li>
+            <li>Marketing pages tree-shake portal code</li>
+            <li>Single Vercel project, single domain</li>
+            <li>Route-level middleware for auth gating</li>
+            <li>Best of both worlds</li>
+          </ul>
+        </div>
+        <div class="cons">
+          <h4>Cons</h4>
+          <ul>
+            <li>Slightly more upfront file organization</li>
+            <li>Still one deploy for everything (minor)</li>
+          </ul>
+        </div>
+      </div>
+      <p style="margin-top: 0.75rem; padding: 0.5rem 0.75rem; background: rgba(56, 139, 253, 0.15); border-radius: 6px; font-size: 0.9rem;">
+        ⭐ <strong>Recommended</strong> — This is what your accessnarrative.com uses. Proven pattern, zero extra cost, clean code organization.
+      </p>
+    </div>
+  </div>
+</div>

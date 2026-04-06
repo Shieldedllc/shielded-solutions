@@ -1,0 +1,210 @@
+<h2>Data Model & Document Signing Flow</h2>
+<p class="subtitle">Core tables in Supabase and how documents move through the system</p>
+
+<div class="mockup">
+  <div class="mockup-header">Supabase Schema — Core Tables</div>
+  <div class="mockup-body" style="padding: 1.5rem;">
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+
+      <!-- Customers -->
+      <div style="border: 1px solid rgba(56,139,253,0.3); border-radius: 8px; padding: 1rem;">
+        <div style="font-size: 0.75rem; text-transform: uppercase; color: #58a6ff; letter-spacing: 0.05em; margin-bottom: 0.5rem;">customers</div>
+        <div style="font-family: monospace; font-size: 0.8rem; color: #c9d1d9; line-height: 1.6;">
+          id <span style="color: #8b949e;">uuid PK</span><br>
+          email <span style="color: #8b949e;">text unique</span><br>
+          name <span style="color: #8b949e;">text</span><br>
+          company <span style="color: #8b949e;">text nullable</span><br>
+          phone <span style="color: #8b949e;">text nullable</span><br>
+          address <span style="color: #8b949e;">text nullable</span><br>
+          stripe_customer_id <span style="color: #8b949e;">text nullable</span><br>
+          auth_user_id <span style="color: #8b949e;">uuid nullable FK → auth.users</span><br>
+          created_at <span style="color: #8b949e;">timestamptz</span>
+        </div>
+        <div style="margin-top: 0.5rem; font-size: 0.75rem; color: #8b949e;">
+          auth_user_id is NULL until customer creates an account
+        </div>
+      </div>
+
+      <!-- Invoices -->
+      <div style="border: 1px solid rgba(130,80,223,0.3); border-radius: 8px; padding: 1rem;">
+        <div style="font-size: 0.75rem; text-transform: uppercase; color: #8250df; letter-spacing: 0.05em; margin-bottom: 0.5rem;">invoices</div>
+        <div style="font-family: monospace; font-size: 0.8rem; color: #c9d1d9; line-height: 1.6;">
+          id <span style="color: #8b949e;">uuid PK</span><br>
+          customer_id <span style="color: #8b949e;">uuid FK → customers</span><br>
+          stripe_invoice_id <span style="color: #8b949e;">text</span><br>
+          amount <span style="color: #8b949e;">integer (cents)</span><br>
+          status <span style="color: #8b949e;">enum: draft|sent|paid|void</span><br>
+          description <span style="color: #8b949e;">text</span><br>
+          line_items <span style="color: #8b949e;">jsonb</span><br>
+          due_date <span style="color: #8b949e;">date</span><br>
+          paid_at <span style="color: #8b949e;">timestamptz nullable</span><br>
+          created_at <span style="color: #8b949e;">timestamptz</span>
+        </div>
+        <div style="margin-top: 0.5rem; font-size: 0.75rem; color: #8b949e;">
+          Synced from Stripe via webhooks
+        </div>
+      </div>
+
+      <!-- Documents -->
+      <div style="border: 1px solid rgba(63,185,80,0.3); border-radius: 8px; padding: 1rem;">
+        <div style="font-size: 0.75rem; text-transform: uppercase; color: #3fb950; letter-spacing: 0.05em; margin-bottom: 0.5rem;">documents</div>
+        <div style="font-family: monospace; font-size: 0.8rem; color: #c9d1d9; line-height: 1.6;">
+          id <span style="color: #8b949e;">uuid PK</span><br>
+          customer_id <span style="color: #8b949e;">uuid FK → customers</span><br>
+          type <span style="color: #8b949e;">enum: msa|installation|monitoring</span><br>
+          title <span style="color: #8b949e;">text</span><br>
+          source <span style="color: #8b949e;">enum: template|upload</span><br>
+          content_html <span style="color: #8b949e;">text nullable</span><br>
+          file_path <span style="color: #8b949e;">text nullable</span><br>
+          status <span style="color: #8b949e;">enum: draft|sent|viewed|signed</span><br>
+          access_token <span style="color: #8b949e;">text unique</span><br>
+          sent_at <span style="color: #8b949e;">timestamptz nullable</span><br>
+          signed_at <span style="color: #8b949e;">timestamptz nullable</span><br>
+          created_at <span style="color: #8b949e;">timestamptz</span>
+        </div>
+        <div style="margin-top: 0.5rem; font-size: 0.75rem; color: #8b949e;">
+          access_token powers the magic link (no-auth signing)
+        </div>
+      </div>
+
+      <!-- Signatures -->
+      <div style="border: 1px solid rgba(210,153,34,0.3); border-radius: 8px; padding: 1rem;">
+        <div style="font-size: 0.75rem; text-transform: uppercase; color: #d29922; letter-spacing: 0.05em; margin-bottom: 0.5rem;">signatures</div>
+        <div style="font-family: monospace; font-size: 0.8rem; color: #c9d1d9; line-height: 1.6;">
+          id <span style="color: #8b949e;">uuid PK</span><br>
+          document_id <span style="color: #8b949e;">uuid FK → documents</span><br>
+          signer_name <span style="color: #8b949e;">text</span><br>
+          signer_email <span style="color: #8b949e;">text</span><br>
+          signature_data <span style="color: #8b949e;">text (base64 canvas)</span><br>
+          ip_address <span style="color: #8b949e;">text</span><br>
+          user_agent <span style="color: #8b949e;">text</span><br>
+          signed_at <span style="color: #8b949e;">timestamptz</span>
+        </div>
+        <div style="margin-top: 0.5rem; font-size: 0.75rem; color: #8b949e;">
+          Captures forensic proof of signing
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Document Templates -->
+    <div style="border: 1px solid rgba(139,148,158,0.2); border-radius: 8px; padding: 1rem; margin-bottom: 1.5rem;">
+      <div style="font-size: 0.75rem; text-transform: uppercase; color: #8b949e; letter-spacing: 0.05em; margin-bottom: 0.5rem;">document_templates</div>
+      <div style="font-family: monospace; font-size: 0.8rem; color: #c9d1d9; line-height: 1.6;">
+        id <span style="color: #8b949e;">uuid PK</span> &nbsp;|&nbsp;
+        type <span style="color: #8b949e;">enum: msa|installation|monitoring</span> &nbsp;|&nbsp;
+        name <span style="color: #8b949e;">text</span> &nbsp;|&nbsp;
+        content_html <span style="color: #8b949e;">text (with {{placeholders}})</span> &nbsp;|&nbsp;
+        version <span style="color: #8b949e;">integer</span>
+      </div>
+      <div style="margin-top: 0.5rem; font-size: 0.75rem; color: #8b949e;">
+        Admin edits templates with placeholders like {{customer_name}}, {{address}}, {{system_type}}, {{monthly_rate}}
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Document Signing Flow -->
+<div class="section" style="margin-top: 2rem;">
+  <h3>Document Signing Flow</h3>
+  <p class="subtitle">Two paths — generated from template or uploaded PDF</p>
+
+  <div class="mockup">
+    <div class="mockup-header">Path 1: Template-Generated Document</div>
+    <div class="mockup-body" style="padding: 1.25rem;">
+      <div style="display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.8rem; color: #c9d1d9; flex-wrap: wrap;">
+        <div style="padding: 0.5rem 0.75rem; background: rgba(130,80,223,0.12); border-radius: 6px; border: 1px solid rgba(130,80,223,0.2); min-width: 120px;">
+          <div style="color: #8250df; font-size: 0.7rem; text-transform: uppercase; margin-bottom: 0.25rem;">1. Admin</div>
+          Selects template type<br>(MSA / Install / Monitor)
+        </div>
+        <span style="color: #8b949e; align-self: center;">→</span>
+        <div style="padding: 0.5rem 0.75rem; background: rgba(130,80,223,0.12); border-radius: 6px; border: 1px solid rgba(130,80,223,0.2); min-width: 120px;">
+          <div style="color: #8250df; font-size: 0.7rem; text-transform: uppercase; margin-bottom: 0.25rem;">2. System</div>
+          Fills {{placeholders}}<br>from customer record
+        </div>
+        <span style="color: #8b949e; align-self: center;">→</span>
+        <div style="padding: 0.5rem 0.75rem; background: rgba(130,80,223,0.12); border-radius: 6px; border: 1px solid rgba(130,80,223,0.2); min-width: 120px;">
+          <div style="color: #8250df; font-size: 0.7rem; text-transform: uppercase; margin-bottom: 0.25rem;">3. Admin</div>
+          Reviews & edits<br>if needed, clicks Send
+        </div>
+        <span style="color: #8b949e; align-self: center;">→</span>
+        <div style="padding: 0.5rem 0.75rem; background: rgba(210,153,34,0.12); border-radius: 6px; border: 1px solid rgba(210,153,34,0.2); min-width: 120px;">
+          <div style="color: #d29922; font-size: 0.7rem; text-transform: uppercase; margin-bottom: 0.25rem;">4. Email</div>
+          Resend delivers email<br>with unique token link
+        </div>
+        <span style="color: #8b949e; align-self: center;">→</span>
+        <div style="padding: 0.5rem 0.75rem; background: rgba(63,185,80,0.12); border-radius: 6px; border: 1px solid rgba(63,185,80,0.2); min-width: 120px;">
+          <div style="color: #3fb950; font-size: 0.7rem; text-transform: uppercase; margin-bottom: 0.25rem;">5. Customer</div>
+          Opens link, reads doc,<br>draws signature, submits
+        </div>
+        <span style="color: #8b949e; align-self: center;">→</span>
+        <div style="padding: 0.5rem 0.75rem; background: rgba(56,139,253,0.12); border-radius: 6px; border: 1px solid rgba(56,139,253,0.2); min-width: 120px;">
+          <div style="color: #58a6ff; font-size: 0.7rem; text-transform: uppercase; margin-bottom: 0.25rem;">6. System</div>
+          Stores signature + IP<br>+ timestamp. Notifies admin.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mockup" style="margin-top: 1rem;">
+    <div class="mockup-header">Path 2: Uploaded PDF</div>
+    <div class="mockup-body" style="padding: 1.25rem;">
+      <div style="display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.8rem; color: #c9d1d9; flex-wrap: wrap;">
+        <div style="padding: 0.5rem 0.75rem; background: rgba(130,80,223,0.12); border-radius: 6px; border: 1px solid rgba(130,80,223,0.2); min-width: 120px;">
+          <div style="color: #8250df; font-size: 0.7rem; text-transform: uppercase; margin-bottom: 0.25rem;">1. Admin</div>
+          Uploads PDF to<br>customer record
+        </div>
+        <span style="color: #8b949e; align-self: center;">→</span>
+        <div style="padding: 0.5rem 0.75rem; background: rgba(56,139,253,0.12); border-radius: 6px; border: 1px solid rgba(56,139,253,0.2); min-width: 120px;">
+          <div style="color: #58a6ff; font-size: 0.7rem; text-transform: uppercase; margin-bottom: 0.25rem;">2. System</div>
+          Stores in Supabase<br>Storage, generates token
+        </div>
+        <span style="color: #8b949e; align-self: center;">→</span>
+        <div style="padding: 0.5rem 0.75rem; background: rgba(210,153,34,0.12); border-radius: 6px; border: 1px solid rgba(210,153,34,0.2); min-width: 120px;">
+          <div style="color: #d29922; font-size: 0.7rem; text-transform: uppercase; margin-bottom: 0.25rem;">3. Email</div>
+          Same email flow<br>with token link
+        </div>
+        <span style="color: #8b949e; align-self: center;">→</span>
+        <div style="padding: 0.5rem 0.75rem; background: rgba(63,185,80,0.12); border-radius: 6px; border: 1px solid rgba(63,185,80,0.2); min-width: 120px;">
+          <div style="color: #3fb950; font-size: 0.7rem; text-transform: uppercase; margin-bottom: 0.25rem;">4. Customer</div>
+          Views PDF in browser,<br>signs below it
+        </div>
+        <span style="color: #8b949e; align-self: center;">→</span>
+        <div style="padding: 0.5rem 0.75rem; background: rgba(56,139,253,0.12); border-radius: 6px; border: 1px solid rgba(56,139,253,0.2); min-width: 120px;">
+          <div style="color: #58a6ff; font-size: 0.7rem; text-transform: uppercase; margin-bottom: 0.25rem;">5. System</div>
+          Same signature capture<br>+ audit trail
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Account Upgrade Flow -->
+<div class="section" style="margin-top: 2rem;">
+  <h3>Account Upgrade Path</h3>
+  <div style="border: 1px solid rgba(139,148,158,0.2); border-radius: 8px; padding: 1.25rem; background: rgba(139,148,158,0.03);">
+    <div style="display: flex; align-items: center; gap: 1rem; font-size: 0.85rem; color: #c9d1d9; flex-wrap: wrap;">
+      <div style="padding: 0.5rem 0.75rem; background: rgba(63,185,80,0.1); border-radius: 6px;">
+        Customer uses token link<br>to sign/pay (no account)
+      </div>
+      <span style="color: #8b949e;">→</span>
+      <div style="padding: 0.5rem 0.75rem; background: rgba(56,139,253,0.1); border-radius: 6px;">
+        Sees banner: "Want to see<br>all your invoices & docs?"
+      </div>
+      <span style="color: #8b949e;">→</span>
+      <div style="padding: 0.5rem 0.75rem; background: rgba(210,153,34,0.1); border-radius: 6px;">
+        Clicks → magic link sent<br>to their email
+      </div>
+      <span style="color: #8b949e;">→</span>
+      <div style="padding: 0.5rem 0.75rem; background: rgba(130,80,223,0.1); border-radius: 6px;">
+        Account created, auth_user_id<br>linked to customer record
+      </div>
+      <span style="color: #8b949e;">→</span>
+      <div style="padding: 0.5rem 0.75rem; background: rgba(63,185,80,0.1); border-radius: 6px;">
+        Full portal access:<br>all invoices, docs, history
+      </div>
+    </div>
+  </div>
+</div>

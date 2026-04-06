@@ -1,0 +1,145 @@
+<h2>System Architecture Overview</h2>
+<p class="subtitle">How the pieces connect — one app, five subsystems</p>
+
+<div class="mockup">
+  <div class="mockup-header">Shielded Solutions — System Architecture</div>
+  <div class="mockup-body" style="padding: 2rem;">
+
+    <!-- Tech Stack Bar -->
+    <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 2rem;">
+      <span style="padding: 0.25rem 0.75rem; background: rgba(56,139,253,0.15); border-radius: 4px; font-size: 0.8rem; color: #58a6ff;">Next.js 15</span>
+      <span style="padding: 0.25rem 0.75rem; background: rgba(63,185,80,0.15); border-radius: 4px; font-size: 0.8rem; color: #3fb950;">Supabase</span>
+      <span style="padding: 0.25rem 0.75rem; background: rgba(130,80,223,0.15); border-radius: 4px; font-size: 0.8rem; color: #8250df;">Stripe</span>
+      <span style="padding: 0.25rem 0.75rem; background: rgba(210,153,34,0.15); border-radius: 4px; font-size: 0.8rem; color: #d29922;">Vercel</span>
+      <span style="padding: 0.25rem 0.75rem; background: rgba(255,123,114,0.15); border-radius: 4px; font-size: 0.8rem; color: #ff7b72;">Cal.com</span>
+      <span style="padding: 0.25rem 0.75rem; background: rgba(139,148,158,0.15); border-radius: 4px; font-size: 0.8rem; color: #8b949e;">Resend</span>
+    </div>
+
+    <!-- Route Groups -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin-bottom: 2rem;">
+
+      <!-- Marketing -->
+      <div style="border: 1px solid rgba(56,139,253,0.3); border-radius: 8px; padding: 1rem;">
+        <div style="font-size: 0.7rem; text-transform: uppercase; color: #58a6ff; margin-bottom: 0.5rem; letter-spacing: 0.05em;">Route Group: (marketing)</div>
+        <h3 style="margin: 0 0 0.75rem 0; font-size: 1rem;">Public Website</h3>
+        <ul style="margin: 0; padding-left: 1.25rem; font-size: 0.85rem; color: #c9d1d9;">
+          <li>Homepage / hero</li>
+          <li>Services breakdown</li>
+          <li>About / team</li>
+          <li>Service area map</li>
+          <li>Reviews / testimonials</li>
+          <li>Contact form</li>
+          <li>Cal.com embed (booking)</li>
+        </ul>
+        <div style="margin-top: 0.75rem; padding: 0.4rem 0.6rem; background: rgba(56,139,253,0.1); border-radius: 4px; font-size: 0.75rem; color: #8b949e;">No auth required</div>
+      </div>
+
+      <!-- Portal -->
+      <div style="border: 1px solid rgba(63,185,80,0.3); border-radius: 8px; padding: 1rem;">
+        <div style="font-size: 0.7rem; text-transform: uppercase; color: #3fb950; margin-bottom: 0.5rem; letter-spacing: 0.05em;">Route Group: (portal)</div>
+        <h3 style="margin: 0 0 0.75rem 0; font-size: 1rem;">Customer Portal</h3>
+        <ul style="margin: 0; padding-left: 1.25rem; font-size: 0.85rem; color: #c9d1d9;">
+          <li>Dashboard overview</li>
+          <li>Invoice history</li>
+          <li>Pay invoice (Stripe)</li>
+          <li>Signed documents</li>
+          <li>Request consultation</li>
+          <li>Account settings</li>
+        </ul>
+        <div style="margin-top: 0.75rem; padding: 0.4rem 0.6rem; background: rgba(63,185,80,0.1); border-radius: 4px; font-size: 0.75rem; color: #8b949e;">Optional auth (magic link upgrade)</div>
+      </div>
+
+      <!-- Admin -->
+      <div style="border: 1px solid rgba(130,80,223,0.3); border-radius: 8px; padding: 1rem;">
+        <div style="font-size: 0.7rem; text-transform: uppercase; color: #8250df; margin-bottom: 0.5rem; letter-spacing: 0.05em;">Route Group: (admin)</div>
+        <h3 style="margin: 0 0 0.75rem 0; font-size: 1rem;">Admin Dashboard</h3>
+        <ul style="margin: 0; padding-left: 1.25rem; font-size: 0.85rem; color: #c9d1d9;">
+          <li>Customer management</li>
+          <li>Create / send invoices</li>
+          <li>Upload / generate documents</li>
+          <li>Send docs for signing</li>
+          <li>View signed agreements</li>
+          <li>Revenue overview</li>
+        </ul>
+        <div style="margin-top: 0.75rem; padding: 0.4rem 0.6rem; background: rgba(130,80,223,0.1); border-radius: 4px; font-size: 0.75rem; color: #8b949e;">Auth required (admin role)</div>
+      </div>
+    </div>
+
+    <!-- Shared Services Layer -->
+    <div style="border: 1px solid rgba(139,148,158,0.3); border-radius: 8px; padding: 1rem; margin-bottom: 1.5rem;">
+      <div style="font-size: 0.7rem; text-transform: uppercase; color: #8b949e; margin-bottom: 0.75rem; letter-spacing: 0.05em;">Shared Services (API Routes + Supabase)</div>
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem;">
+
+        <div style="text-align: center; padding: 0.75rem; background: rgba(56,139,253,0.08); border-radius: 6px;">
+          <div style="font-size: 0.85rem; font-weight: 600; color: #58a6ff;">Auth</div>
+          <div style="font-size: 0.75rem; color: #8b949e; margin-top: 0.25rem;">Supabase Auth<br>Magic links + password<br>Admin role gating</div>
+        </div>
+
+        <div style="text-align: center; padding: 0.75rem; background: rgba(130,80,223,0.08); border-radius: 6px;">
+          <div style="font-size: 0.85rem; font-weight: 600; color: #8250df;">Billing</div>
+          <div style="font-size: 0.75rem; color: #8b949e; margin-top: 0.25rem;">Stripe Invoicing<br>Payment links<br>Webhook sync</div>
+        </div>
+
+        <div style="text-align: center; padding: 0.75rem; background: rgba(63,185,80,0.08); border-radius: 6px;">
+          <div style="font-size: 0.85rem; font-weight: 600; color: #3fb950;">Documents</div>
+          <div style="font-size: 0.75rem; color: #8b949e; margin-top: 0.25rem;">Template generation<br>PDF upload<br>E-signature capture</div>
+        </div>
+
+        <div style="text-align: center; padding: 0.75rem; background: rgba(210,153,34,0.08); border-radius: 6px;">
+          <div style="font-size: 0.85rem; font-weight: 600; color: #d29922;">Email</div>
+          <div style="font-size: 0.75rem; color: #8b949e; margin-top: 0.25rem;">Resend (free tier)<br>Invoice notifications<br>Signing requests</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Data Flow -->
+    <div style="border: 1px solid rgba(139,148,158,0.2); border-radius: 8px; padding: 1rem; background: rgba(139,148,158,0.03);">
+      <div style="font-size: 0.7rem; text-transform: uppercase; color: #8b949e; margin-bottom: 0.5rem; letter-spacing: 0.05em;">Magic Link Flow (No-Account Access)</div>
+      <div style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; color: #c9d1d9; flex-wrap: wrap;">
+        <span style="padding: 0.3rem 0.6rem; background: rgba(130,80,223,0.15); border-radius: 4px;">Admin sends invoice/doc</span>
+        <span style="color: #8b949e;">→</span>
+        <span style="padding: 0.3rem 0.6rem; background: rgba(210,153,34,0.15); border-radius: 4px;">Resend delivers email with token link</span>
+        <span style="color: #8b949e;">→</span>
+        <span style="padding: 0.3rem 0.6rem; background: rgba(63,185,80,0.15); border-radius: 4px;">Customer views/signs/pays (no login)</span>
+        <span style="color: #8b949e;">→</span>
+        <span style="padding: 0.3rem 0.6rem; background: rgba(56,139,253,0.15); border-radius: 4px;">Optional: "Create account to see all your stuff"</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="section" style="margin-top: 1.5rem;">
+  <h3>Monthly Cost Breakdown</h3>
+  <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem;">
+    <tr style="border-bottom: 1px solid rgba(139,148,158,0.2);">
+      <td style="padding: 0.5rem 0; color: #c9d1d9;">Vercel (hosting)</td>
+      <td style="padding: 0.5rem 0; text-align: right; color: #3fb950;">$0</td>
+    </tr>
+    <tr style="border-bottom: 1px solid rgba(139,148,158,0.2);">
+      <td style="padding: 0.5rem 0; color: #c9d1d9;">Supabase (auth + database + storage)</td>
+      <td style="padding: 0.5rem 0; text-align: right; color: #3fb950;">$0</td>
+    </tr>
+    <tr style="border-bottom: 1px solid rgba(139,148,158,0.2);">
+      <td style="padding: 0.5rem 0; color: #c9d1d9;">Stripe (invoicing + payments)</td>
+      <td style="padding: 0.5rem 0; text-align: right; color: #d29922;">2.9% + $0.30/txn</td>
+    </tr>
+    <tr style="border-bottom: 1px solid rgba(139,148,158,0.2);">
+      <td style="padding: 0.5rem 0; color: #c9d1d9;">Cal.com (scheduling)</td>
+      <td style="padding: 0.5rem 0; text-align: right; color: #3fb950;">$0</td>
+    </tr>
+    <tr style="border-bottom: 1px solid rgba(139,148,158,0.2);">
+      <td style="padding: 0.5rem 0; color: #c9d1d9;">Resend (email — 3,000/mo free)</td>
+      <td style="padding: 0.5rem 0; text-align: right; color: #3fb950;">$0</td>
+    </tr>
+    <tr style="border-bottom: 1px solid rgba(139,148,158,0.2);">
+      <td style="padding: 0.5rem 0; color: #c9d1d9;">Domain (shielded.solutions — already owned)</td>
+      <td style="padding: 0.5rem 0; text-align: right; color: #3fb950;">$0</td>
+    </tr>
+    <tr>
+      <td style="padding: 0.75rem 0; color: #f0f6fc; font-weight: 600;">Total fixed monthly</td>
+      <td style="padding: 0.75rem 0; text-align: right; color: #3fb950; font-weight: 600; font-size: 1.1rem;">$0/mo</td>
+    </tr>
+  </table>
+</div>
