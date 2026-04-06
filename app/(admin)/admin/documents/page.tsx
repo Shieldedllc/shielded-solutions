@@ -182,7 +182,7 @@ export default function DocumentsPage() {
       <div className="mt-4">
         <DataTable
           columns={columns}
-          data={filtered as unknown as Record<string, unknown>[]}
+          data={filtered}
           emptyMessage="No documents found."
         />
       </div>

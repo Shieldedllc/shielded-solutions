@@ -1,6 +1,8 @@
 import { Header } from "@/components/ui/header";
 import { Footer } from "@/components/ui/footer";
 
+export const dynamic = "force-dynamic";
+
 export default function MarketingLayout({
   children,
 }: {

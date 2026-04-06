@@ -1,5 +1,7 @@
 import { Sidebar } from "@/components/admin/sidebar";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = {
   title: "Admin Dashboard",
 };

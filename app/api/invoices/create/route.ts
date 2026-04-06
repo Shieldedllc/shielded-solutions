@@ -77,8 +77,7 @@ export async function POST(request: Request) {
         customer: stripeCustomerId,
         invoice: stripeInvoice.id,
         description: item.description,
-        quantity: item.quantity,
-        unit_amount: item.unit_amount,
+        amount: item.quantity * item.unit_amount,
         currency: "usd",
       });
     }

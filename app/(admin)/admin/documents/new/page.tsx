@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import type {
@@ -18,6 +18,20 @@ const docTypes: { label: string; value: DocumentType }[] = [
 ];
 
 export default function NewDocumentPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex items-center justify-center py-20">
+          <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-500 border-t-transparent" />
+        </div>
+      }
+    >
+      <NewDocumentContent />
+    </Suspense>
+  );
+}
+
+function NewDocumentContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const supabase = createClient();

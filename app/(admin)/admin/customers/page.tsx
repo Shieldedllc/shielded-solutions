@@ -91,9 +91,9 @@ export default function CustomersPage() {
       <div className="mt-4">
         <DataTable
           columns={columns}
-          data={filtered as unknown as Record<string, unknown>[]}
+          data={filtered}
           onRowClick={(row) =>
-            router.push(`/admin/customers/${(row as unknown as CustomerRow).id}`)
+            router.push(`/admin/customers/${row.id}`)
           }
           emptyMessage="No customers found."
         />

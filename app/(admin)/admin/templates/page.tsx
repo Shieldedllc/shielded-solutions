@@ -74,10 +74,10 @@ export default function TemplatesPage() {
       <div className="mt-6">
         <DataTable
           columns={columns}
-          data={templates as unknown as Record<string, unknown>[]}
+          data={templates}
           onRowClick={(row) =>
             router.push(
-              `/admin/templates/${(row as unknown as DocumentTemplateRow).id}`
+              `/admin/templates/${row.id}`
             )
           }
           emptyMessage="No templates found."

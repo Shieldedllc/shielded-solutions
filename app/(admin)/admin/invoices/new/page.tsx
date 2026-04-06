@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { formatCurrency } from "@/lib/utils";
@@ -13,6 +13,20 @@ function emptyLineItem(): LineItem {
 }
 
 export default function NewInvoicePage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex items-center justify-center py-20">
+          <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-500 border-t-transparent" />
+        </div>
+      }
+    >
+      <NewInvoiceContent />
+    </Suspense>
+  );
+}
+
+function NewInvoiceContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const supabase = createClient();

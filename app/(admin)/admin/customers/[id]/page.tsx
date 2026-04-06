@@ -237,7 +237,7 @@ export default function CustomerDetailPage() {
         <div className="mt-4">
           <DataTable
             columns={invoiceColumns}
-            data={invoices as unknown as Record<string, unknown>[]}
+            data={invoices}
             emptyMessage="No invoices for this customer."
           />
         </div>
@@ -250,7 +250,7 @@ export default function CustomerDetailPage() {
         <div className="mt-4">
           <DataTable
             columns={documentColumns}
-            data={documents as unknown as Record<string, unknown>[]}
+            data={documents}
             emptyMessage="No documents for this customer."
           />
         </div>

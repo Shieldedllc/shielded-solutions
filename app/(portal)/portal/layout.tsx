@@ -11,6 +11,8 @@ const navLinks = [
   { label: "Settings", href: "/portal/settings", icon: Settings },
 ];
 
+export const dynamic = "force-dynamic";
+
 export const metadata = {
   title: "Customer Portal",
 };
