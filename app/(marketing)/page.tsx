@@ -68,24 +68,21 @@ const services = [
 
 const testimonials = [
   {
-    name: "Karen Mitchell",
-    company: "Mitchell & Associates Law Firm",
+    name: "Laurie M.",
     quote:
-      "After our old system failed during a break-in attempt, we called Shielded Solutions. They had a new intrusion and access control system installed within the week. We finally feel secure in our own building again.",
+      "Matthew is very knowledgeable and knows how to get the project done. He has worked with us to install security cameras, and computer networking. I would not hesitate to recommend him.",
     rating: 5 as const,
   },
   {
-    name: "Tom Petrelli",
-    company: "Petrelli Manufacturing",
+    name: "Dean Storm",
     quote:
-      "David and his team wired our 40,000 sq ft facility with cameras and fire detection. The install was clean, on schedule, and their monitoring setup gives us full visibility from a single dashboard.",
+      "The level of service we received far exceeded the cost, making it a true value investment for our company. We absolutely recommend Shielded LLC and Matthew's service due to his technical expertise, customer-first attitude, and reliability.",
     rating: 5 as const,
   },
   {
-    name: "Sarah Nguyen",
-    company: "Homeowner, Chester County",
+    name: "Sandy Compton",
     quote:
-      "We needed a security upgrade but had no idea where to start. The free assessment was incredibly thorough. They explained every option without any pressure, and the system they recommended fit our budget perfectly.",
+      "All handled quickly. I am very pleased with the service I have gotten. I highly recommend them and have to my family and friends.",
     rating: 5 as const,
   },
 ];

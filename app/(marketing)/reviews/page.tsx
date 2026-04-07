@@ -12,59 +12,27 @@ export const metadata: Metadata = {
 
 const reviews = [
   {
-    name: "Karen Mitchell",
-    company: "Mitchell & Associates Law Firm",
+    name: "Laurie M.",
     quote:
-      "After our old system failed during a break-in attempt, we called Shielded Solutions. They had a new intrusion and access control system installed within the week. We finally feel secure in our own building again.",
+      "Matthew is very knowledgeable and knows how to get the project done. He has worked with us to install security cameras, and computer networking. I would not hesitate to recommend him.",
     rating: 5 as const,
   },
   {
-    name: "Jim Reeder",
-    company: "Homeowner, Allentown",
+    name: "Sandy Compton",
     quote:
-      "We had been putting off a security system for years because the quotes from big-name companies always felt overpriced. David walked our property, gave us an honest assessment, and the system he recommended was half the cost we expected. Outstanding work.",
+      "Project got done. Numerous calls for assistance with security issues. All handled quickly. Also I was helped with replacing old computer with a new laptop and printer. I am very pleased with the service I have gotten. They will be handling security issues here in a few months. I highly recommend them and have to my family and friends.",
     rating: 5 as const,
   },
   {
-    name: "Maria Santos",
-    company: "Santos Family Restaurant",
+    name: "Dean Storm",
     quote:
-      "The camera system they installed gives us crystal clear footage and I can check every angle from my phone. We caught a dine-and-dash on video the first week. Already paid for itself.",
+      "The level of service we received far exceeded the cost, making it a true value investment for our company. We absolutely recommend Shielded LLC and Matthew's service due to his technical expertise, customer-first attitude, and reliability.",
     rating: 5 as const,
   },
   {
-    name: "Brian Kessler",
-    company: "Kessler Warehousing & Logistics",
+    name: "Carolyn Franklin",
     quote:
-      "We needed cameras, access control, and fire detection across a 60,000 square foot warehouse. Matt and David handled the entire project from network cabling to final programming. Zero downtime, zero surprises on the invoice.",
-    rating: 5 as const,
-  },
-  {
-    name: "Patricia Young",
-    company: "Young Professional Plaza",
-    quote:
-      "Managing access for five different tenants used to be a nightmare of lost keys and copied fobs. Shielded Solutions set up a cloud-based system where I can manage every door from one dashboard. Tenants love it, and I save hours every month.",
-    rating: 5 as const,
-  },
-  {
-    name: "Derek Hoffman",
-    company: "Hoffman Retail Group",
-    quote:
-      "We have had security vendors before who install and vanish. These guys actually pick up the phone. When we needed to add two cameras to cover a new stockroom, they were out the next day. That kind of responsiveness is rare.",
-    rating: 4 as const,
-  },
-  {
-    name: "Dr. Angela Rivera",
-    company: "Lehigh Valley Family Medicine",
-    quote:
-      "HIPAA compliance means we take physical security as seriously as digital security. Shielded Solutions installed access-controlled doors to our records room and server closet. The audit trail alone gives us peace of mind during compliance reviews.",
-    rating: 5 as const,
-  },
-  {
-    name: "Marcus Webb",
-    company: "Cedarbrook Apartment Complex",
-    quote:
-      "We upgraded 24 entry points across four buildings with key card access. Residents get mobile credentials on their phones, and we can revoke access for move-outs instantly. The install was well-organized and the residents barely noticed the work happening.",
+      "Matthew is friendly, listens well and helps us be kind to ourselves over our operator errors. We pay him even when not given a bill (our choice) because of all these personal and professional reasons.",
     rating: 5 as const,
   },
 ];
