@@ -94,8 +94,8 @@ const jsonLd = {
   description:
     "Licensed security professionals providing fire alarm, intrusion detection, access control, surveillance, networking, and communication systems for homes and businesses in Pennsylvania.",
   url: "https://www.shieldedsolutions.com",
-  telephone: "+11234567890",
-  email: "info@shieldedsolutions.com",
+  telephone: "+18778775692",
+  email: "customerservice@shielded.solutions",
   areaServed: {
     "@type": "State",
     name: "Pennsylvania",
@@ -146,7 +146,7 @@ export default function HomePage() {
             Licensed &amp; Insured Security Professionals
           </span>
           <h1 className="mt-6 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl md:text-6xl">
-            Protecting What Matters Most
+            Be Secure in All Things
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-gray-300">
             Complete security solutions for Pennsylvania homes and businesses.

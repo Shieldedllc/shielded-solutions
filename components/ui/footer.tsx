@@ -81,17 +81,17 @@ export function Footer() {
             <ul className="space-y-3">
               <li className="flex items-center gap-2 text-sm text-gray-400">
                 <Phone className="h-4 w-4 shrink-0 text-brand-400" />
-                <a href="tel:+1234567890" className="hover:text-white">
-                  (123) 456-7890
+                <a href="tel:+18778775692" className="hover:text-white">
+                  (877) 877-5692
                 </a>
               </li>
               <li className="flex items-center gap-2 text-sm text-gray-400">
                 <Mail className="h-4 w-4 shrink-0 text-brand-400" />
                 <a
-                  href="mailto:info@shieldedsolutions.com"
+                  href="mailto:customerservice@shielded.solutions"
                   className="hover:text-white"
                 >
-                  info@shieldedsolutions.com
+                  customerservice@shielded.solutions
                 </a>
               </li>
               <li className="flex items-start gap-2 text-sm text-gray-400">

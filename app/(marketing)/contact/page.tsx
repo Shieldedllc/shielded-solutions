@@ -51,10 +51,10 @@ export default function ContactPage() {
                 <div>
                   <p className="font-semibold text-charcoal">Phone</p>
                   <a
-                    href="tel:+11234567890"
+                    href="tel:+18778775692"
                     className="text-gray-600 hover:text-brand-500"
                   >
-                    (123) 456-7890
+                    (877) 877-5692
                   </a>
                 </div>
               </div>
@@ -66,10 +66,10 @@ export default function ContactPage() {
                 <div>
                   <p className="font-semibold text-charcoal">Email</p>
                   <a
-                    href="mailto:info@shieldedsolutions.com"
+                    href="mailto:customerservice@shielded.solutions"
                     className="text-gray-600 hover:text-brand-500"
                   >
-                    info@shieldedsolutions.com
+                    customerservice@shielded.solutions
                   </a>
                 </div>
               </div>
