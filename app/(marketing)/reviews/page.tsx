@@ -73,9 +73,6 @@ export default function ReviewsPage() {
           <p className="mt-3 text-3xl font-bold text-charcoal">
             {overallRating} out of 5
           </p>
-          <p className="mt-1 text-gray-600">
-            Based on {reviews.length} customer reviews
-          </p>
         </div>
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-2">

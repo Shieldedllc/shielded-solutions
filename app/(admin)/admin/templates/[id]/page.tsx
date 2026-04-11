@@ -1,24 +1,161 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import type { DocumentTemplateRow, DocumentType } from "@/types/database";
-import { ArrowLeft, Save } from "lucide-react";
+import { ArrowLeft, Plus, Save } from "lucide-react";
 import Link from "next/link";
+import {
+  TemplateEditor,
+  type TemplateEditorHandle,
+} from "@/components/admin/template-editor";
+import {
+  renderSignedGridHtml,
+  substituteSignatureGrid,
+} from "@/lib/signing/legal-doc";
 
-const placeholders = [
-  "{{customer_name}}",
-  "{{customer_email}}",
-  "{{customer_company}}",
-  "{{customer_phone}}",
-  "{{customer_address}}",
-  "{{date}}",
+// Placeholders the admin can insert via the sidebar. These mirror the set
+// the new-document form knows how to auto-fill or ask for.
+const PLACEHOLDER_CATALOG: {
+  name: string;
+  label: string;
+  description: string;
+  autoFill: boolean;
+}[] = [
+  {
+    name: "customer_name",
+    label: "Customer Name",
+    description: "Full name of the customer",
+    autoFill: true,
+  },
+  {
+    name: "customer_company",
+    label: "Customer Company",
+    description: "Customer's business or organization name",
+    autoFill: true,
+  },
+  {
+    name: "customer_address",
+    label: "Customer Address",
+    description: "Street address on file",
+    autoFill: true,
+  },
+  {
+    name: "customer_email",
+    label: "Customer Email",
+    description: "Email on file",
+    autoFill: true,
+  },
+  {
+    name: "customer_phone",
+    label: "Customer Phone",
+    description: "Phone number on file",
+    autoFill: true,
+  },
+  {
+    name: "date",
+    label: "Today's Date",
+    description: "Date the document is generated",
+    autoFill: true,
+  },
+  {
+    name: "effective_date",
+    label: "Effective Date",
+    description: "Deal-specific: set at document creation time",
+    autoFill: false,
+  },
+  {
+    name: "system_type",
+    label: "System Type",
+    description: "e.g. access control, surveillance, networking",
+    autoFill: false,
+  },
+  {
+    name: "warranty_period",
+    label: "Warranty Period",
+    description: "e.g. 12 months, 2 years",
+    autoFill: false,
+  },
+  {
+    name: "installation_date",
+    label: "Installation Date",
+    description: "Scheduled install start date",
+    autoFill: false,
+  },
+  {
+    name: "equipment_list",
+    label: "Equipment List",
+    description: "Itemized equipment being installed",
+    autoFill: false,
+  },
+  {
+    name: "monthly_rate",
+    label: "Monthly Rate",
+    description: "For monitoring agreements",
+    autoFill: false,
+  },
+  {
+    name: "payment_terms",
+    label: "Payment Terms",
+    description: "Net terms, deposit, overdue handling",
+    autoFill: false,
+  },
 ];
+
+// Mock customer data used to render the live preview so Matt can see what
+// the template will look like once it's filled in for a real customer.
+const MOCK_SUBSTITUTIONS: Record<string, string> = {
+  customer_name: "Ava Rosenfeld",
+  customer_company: "Rosenfeld Family Dentistry",
+  customer_address: "128 Market St, Allentown, PA 18101",
+  customer_email: "ava@rosenfelddental.com",
+  customer_phone: "(610) 555-0188",
+  date: new Date().toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  }),
+  effective_date: new Date().toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  }),
+  system_type: "access control, surveillance, and networking",
+  warranty_period: "12 months",
+  installation_date: new Date(
+    Date.now() + 7 * 24 * 60 * 60 * 1000
+  ).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  }),
+  equipment_list:
+    "Hikvision 8-channel NVR (1)<br />4MP dome cameras (6)<br />CAT6 cabling and termination",
+  monthly_rate: "$125.00",
+  payment_terms:
+    "Client agrees to pay all invoices within thirty (30) days of the invoice date. Overdue balances will accrue interest at a rate of 1.5% per month. Provider reserves the right to suspend services if payment is more than sixty (60) days past due.",
+};
+
+function renderPreview(templateHtml: string): string {
+  // Substitute mock values for every {{placeholder}} except signature_grid.
+  let html = templateHtml;
+  for (const [key, value] of Object.entries(MOCK_SUBSTITUTIONS)) {
+    html = html.replace(new RegExp(`\\{\\{${key}\\}\\}`, "g"), value);
+  }
+  // Render the signature grid as an empty (awaiting) state for the preview.
+  const grid = renderSignedGridHtml({
+    provider: null,
+    client: null,
+    clientLabel: MOCK_SUBSTITUTIONS.customer_company,
+  });
+  return substituteSignatureGrid(html, grid);
+}
 
 export default function TemplateEditorPage() {
   const { id } = useParams<{ id: string }>();
   const supabase = createClient();
+  const editorRef = useRef<TemplateEditorHandle>(null);
 
   const [template, setTemplate] = useState<DocumentTemplateRow | null>(null);
   const [html, setHtml] = useState("");
@@ -46,7 +183,10 @@ export default function TemplateEditorPage() {
       setLoading(false);
     }
     load();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
+
+  const previewHtml = useMemo(() => renderPreview(html), [html]);
 
   async function handleSave() {
     if (!template) return;
@@ -66,6 +206,10 @@ export default function TemplateEditorPage() {
     setSaving(false);
     setSaved(true);
     setTimeout(() => setSaved(false), 3000);
+  }
+
+  function insertPlaceholder(name: string) {
+    editorRef.current?.insertPlaceholder(name);
   }
 
   if (loading) {
@@ -96,9 +240,7 @@ export default function TemplateEditorPage() {
 
       <div className="mt-4 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <h1 className="text-2xl font-bold text-charcoal">
-            {template.name}
-          </h1>
+          <h1 className="text-2xl font-bold text-charcoal">{template.name}</h1>
           <span
             className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium uppercase ${typeStyles[template.type]}`}
           >
@@ -116,51 +258,72 @@ export default function TemplateEditorPage() {
         </button>
       </div>
 
-      <div className="mt-8 grid grid-cols-3 gap-6">
-        <div className="col-span-2 space-y-4">
-          <div>
-            <label className="mb-1.5 block text-sm font-medium text-charcoal">
-              Template HTML
-            </label>
-            <textarea
-              value={html}
-              onChange={(e) => setHtml(e.target.value)}
-              rows={28}
-              className="w-full rounded-lg border border-gray-200 px-4 py-3 font-mono text-sm outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500"
-            />
-          </div>
+      <p className="mt-2 max-w-3xl text-sm text-gray-500">
+        Edit the wording below. Blue pills are placeholders — they&apos;ll be
+        filled in with real customer data when you create a document. The live
+        preview on the right shows the template with mock customer data.
+      </p>
 
-          <div>
-            <label className="mb-1.5 block text-sm font-medium text-charcoal">
-              Preview
-            </label>
+      <div className="mt-6 grid grid-cols-12 gap-6">
+        {/* Editor */}
+        <div className="col-span-7">
+          <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-gray-500">
+            Template
+          </div>
+          <TemplateEditor
+            ref={editorRef}
+            initialHtml={template.content_html}
+            onChange={setHtml}
+          />
+        </div>
+
+        {/* Live preview */}
+        <div className="col-span-5">
+          <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-gray-500">
+            Preview with mock data
+          </div>
+          <div className="sticky top-8">
             <div
-              className="rounded-lg border border-gray-200 bg-white p-6"
-              dangerouslySetInnerHTML={{ __html: html }}
+              className="doc-prose max-h-[calc(100vh-8rem)] overflow-auto rounded-xl border border-gray-200 bg-white p-6"
+              dangerouslySetInnerHTML={{ __html: previewHtml }}
             />
           </div>
         </div>
+      </div>
 
-        <div>
-          <div className="sticky top-8 rounded-xl border border-gray-200 bg-gray-50 p-5">
-            <h3 className="text-sm font-semibold text-charcoal">
-              Available Placeholders
-            </h3>
-            <p className="mt-1 text-xs text-gray-500">
-              Use these in your template HTML. They will be replaced with
-              customer data when generating a document.
-            </p>
-            <div className="mt-4 space-y-2">
-              {placeholders.map((p) => (
-                <div
-                  key={p}
-                  className="rounded-md bg-white px-3 py-2 font-mono text-xs text-brand-600 shadow-sm"
-                >
-                  {p}
+      {/* Placeholder catalog */}
+      <div className="mt-8">
+        <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-gray-500">
+          Available placeholders — click to insert
+        </div>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {PLACEHOLDER_CATALOG.map((p) => (
+            <button
+              key={p.name}
+              type="button"
+              onClick={() => insertPlaceholder(p.name)}
+              className="group flex items-start justify-between gap-3 rounded-lg border border-gray-200 bg-white px-4 py-3 text-left transition-colors hover:border-brand-300 hover:bg-brand-50/40"
+            >
+              <div>
+                <div className="flex items-center gap-2">
+                  <span className="text-sm font-semibold text-charcoal">
+                    {p.label}
+                  </span>
+                  <span
+                    className={`inline-flex rounded-full px-2 py-0.5 text-[10px] font-medium uppercase ${
+                      p.autoFill
+                        ? "bg-green-50 text-green-700"
+                        : "bg-amber-50 text-amber-700"
+                    }`}
+                  >
+                    {p.autoFill ? "Auto-filled" : "Per document"}
+                  </span>
                 </div>
-              ))}
-            </div>
-          </div>
+                <p className="mt-0.5 text-xs text-gray-500">{p.description}</p>
+              </div>
+              <Plus className="h-4 w-4 shrink-0 text-gray-300 group-hover:text-brand-500" />
+            </button>
+          ))}
         </div>
       </div>
     </div>

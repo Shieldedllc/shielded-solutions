@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { DataTable } from "@/components/admin/data-table";
 import { formatDate } from "@/lib/utils";
@@ -22,6 +23,7 @@ const statusFilters: { label: string; value: DocumentStatus | "all" }[] = [
   { label: "Draft", value: "draft" },
   { label: "Sent", value: "sent" },
   { label: "Viewed", value: "viewed" },
+  { label: "Partially Signed", value: "partially_signed" },
   { label: "Signed", value: "signed" },
 ];
 
@@ -39,6 +41,7 @@ export default function DocumentsPage() {
   );
   const [typeFilter, setTypeFilter] = useState<DocumentType | "all">("all");
   const [loading, setLoading] = useState(true);
+  const router = useRouter();
   const supabase = createClient();
 
   useEffect(() => {
@@ -69,7 +72,16 @@ export default function DocumentsPage() {
     draft: "bg-gray-100 text-gray-600",
     sent: "bg-blue-100 text-blue-700",
     viewed: "bg-yellow-100 text-yellow-700",
+    partially_signed: "bg-amber-100 text-amber-700",
     signed: "bg-green-100 text-green-700",
+  };
+
+  const statusLabels: Record<DocumentStatus, string> = {
+    draft: "Draft",
+    sent: "Sent",
+    viewed: "Viewed",
+    partially_signed: "Partially Signed",
+    signed: "Signed",
   };
 
   const columns = [
@@ -95,9 +107,9 @@ export default function DocumentsPage() {
       label: "Status",
       render: (row: DocWithCustomer) => (
         <span
-          className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium capitalize ${statusStyles[row.status]}`}
+          className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium ${statusStyles[row.status]}`}
         >
-          {row.status}
+          {statusLabels[row.status]}
         </span>
       ),
     },
@@ -183,6 +195,7 @@ export default function DocumentsPage() {
         <DataTable
           columns={columns}
           data={filtered}
+          onRowClick={(row) => router.push(`/admin/documents/${row.id}`)}
           emptyMessage="No documents found."
         />
       </div>

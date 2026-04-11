@@ -18,7 +18,16 @@ const statusStyles: Record<string, string> = {
   draft: "bg-gray-100 text-gray-700",
   sent: "bg-blue-50 text-blue-700",
   viewed: "bg-yellow-50 text-yellow-700",
+  partially_signed: "bg-amber-50 text-amber-700",
   signed: "bg-green-50 text-green-700",
+};
+
+const statusLabels: Record<string, string> = {
+  draft: "Draft",
+  sent: "Sent",
+  viewed: "Viewed",
+  partially_signed: "Partially Signed",
+  signed: "Signed",
 };
 
 const typeStyles: Record<string, string> = {
@@ -97,30 +106,31 @@ export default async function DocumentsPage() {
                       <span
                         className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-medium ${statusStyles[doc.status] || "bg-gray-100 text-gray-700"}`}
                       >
-                        {doc.status}
+                        {statusLabels[doc.status] || doc.status}
                       </span>
                     </td>
                     <td className="px-4 py-3 text-gray-500">
                       {formatDate(doc.created_at)}
                     </td>
                     <td className="px-4 py-3 text-right">
-                      {doc.status === "signed" ? (
-                        <Link
-                          href={`/portal/documents/sign/${doc.access_token}`}
-                          className="text-sm font-medium text-brand-500 hover:text-brand-600"
-                        >
-                          View
-                        </Link>
-                      ) : (
-                        <Link
-                          href={`/portal/documents/sign/${doc.access_token}`}
-                          className="btn-primary inline-block px-3 py-1.5 text-xs"
-                        >
-                          {doc.status === "sent" || doc.status === "viewed"
-                            ? "Sign"
-                            : "View"}
-                        </Link>
-                      )}
+                      {(() => {
+                        const isActionable =
+                          doc.status === "sent" ||
+                          doc.status === "viewed" ||
+                          doc.status === "partially_signed";
+                        const label = isActionable ? "Sign" : "View";
+                        const className = isActionable
+                          ? "btn-primary inline-block px-3 py-1.5 text-xs"
+                          : "btn-secondary inline-block px-3 py-1.5 text-xs";
+                        return (
+                          <Link
+                            href={`/portal/documents/sign/${doc.access_token}`}
+                            className={className}
+                          >
+                            {label}
+                          </Link>
+                        );
+                      })()}
                     </td>
                   </tr>
                 ))}

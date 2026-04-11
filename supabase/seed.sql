@@ -17,7 +17,7 @@ insert into public.document_templates (type, name, content_html, version) values
 <p>This Agreement is effective as of {{effective_date}} and will remain in force for a period of twelve (12) months, after which it will automatically renew for successive twelve-month periods unless either party provides written notice of non-renewal at least thirty (30) days prior to the end of the then-current term.</p>
 
 <h2>3. Payment Terms</h2>
-<p>Client agrees to pay all invoices within thirty (30) days of the invoice date. Overdue balances will accrue interest at a rate of 1.5% per month. Provider reserves the right to suspend services if payment is more than sixty (60) days past due.</p>
+<p>{{payment_terms}}</p>
 
 <h2>4. Warranties</h2>
 <p>Provider warrants that all equipment installed will be free from defects in materials and workmanship for a period of {{warranty_period}} from the date of installation. Provider will repair or replace any defective equipment at no additional charge during the warranty period. This warranty does not cover damage caused by misuse, power surges, or unauthorized modifications.</p>
@@ -34,10 +34,10 @@ insert into public.document_templates (type, name, content_html, version) values
 <h2>8. Entire Agreement</h2>
 <p>This Agreement, together with any work orders or statements of work executed hereunder, constitutes the entire agreement between the parties and supersedes all prior negotiations, representations, and agreements relating to the subject matter hereof.</p>
 
-<p style="margin-top: 2rem;"><strong>Provider:</strong> Shielded Solutions</p>
-<p><strong>Client:</strong> {{customer_name}}</p>
-<p><strong>Email:</strong> {{customer_email}}</p>
-<p><strong>Phone:</strong> {{customer_phone}}</p>',
+<h2>9. Acceptance</h2>
+<p>By signing below, each party acknowledges that it has read, understood, and agrees to be bound by all terms and conditions of this Agreement. This document constitutes a legally binding agreement between the parties.</p>
+<p class="esign-notice">Electronic signatures on this document are valid and enforceable under the Electronic Signatures in Global and National Commerce Act (ESIGN Act, 15 U.S.C. &sect;7001 et seq.) and the Uniform Electronic Transactions Act (UETA). Each signatory represents that they have the authority to bind their respective organization.</p>
+{{signature_grid}}',
   1
 );
 
@@ -61,7 +61,7 @@ insert into public.document_templates (type, name, content_html, version) values
 <p>All equipment listed above will be new, manufacturer-certified, and covered by a {{warranty_period}} warranty from the date of installation. Equipment remains the property of Provider until full payment has been received. Upon full payment, ownership transfers to Client.</p>
 
 <h2>3. Pricing and Payment</h2>
-<p>The total cost for this installation, including labor and equipment, will be detailed in the accompanying invoice. A deposit of 50% is required before work begins, with the remaining balance due upon completion. Payment may be made by check, credit card, or bank transfer.</p>
+<p>{{payment_terms}}</p>
 
 <h2>4. Liability and Disclaimer</h2>
 <p>Provider will exercise professional care during installation to minimize disruption and avoid damage to Client''s property. In the event of accidental damage during installation, Provider will repair or compensate Client for the damage at Provider''s expense. Provider is not liable for pre-existing conditions, concealed wiring issues, or structural deficiencies discovered during installation.</p>
@@ -72,10 +72,10 @@ insert into public.document_templates (type, name, content_html, version) values
 <h2>6. Acceptance</h2>
 <p>Upon completion of installation, Provider will conduct a walkthrough and system test with Client. Client''s signature below confirms acceptance of the completed installation and acknowledgment that the system is operational.</p>
 
-<p style="margin-top: 2rem;"><strong>Provider:</strong> Shielded Solutions</p>
-<p><strong>Client:</strong> {{customer_name}}</p>
-<p><strong>Company:</strong> {{customer_company}}</p>
-<p><strong>Date:</strong> {{effective_date}}</p>',
+<h2>7. Acceptance</h2>
+<p>By signing below, each party acknowledges that it has read, understood, and agrees to be bound by all terms and conditions of this Installation Agreement. This document constitutes a legally binding agreement between the parties.</p>
+<p class="esign-notice">Electronic signatures on this document are valid and enforceable under the Electronic Signatures in Global and National Commerce Act (ESIGN Act, 15 U.S.C. &sect;7001 et seq.) and the Uniform Electronic Transactions Act (UETA). Each signatory represents that they have the authority to bind their respective organization.</p>
+{{signature_grid}}',
   1
 );
 
@@ -111,9 +111,9 @@ insert into public.document_templates (type, name, content_html, version) values
 <h2>6. System Maintenance</h2>
 <p>For optimal performance, Provider recommends an annual system inspection. Maintenance visits can be scheduled separately and are not included in the monthly monitoring fee unless a maintenance plan has been purchased.</p>
 
-<p style="margin-top: 2rem;"><strong>Provider:</strong> Shielded Solutions</p>
-<p><strong>Client:</strong> {{customer_name}}</p>
-<p><strong>Company:</strong> {{customer_company}}</p>
-<p><strong>Date:</strong> {{effective_date}}</p>',
+<h2>7. Acceptance</h2>
+<p>By signing below, each party acknowledges that it has read, understood, and agrees to be bound by all terms and conditions of this Monitoring Service Agreement. This document constitutes a legally binding agreement between the parties.</p>
+<p class="esign-notice">Electronic signatures on this document are valid and enforceable under the Electronic Signatures in Global and National Commerce Act (ESIGN Act, 15 U.S.C. &sect;7001 et seq.) and the Uniform Electronic Transactions Act (UETA). Each signatory represents that they have the authority to bind their respective organization.</p>
+{{signature_grid}}',
   1
 );

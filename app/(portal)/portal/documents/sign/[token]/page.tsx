@@ -1,10 +1,14 @@
 import { notFound } from "next/navigation";
 import { createServiceClient } from "@/lib/supabase/server";
 import { DocumentViewer } from "@/components/signing/document-viewer";
-import { formatDate } from "@/lib/utils";
-import { CheckCircle } from "lucide-react";
-import type { DocumentRow, SignatureRow } from "@/types/database";
-import { SigningForm } from "./signing-form";
+import type {
+  CustomerRow,
+  DocumentRow,
+  SignatureRow,
+} from "@/types/database";
+import type { SignatureRecord } from "@/lib/signing/legal-doc";
+
+export const dynamic = "force-dynamic";
 
 export default async function DocumentSignPage({
   params,
@@ -14,15 +18,18 @@ export default async function DocumentSignPage({
   const { token } = await params;
 
   const supabase = await createServiceClient();
-  const { data: document } = await supabase
+  const { data: documentRaw } = await supabase
     .from("documents")
-    .select("*, customers(name, email)")
+    .select("*, customers(*)")
     .eq("access_token", token)
-    .single<DocumentRow & { customers: { name: string; email: string } }>();
+    .single();
 
-  if (!document) notFound();
+  if (!documentRaw) notFound();
 
-  // If sent, update to viewed
+  const document = documentRaw as DocumentRow & { customers: CustomerRow };
+  const customer = document.customers;
+
+  // Mark as viewed once, on first open.
   if (document.status === "sent") {
     await supabase
       .from("documents")
@@ -30,72 +37,53 @@ export default async function DocumentSignPage({
       .eq("id", document.id);
   }
 
-  // If signed, fetch signature
-  let signature: SignatureRow | null = null;
-  if (document.status === "signed") {
-    const { data } = await supabase
-      .from("signatures")
-      .select("*")
-      .eq("document_id", document.id)
-      .single<SignatureRow>();
-    signature = data;
-  }
+  const { data: signaturesRaw } = await supabase
+    .from("signatures")
+    .select("*")
+    .eq("document_id", document.id);
 
-  // Already signed view
-  if (document.status === "signed" && signature) {
-    return (
-      <div className="mx-auto max-w-3xl px-4 py-12">
-        <div className="mb-8 rounded-xl border border-green-200 bg-green-50 p-6 text-center">
-          <CheckCircle className="mx-auto mb-3 h-10 w-10 text-green-600" />
-          <h1 className="text-xl font-bold text-charcoal">
-            Document Signed
-          </h1>
-          <p className="mt-1 text-sm text-gray-600">
-            This document was signed by {signature.signer_name} on{" "}
-            {formatDate(signature.signed_at)}.
-          </p>
-          {signature.signature_data && (
-            <div className="mx-auto mt-4 max-w-xs rounded-lg border border-gray-200 bg-white p-4">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={signature.signature_data}
-                alt="Signature"
-                className="w-full"
-              />
-            </div>
-          )}
-        </div>
+  const signatures = (signaturesRaw ?? []) as SignatureRow[];
+  const provider = toRecord(signatures.find((s) => s.role === "provider"));
+  const client = toRecord(signatures.find((s) => s.role === "client"));
 
-        <DocumentViewer
-          contentHtml={document.content_html}
-          filePath={document.file_path}
-        />
-      </div>
-    );
-  }
-
-  // Unsigned view
   return (
-    <div className="mx-auto max-w-3xl px-4 py-12">
-      <div className="mb-6">
+    <div className="mx-auto max-w-4xl px-4 py-12">
+      <div className="no-print mb-6">
         <h1 className="text-2xl font-bold text-charcoal">{document.title}</h1>
         <p className="mt-1 text-sm text-gray-500">
-          Please review the document below and sign at the bottom.
+          Please review the document below. You can sign your block inline when
+          you&apos;re ready.
         </p>
       </div>
 
-      <div className="mb-8">
-        <DocumentViewer
-          contentHtml={document.content_html}
-          filePath={document.file_path}
-        />
-      </div>
-
-      <SigningForm
-        accessToken={token}
-        defaultName={document.customers?.name || ""}
-        defaultEmail={document.customers?.email || ""}
+      <DocumentViewer
+        documentId={document.id}
+        contentHtml={document.content_html ?? ""}
+        clientLabel={customer.company || customer.name}
+        canSignAs="client"
+        provider={provider}
+        client={client}
+        signPayload={{ access_token: token }}
       />
+
+      {document.content_hash && (
+        <p className="print-footer mt-6 text-center text-xs text-gray-400">
+          Document ID: <code>{document.id}</code> · Content hash:{" "}
+          <code>{document.content_hash}</code>
+        </p>
+      )}
     </div>
   );
+}
+
+function toRecord(sig: SignatureRow | undefined): SignatureRecord | null {
+  if (!sig) return null;
+  return {
+    role: sig.role,
+    signer_name: sig.signer_name,
+    signer_title: sig.signer_title,
+    signer_email: sig.signer_email,
+    signed_at: sig.signed_at,
+    ip_address: sig.ip_address,
+  };
 }

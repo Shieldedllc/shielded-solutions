@@ -33,7 +33,12 @@ export type LineItem = {
 
 export type DocumentType = "msa" | "installation" | "monitoring";
 export type DocumentSource = "template" | "upload";
-export type DocumentStatus = "draft" | "sent" | "viewed" | "signed";
+export type DocumentStatus =
+  | "draft"
+  | "sent"
+  | "viewed"
+  | "partially_signed"
+  | "signed";
 
 export type DocumentRow = {
   id: string;
@@ -48,17 +53,23 @@ export type DocumentRow = {
   sent_at: string | null;
   viewed_at: string | null;
   signed_at: string | null;
+  provider_signed_at: string | null;
+  content_hash: string | null;
   created_at: string;
 };
+
+export type SignerRole = "provider" | "client";
 
 export type SignatureRow = {
   id: string;
   document_id: string;
+  role: SignerRole;
   signer_name: string;
-  signer_email: string;
-  signature_data: string;
-  ip_address: string;
-  user_agent: string;
+  signer_email: string | null;
+  signer_title: string | null;
+  signature_data: string | null;
+  ip_address: string | null;
+  user_agent: string | null;
   signed_at: string;
 };
 

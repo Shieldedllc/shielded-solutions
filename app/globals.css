@@ -85,3 +85,382 @@ body {
     font-size: 2.25rem;
   }
 }
+
+/* =============================================================================
+   Legal document viewer — styles shared between the live React SignatureGrid
+   and the frozen HTML signature grid rendered by renderSignedGridHtml().
+   ============================================================================= */
+
+.doc-prose {
+  max-width: none;
+  color: #0f172a;
+  line-height: 1.7;
+}
+.doc-prose h1 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  letter-spacing: -0.01em;
+}
+.doc-prose h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: #1e293b;
+}
+.doc-prose p {
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+}
+.doc-prose ul {
+  list-style: disc;
+  margin-left: 1.5rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+}
+.doc-prose strong {
+  font-weight: 600;
+}
+
+.esign-notice {
+  font-size: 12px;
+  color: #64748b;
+  margin-top: 12px;
+  border-left: 3px solid #e5e7eb;
+  padding-left: 12px;
+}
+
+.sig-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.sig-block {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 20px;
+  background: #fafafa;
+}
+
+.sig-block-signed {
+  border-color: #22c55e;
+  background: #f0fdf4;
+}
+
+/* Editable (your turn) — pale blue wash and a soft sky glow to pull the
+   eye. Matches the rest of the admin's brand-blue accent. */
+.sig-block-editable {
+  border-color: #93c5fd;
+  background: #f0f7ff;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.08),
+    0 8px 24px -12px rgba(37, 99, 235, 0.15);
+  position: relative;
+}
+
+.sig-editable-hint {
+  position: absolute;
+  top: -10px;
+  right: 14px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: #2563eb;
+  color: white;
+  padding: 3px 10px;
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3);
+}
+
+.sig-block-unsigned .sig-cursive-placeholder {
+  color: #cbd5e1;
+}
+
+.sig-company {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #475569;
+  margin-bottom: 10px;
+}
+
+.sig-signed-stamp {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  color: #16a34a;
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.25);
+  border-radius: 999px;
+  padding: 3px 10px;
+  margin-bottom: 12px;
+  letter-spacing: 0.02em;
+}
+
+.sig-empty {
+  font-size: 11px;
+  color: #94a3b8;
+  font-style: italic;
+  margin-bottom: 8px;
+}
+
+.sig-cursive {
+  font-family: 'Brush Script MT', 'Segoe Script', 'Lucida Handwriting', cursive;
+  font-size: 28px;
+  color: #0f172a;
+  line-height: 1.2;
+  padding: 8px 0;
+  border-bottom: 1px solid #94a3b8;
+  margin-bottom: 4px;
+  min-height: 44px;
+}
+
+.sig-cursive-placeholder {
+  color: #cbd5e1;
+  font-style: italic;
+}
+
+.sig-field-label {
+  font-size: 9px;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-top: 2px;
+  margin-bottom: 4px;
+}
+
+.sig-field-label-editable {
+  display: block;
+  margin-top: 2px;
+  margin-bottom: 2px;
+}
+
+.sig-field-value {
+  font-size: 13px;
+  color: #0f172a;
+  padding: 6px 0 4px;
+  border-bottom: 1px solid #cbd5e1;
+  min-height: 26px;
+}
+
+.sig-field-date-hint {
+  color: #64748b;
+  font-style: italic;
+}
+
+.sig-input {
+  width: 100%;
+  font-size: 13px;
+  color: #0f172a;
+  background: #ffffff;
+  padding: 8px 10px;
+  border: 1px solid #bfdbfe;
+  border-radius: 6px;
+  outline: none;
+  margin-bottom: 4px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.sig-input:hover {
+  border-color: #93c5fd;
+}
+.sig-input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  background: #ffffff;
+}
+.sig-input::placeholder {
+  color: #94a3b8;
+  font-style: italic;
+}
+
+/* Template editor placeholder chips — used both inside TipTap and in the
+   live preview to visually distinguish {{tokens}} from body text. */
+.tpl-chip {
+  display: inline-block;
+  padding: 1px 8px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  border: 1px solid #93c5fd;
+  border-radius: 999px;
+  font-size: 0.78em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 600;
+  white-space: nowrap;
+  user-select: all;
+}
+
+/* TipTap ProseMirror editor surface */
+.ProseMirror {
+  outline: none;
+}
+.ProseMirror p {
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+}
+.ProseMirror h1 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+}
+.ProseMirror h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: #1e293b;
+}
+.ProseMirror h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+  color: #334155;
+}
+.ProseMirror ul,
+.ProseMirror ol {
+  margin-left: 1.5rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+}
+.ProseMirror ul {
+  list-style: disc;
+}
+.ProseMirror ol {
+  list-style: decimal;
+}
+.ProseMirror blockquote {
+  border-left: 3px solid #cbd5e1;
+  padding-left: 1rem;
+  margin: 0.75rem 0;
+  color: #475569;
+  font-style: italic;
+}
+.ProseMirror hr {
+  border: none;
+  border-top: 1px solid #e5e7eb;
+  margin: 1.5rem 0;
+}
+.ProseMirror strong {
+  font-weight: 600;
+}
+.ProseMirror em {
+  font-style: italic;
+}
+
+/* =============================================================================
+   Print styles — used when the user clicks "Print / Save PDF" in the
+   DocumentViewer. Goals:
+   - Strip every chrome element (sidebars, nav, toolbars, status banners)
+   - Give the document the full page width
+   - Preserve signature-block colors (green borders, green stamps, blue chips)
+   - Avoid breaking signature blocks across pages
+   - Keep the content hash visible as a footer for traceability
+   ============================================================================= */
+
+@media print {
+  /* Hide anything explicitly marked */
+  .no-print {
+    display: none !important;
+  }
+
+  /* Hide structural chrome */
+  aside,
+  nav,
+  header,
+  footer.site-footer,
+  [role="navigation"] {
+    display: none !important;
+  }
+
+  /* Reset page background and margins */
+  html,
+  body {
+    background: white !important;
+    color: #0f172a !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Main content area: full width, no offset from sidebar */
+  main {
+    margin-left: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+    width: 100% !important;
+  }
+
+  /* The DocumentViewer's outer card shouldn't look "floating" on paper */
+  .doc-prose,
+  .doc-prose + *,
+  main > div {
+    background: white !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+
+  /* Preserve backgrounds and colors for the visual parts that matter */
+  .sig-block,
+  .sig-block-signed,
+  .sig-signed-stamp,
+  .tpl-chip,
+  .esign-notice {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Keep signature blocks whole */
+  .sig-block {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Signature grid adapts to portrait-oriented page */
+  .sig-grid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin-top: 24px;
+    padding-top: 16px;
+  }
+
+  /* Headings shouldn't be orphaned from their paragraphs */
+  .doc-prose h1,
+  .doc-prose h2,
+  .doc-prose h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  /* The content hash footer — show small at bottom */
+  .print-footer {
+    display: block !important;
+    margin-top: 16px;
+    font-size: 9px;
+    color: #94a3b8;
+    border-top: 1px solid #e5e7eb;
+    padding-top: 8px;
+  }
+
+  /* Typography tune-up for paper */
+  .doc-prose {
+    font-size: 11pt !important;
+    line-height: 1.5 !important;
+  }
+  .doc-prose h1 {
+    font-size: 18pt !important;
+  }
+  .doc-prose h2 {
+    font-size: 13pt !important;
+  }
+
+  /* Page-level margin */
+  @page {
+    margin: 0.75in;
+  }
+}
