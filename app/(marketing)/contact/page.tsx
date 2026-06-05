@@ -51,10 +51,10 @@ export default function ContactPage() {
                 <div>
                   <p className="font-semibold text-charcoal">Phone</p>
                   <a
-                    href="tel:+18778775692"
+                    href="tel:+17327377680"
                     className="text-gray-600 hover:text-brand-500"
                   >
-                    (877) 877-5692
+                    (732) 737-7680
                   </a>
                 </div>
               </div>
@@ -93,7 +93,7 @@ export default function ContactPage() {
                 <div>
                   <p className="font-semibold text-charcoal">Service Area</p>
                   <p className="text-gray-600">
-                    Greater Pennsylvania Area
+                    Western Oregon & Southern Washington
                   </p>
                 </div>
               </div>

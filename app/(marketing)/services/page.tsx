@@ -149,12 +149,12 @@ const faqs = [
   {
     question: "What areas do you serve?",
     answer:
-      "We serve the greater Pennsylvania area, with a focus on southeastern PA, the Lehigh Valley, and surrounding regions. If you are not sure whether you fall within our service area, give us a call and we will let you know.",
+      "We serve Western Oregon and Southern Washington, including the greater Portland metro area. If you are not sure whether you fall within our service area, give us a call and we will let you know.",
   },
   {
     question: "Are your technicians licensed?",
     answer:
-      "Absolutely. Our lead technician David Wachter holds a Pennsylvania Limited Energy Technician license with over thirteen years of field experience. All of our installers are trained, insured, and held to the highest professional standards.",
+      "Absolutely. Our lead technician David Wachter holds a Limited Energy Technician license with over thirteen years of field experience. All of our installers are trained, insured, and held to the highest professional standards.",
   },
   {
     question: "What does the free assessment include?",

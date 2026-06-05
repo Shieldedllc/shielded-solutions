@@ -108,7 +108,7 @@ const PLACEHOLDER_CATALOG: {
 const MOCK_SUBSTITUTIONS: Record<string, string> = {
   customer_name: "Ava Rosenfeld",
   customer_company: "Rosenfeld Family Dentistry",
-  customer_address: "128 Market St, Allentown, PA 18101",
+  customer_address: "128 SW Main St, Portland, OR 97204",
   customer_email: "ava@rosenfelddental.com",
   customer_phone: "(610) 555-0188",
   date: new Date().toLocaleDateString("en-US", {

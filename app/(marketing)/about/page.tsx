@@ -46,7 +46,7 @@ export default function AboutPage() {
               the install is done.
             </p>
             <p>
-              Today, we serve homes and businesses across Pennsylvania with a
+              Today, we serve homes and businesses across Western Oregon and Southern Washington with a
               full suite of security services. We have partnerships with
               industry leaders like Honeywell and Alarm.com, a growing team of
               skilled contractors, and a reputation built on doing the work
@@ -76,7 +76,7 @@ export default function AboutPage() {
               <p>
                 David brings over thirteen years of hands-on experience in
                 intrusion detection, fire alarm systems, and access control. He
-                holds a Pennsylvania Limited Energy Technician license and has
+                holds a Limited Energy Technician license and has
                 designed and installed security systems for everything from
                 single-family homes to large commercial facilities.
               </p>
@@ -173,7 +173,7 @@ export default function AboutPage() {
             <Award className="mb-3 h-10 w-10 text-brand-500" />
             <h3 className="font-semibold text-charcoal">PA Licensed</h3>
             <p className="mt-1 text-sm text-gray-600">
-              Pennsylvania Limited Energy Technician license held by our
+              Limited Energy Technician license held by our
               principal installer.
             </p>
           </div>

@@ -29,7 +29,7 @@ export function Footer() {
             <Logo className="[&_span]:text-white [&_svg]:text-brand-400" />
             <p className="mt-4 text-sm leading-relaxed text-gray-400">
               Professional security systems for homes and businesses across
-              Pennsylvania. We design, install, and maintain fire detection,
+              Western Oregon and Southern Washington. We design, install, and maintain fire detection,
               intrusion alarms, access control, and surveillance solutions you
               can count on.
             </p>
@@ -81,8 +81,8 @@ export function Footer() {
             <ul className="space-y-3">
               <li className="flex items-center gap-2 text-sm text-gray-400">
                 <Phone className="h-4 w-4 shrink-0 text-brand-400" />
-                <a href="tel:+18778775692" className="hover:text-white">
-                  (877) 877-5692
+                <a href="tel:+17327377680" className="hover:text-white">
+                  (732) 737-7680
                 </a>
               </li>
               <li className="flex items-center gap-2 text-sm text-gray-400">
@@ -96,7 +96,7 @@ export function Footer() {
               </li>
               <li className="flex items-start gap-2 text-sm text-gray-400">
                 <MapPin className="h-4 w-4 shrink-0 text-brand-400 mt-0.5" />
-                Greater Pennsylvania Area
+                Western Oregon & Southern Washington
               </li>
             </ul>
           </div>

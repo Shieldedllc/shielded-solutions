@@ -242,7 +242,7 @@ export default function ShieldThemePreview() {
             >
               Fire, intrusion, access control, surveillance, networking. One
               licensed crew designing and installing commercial systems across
-              the Lehigh Valley and greater Philadelphia — built to be quiet,
+              Western Oregon and Southern Washington — built to be quiet,
               reliable, and still serviceable ten years from now.
             </p>
             <div className="col-span-12 flex flex-wrap items-start gap-3 md:col-span-6 md:justify-end">
@@ -263,7 +263,7 @@ export default function ShieldThemePreview() {
                 style={{ borderColor: HAIRLINE, color: INK }}
               >
                 <Phone className="h-3.5 w-3.5" style={{ color: ACCENT }} />
-                (877) 877-5692
+                (732) 737-7680
               </a>
             </div>
           </div>

@@ -256,7 +256,7 @@ export default function BeaconThemePreview() {
             >
               Fire, intrusion, access control, surveillance, networking. One
               licensed crew, designing and installing commercial systems for
-              the Lehigh Valley and greater Philadelphia — engineered to be
+              Western Oregon and Southern Washington — engineered to be
               quiet, reliable, and still serviceable ten years from now.
             </p>
             <div className="col-span-12 md:col-span-6 md:flex md:justify-end">
@@ -281,7 +281,7 @@ export default function BeaconThemePreview() {
                   }}
                 >
                   <Phone className="h-3.5 w-3.5" style={{ color: PATINA }} />
-                  (877) 877-5692
+                  (732) 737-7680
                 </a>
               </div>
             </div>

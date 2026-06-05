@@ -16,9 +16,9 @@ import { TestimonialCard } from "@/components/ui/testimonial-card";
 import { TrustBar } from "@/components/ui/trust-bar";
 
 export const metadata: Metadata = {
-  title: "Shielded Solutions | Licensed Security Systems in Pennsylvania",
+  title: "Shielded Solutions | Licensed Security Systems in Oregon & Washington",
   description:
-    "Professional fire alarm, intrusion detection, access control, surveillance, networking, and communication systems. Licensed technicians serving Pennsylvania homes and businesses.",
+    "Professional fire alarm, intrusion detection, access control, surveillance, networking, and communication systems. Licensed technicians serving Western Oregon and Southern Washington homes and businesses.",
 };
 
 const services = [
@@ -92,13 +92,13 @@ const jsonLd = {
   "@type": "LocalBusiness",
   name: "Shielded Solutions",
   description:
-    "Licensed security professionals providing fire alarm, intrusion detection, access control, surveillance, networking, and communication systems for homes and businesses in Pennsylvania.",
+    "Licensed security professionals providing fire alarm, intrusion detection, access control, surveillance, networking, and communication systems for homes and businesses in Oregon & Washington.",
   url: "https://www.shieldedsolutions.com",
-  telephone: "+18778775692",
+  telephone: "+17327377680",
   email: "customerservice@shielded.solutions",
   areaServed: {
     "@type": "State",
-    name: "Pennsylvania",
+    name: "Western Oregon & Southern Washington",
   },
   founder: [
     {
@@ -149,7 +149,7 @@ export default function HomePage() {
             Be Secure in All Things
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-gray-300">
-            Complete security solutions for Pennsylvania homes and businesses.
+            Complete security solutions for Western Oregon and Southern Washington homes and businesses.
             From fire detection to network infrastructure, our licensed
             technicians design, install, and maintain systems you can trust.
           </p>

@@ -46,7 +46,7 @@ const themes = [
     name: "Ironwood",
     tagline: "Warm workshop, editorial, considered",
     description:
-      "Warm graphite base, aged brass accent, parchment type. Fraunces serif display with Manrope body. Reads like a restored Philadelphia workshop — handmade, technical, quietly expensive. Nothing in the security space looks like this, which is the point.",
+      "Warm graphite base, aged brass accent, parchment type. Fraunces serif display with Manrope body. Reads like a restored Portland workshop — handmade, technical, quietly expensive. Nothing in the security space looks like this, which is the point.",
     best: "Law firms, medical practices, HOA boards, high-end residential, historic properties. Customers who want 'this is a serious practice, not a tech fad.'",
     icon: Hammer,
     font: "Fraunces + Manrope",

@@ -7,7 +7,7 @@ import { TestimonialCard } from "@/components/ui/testimonial-card";
 export const metadata: Metadata = {
   title: "Reviews",
   description:
-    "See what homeowners and businesses across Pennsylvania say about Shielded Solutions. Read verified reviews of our security system installations.",
+    "See what homeowners and businesses across Western Oregon and Southern Washington say about Shielded Solutions. Read verified reviews of our security system installations.",
 };
 
 const reviews = [
@@ -53,7 +53,7 @@ export default function ReviewsPage() {
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg text-gray-300">
             We let our work speak for itself. Here is what homeowners and
-            business operators across Pennsylvania have to say about working
+            business operators across Western Oregon and Southern Washington have to say about working
             with us.
           </p>
         </div>

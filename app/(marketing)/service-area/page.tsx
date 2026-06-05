@@ -1,69 +1,29 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, MapPin } from "lucide-react";
+import { ArrowRight, MapPin, Clock, Phone, Siren } from "lucide-react";
 import { Section } from "@/components/ui/section";
 
 export const metadata: Metadata = {
   title: "Service Area",
   description:
-    "Shielded Solutions serves homes and businesses across Pennsylvania, including Philadelphia, the Lehigh Valley, Reading, Lancaster, and surrounding communities.",
+    "Shielded Solutions provides security, surveillance, and networking services across Western Oregon and Southern Washington, including the greater Portland metro area.",
 };
 
-const regions = [
+const hours = [
   {
-    name: "Southeastern Pennsylvania",
-    cities: [
-      "Philadelphia",
-      "West Chester",
-      "Media",
-      "Norristown",
-      "Doylestown",
-      "King of Prussia",
-      "Conshohocken",
-      "Lansdale",
-    ],
+    icon: Phone,
+    name: "Phone Hours",
+    detail: "Sunday – Saturday, 8:00am – 10:00pm",
   },
   {
-    name: "Lehigh Valley",
-    cities: [
-      "Allentown",
-      "Bethlehem",
-      "Easton",
-      "Emmaus",
-      "Nazareth",
-      "Hellertown",
-    ],
+    icon: Clock,
+    name: "Scheduling Hours",
+    detail: "Monday – Friday, 8:00am – 5:00pm",
   },
   {
-    name: "Berks & Lancaster Counties",
-    cities: [
-      "Reading",
-      "Lancaster",
-      "Ephrata",
-      "Wyomissing",
-      "Lititz",
-      "Kutztown",
-    ],
-  },
-  {
-    name: "Greater Harrisburg",
-    cities: [
-      "Harrisburg",
-      "Carlisle",
-      "Mechanicsburg",
-      "Hershey",
-      "Camp Hill",
-    ],
-  },
-  {
-    name: "Poconos & Northeast PA",
-    cities: [
-      "Scranton",
-      "Wilkes-Barre",
-      "Stroudsburg",
-      "Hazleton",
-      "Jim Thorpe",
-    ],
+    icon: Siren,
+    name: "Emergency Scheduling",
+    detail: "Contact us for emergency appointment availability.",
   },
 ];
 
@@ -75,65 +35,75 @@ export default function ServiceAreaPage() {
         <div className="text-center">
           <p className="section-label !text-brand-300">Service Area</p>
           <h1 className="mt-2 text-4xl font-extrabold tracking-tight sm:text-5xl">
-            Serving Pennsylvania Homes and Businesses
+            Serving Western Oregon &amp; Southern Washington
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg text-gray-300">
-            Our team operates across a wide service radius throughout
-            Pennsylvania. If you can find your city below, we can be there.
-            If you do not see your area listed, reach out anyway. We may still
-            be able to help.
+            Our team operates across a wide service radius throughout Western
+            Oregon and Southern Washington, including the greater Portland metro
+            area. If you are not sure whether you fall within our service area,
+            reach out anyway. We may still be able to help.
           </p>
         </div>
       </Section>
 
-      {/* Regions */}
+      {/* Coverage */}
       <Section>
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {regions.map((region) => (
+        <div className="mx-auto max-w-3xl rounded-xl border border-gray-100 bg-white p-8 text-center">
+          <div className="mb-4 flex items-center justify-center gap-2">
+            <MapPin className="h-5 w-5 text-brand-500" />
+            <h2 className="text-lg font-bold text-charcoal">
+              Where We Work
+            </h2>
+          </div>
+          <p className="text-gray-600 leading-relaxed">
+            We proudly serve homes and businesses across{" "}
+            <span className="font-semibold text-charcoal">
+              Western Oregon and Southern Washington
+            </span>
+            , with a focus on the greater Portland metro area on both sides of
+            the river. Design, installation, and ongoing service are all handled
+            by our own licensed team.
+          </p>
+        </div>
+      </Section>
+
+      {/* Hours */}
+      <Section className="!bg-surface">
+        <div className="text-center">
+          <p className="section-label">Service Area &amp; Hours</p>
+          <h2 className="section-title mt-2">When You Can Reach Us</h2>
+        </div>
+        <div className="mx-auto mt-10 grid max-w-4xl gap-8 sm:grid-cols-3">
+          {hours.map((h) => (
             <div
-              key={region.name}
-              className="rounded-xl border border-gray-100 bg-white p-6"
+              key={h.name}
+              className="rounded-xl border border-gray-100 bg-white p-6 text-center"
             >
-              <div className="mb-4 flex items-center gap-2">
-                <MapPin className="h-5 w-5 text-brand-500" />
-                <h2 className="text-lg font-bold text-charcoal">
-                  {region.name}
-                </h2>
+              <div className="mx-auto mb-4 flex h-11 w-11 items-center justify-center rounded-lg bg-brand-50">
+                <h.icon className="h-5 w-5 text-brand-500" />
               </div>
-              <ul className="space-y-1.5">
-                {region.cities.map((city) => (
-                  <li key={city} className="text-sm text-gray-600">
-                    {city}
-                  </li>
-                ))}
-              </ul>
+              <h3 className="text-base font-bold text-charcoal">{h.name}</h3>
+              <p className="mt-2 text-sm text-gray-600">{h.detail}</p>
             </div>
           ))}
         </div>
       </Section>
 
-      {/* Note */}
-      <Section className="!bg-surface">
+      {/* CTA */}
+      <Section>
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="section-title">Not Sure If We Cover Your Area?</h2>
           <p className="mt-4 text-gray-600 leading-relaxed">
-            The list above covers our primary service regions, but we regularly
-            take on projects outside these areas depending on scope and
-            scheduling. Give us a call or send a message, and we will let you
-            know what is possible.
+            We regularly take on projects depending on scope and scheduling.
+            Give us a call or send a message, and we will let you know what is
+            possible.
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <Link
-              href="/contact"
-              className="btn-primary gap-2 text-sm"
-            >
+            <Link href="/contact" className="btn-primary gap-2 text-sm">
               Contact Us
               <ArrowRight className="h-4 w-4" />
             </Link>
-            <Link
-              href="/book"
-              className="btn-secondary gap-2 text-sm"
-            >
+            <Link href="/book" className="btn-secondary gap-2 text-sm">
               Book Free Assessment
             </Link>
           </div>

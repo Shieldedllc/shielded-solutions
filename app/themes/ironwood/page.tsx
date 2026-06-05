@@ -137,7 +137,7 @@ export default function IronwoodThemePreview() {
                 className="mt-1.5 text-[9px] uppercase leading-none tracking-[0.22em]"
                 style={{ color: BRASS_SOFT }}
               >
-                Lic. &amp; bonded · Pennsylvania
+                Lic. &amp; bonded · Oregon &amp; Washington
               </div>
             </div>
           </div>
@@ -199,7 +199,7 @@ export default function IronwoodThemePreview() {
             <span>Est. 2013 · Volume I</span>
             <span className="ml-auto hidden md:inline-flex items-center gap-2" style={{ color: PAPER_MUTED }}>
               <MapPin className="h-3 w-3" strokeWidth={1.5} />
-              Serving the Lehigh Valley &amp; greater Philadelphia
+              Serving Western Oregon &amp; Southern Washington
             </span>
           </div>
 
@@ -230,7 +230,7 @@ export default function IronwoodThemePreview() {
                 style={{ color: PAPER_MUTED, maxWidth: "42ch" }}
               >
                 Thirteen years of fire, intrusion, access control, and
-                surveillance work across Pennsylvania. Every system designed
+                surveillance work across Western Oregon and Southern Washington. Every system designed
                 and installed by the same two licensed hands that will return
                 to service it.
               </p>
@@ -252,7 +252,7 @@ export default function IronwoodThemePreview() {
                   style={{ color: PAPER }}
                 >
                   <Phone className="h-3.5 w-3.5" style={{ color: BRASS }} />
-                  (877) 877-5692
+                  (732) 737-7680
                 </a>
               </div>
             </div>
@@ -274,8 +274,8 @@ export default function IronwoodThemePreview() {
                     ["Licensure", "PA Limited Energy LE-0013"],
                     ["Partnerships", "Honeywell · Alarm.com · Brivo"],
                     ["Monitoring", "UL-listed central station, 24/7"],
-                    ["Service area", "Lehigh Valley, Philly, South Jersey"],
-                    ["Founded", "Allentown, 2013"],
+                    ["Service area", "Western Oregon & SW Washington"],
+                    ["Founded", "Oregon, 2013"],
                   ].map(([k, v]) => (
                     <div
                       key={k as string}
@@ -671,7 +671,7 @@ export default function IronwoodThemePreview() {
                   className="mt-1 text-[9px] uppercase tracking-[0.22em]"
                   style={{ color: BRASS_SOFT }}
                 >
-                  Est. 2013 · Pennsylvania
+                  Est. 2013 · Oregon &amp; Washington
                 </div>
               </div>
             </div>
@@ -680,8 +680,7 @@ export default function IronwoodThemePreview() {
               style={{ color: PAPER_MUTED }}
             >
               A two-person licensed practice serving commercial and select
-              residential clients across the Lehigh Valley and greater
-              Philadelphia.
+              residential clients across Western Oregon and Southern Washington.
             </p>
           </div>
           {[
@@ -696,9 +695,9 @@ export default function IronwoodThemePreview() {
             {
               heading: "Contact",
               items: [
-                "(877) 877-5692",
+                "(732) 737-7680",
                 "matt@shielded.solutions",
-                "Allentown, PA",
+                "Portland, OR",
               ],
             },
           ].map((col) => (
