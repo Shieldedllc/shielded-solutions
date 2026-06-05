@@ -5,7 +5,7 @@ import { CheckCircle } from "lucide-react";
 
 const calcomLink =
   process.env.NEXT_PUBLIC_CALCOM_LINK ||
-  "https://cal.com/shielded-solutions/assessment";
+  "https://cal.com/shielded-solutions-c9lhtw/assessment";
 
 const benefits = [
   "Full walkthrough of your property and entry points",
