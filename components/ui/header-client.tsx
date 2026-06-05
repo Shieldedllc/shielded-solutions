@@ -56,6 +56,12 @@ export function HeaderClient({ isSignedIn, isAdmin }: HeaderClientProps) {
           >
             <Phone className="h-3.5 w-3.5 text-patina" /> {PHONE}
           </a>
+          <Link
+            href={accountLink.href}
+            className="text-[13.5px] text-ink-muted transition-colors hover:text-ink"
+          >
+            {accountLink.label}
+          </Link>
           <Link href="/book" className="btn-patina text-[13.5px]">
             Book Assessment <ArrowUpRight className="h-4 w-4" />
           </Link>
