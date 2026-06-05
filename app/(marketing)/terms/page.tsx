@@ -14,20 +14,20 @@ export default function TermsPage() {
     <>
       <Section gradient>
         <div className="text-center">
-          <p className="section-label !text-brand-300">Terms</p>
-          <h1 className="mt-2 text-4xl font-extrabold tracking-tight sm:text-5xl">
+          <p className="eyebrow mx-auto w-fit">Terms</p>
+          <h1 className="mt-2 text-4xl font-semibold tracking-[-0.02em] sm:text-5xl">
             Terms of Service
           </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg text-gray-300">
+          <p className="mx-auto mt-6 max-w-2xl text-lg text-ink-muted">
             The basics of working with us. Last updated {updated}.
           </p>
         </div>
       </Section>
 
       <Section>
-        <div className="legal mx-auto max-w-3xl space-y-8 text-gray-700">
+        <div className="legal mx-auto max-w-3xl space-y-8 text-ink-muted">
           <div>
-            <h2 className="text-xl font-bold text-charcoal">Using this website</h2>
+            <h2 className="text-xl font-bold text-ink">Using this website</h2>
             <p className="mt-2 leading-relaxed">
               This website is provided for general information about Shielded
               Solutions and our services. Content may change without notice and
@@ -36,7 +36,7 @@ export default function TermsPage() {
             </p>
           </div>
           <div>
-            <h2 className="text-xl font-bold text-charcoal">Quotes and estimates</h2>
+            <h2 className="text-xl font-bold text-ink">Quotes and estimates</h2>
             <p className="mt-2 leading-relaxed">
               Pricing shown or discussed before an on-site assessment is an
               estimate. Final pricing is confirmed in a written proposal after
@@ -45,7 +45,7 @@ export default function TermsPage() {
             </p>
           </div>
           <div>
-            <h2 className="text-xl font-bold text-charcoal">Services and agreements</h2>
+            <h2 className="text-xl font-bold text-ink">Services and agreements</h2>
             <p className="mt-2 leading-relaxed">
               Installation, service, and monitoring are governed by the specific
               written agreement you sign for that work. Where those agreements
@@ -55,7 +55,7 @@ export default function TermsPage() {
             </p>
           </div>
           <div>
-            <h2 className="text-xl font-bold text-charcoal">Limitation of liability</h2>
+            <h2 className="text-xl font-bold text-ink">Limitation of liability</h2>
             <p className="mt-2 leading-relaxed">
               No security system can prevent all losses. To the fullest extent
               permitted by law, Shielded Solutions is not liable for indirect or
@@ -64,21 +64,21 @@ export default function TermsPage() {
             </p>
           </div>
           <div>
-            <h2 className="text-xl font-bold text-charcoal">Governing law</h2>
+            <h2 className="text-xl font-bold text-ink">Governing law</h2>
             <p className="mt-2 leading-relaxed">
               These terms are governed by the laws of the State of Oregon,
               without regard to conflict-of-law principles.
             </p>
           </div>
           <div>
-            <h2 className="text-xl font-bold text-charcoal">Contact</h2>
+            <h2 className="text-xl font-bold text-ink">Contact</h2>
             <p className="mt-2 leading-relaxed">
               Questions about these terms? Email{" "}
-              <a className="text-brand-600 underline" href="mailto:customerservice@shielded.solutions">
+              <a className="text-patina underline hover:text-patina-hot" href="mailto:customerservice@shielded.solutions">
                 customerservice@shielded.solutions
               </a>{" "}
               or call{" "}
-              <a className="text-brand-600 underline" href="tel:+17327377680">
+              <a className="text-patina underline hover:text-patina-hot" href="tel:+17327377680">
                 (732) 737-7680
               </a>
               .

@@ -7,10 +7,12 @@ export default function MarketingLayout({
   children: React.ReactNode;
 }) {
   return (
-    <>
-      <Header />
-      <main>{children}</main>
-      <Footer />
-    </>
+    <div className="bcn bcn-grain relative min-h-screen">
+      <div className="relative z-10">
+        <Header />
+        <main>{children}</main>
+        <Footer />
+      </div>
+    </div>
   );
 }

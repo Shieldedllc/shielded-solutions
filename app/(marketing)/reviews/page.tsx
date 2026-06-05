@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Star } from "lucide-react";
+import { ArrowUpRight, Star } from "lucide-react";
 import { Section } from "@/components/ui/section";
 import { TestimonialCard } from "@/components/ui/testimonial-card";
 
@@ -47,11 +47,11 @@ export default function ReviewsPage() {
       {/* Hero */}
       <Section gradient>
         <div className="text-center">
-          <p className="section-label !text-brand-300">Reviews</p>
-          <h1 className="mt-2 text-4xl font-extrabold tracking-tight sm:text-5xl">
+          <p className="eyebrow justify-center">Reviews</p>
+          <h1 className="mt-3 text-[clamp(42px,6vw,76px)] font-semibold leading-[1.03] tracking-[-0.03em] text-ink">
             What Our Clients Say
           </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg text-gray-300">
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-ink-muted">
             We let our work speak for itself. Here is what homeowners and
             business operators across Western Oregon and Southern Washington have to say about working
             with us.
@@ -66,12 +66,13 @@ export default function ReviewsPage() {
             {Array.from({ length: 5 }).map((_, i) => (
               <Star
                 key={i}
-                className="h-8 w-8 fill-yellow-400 text-yellow-400"
+                className="h-8 w-8 fill-patina text-patina"
               />
             ))}
           </div>
-          <p className="mt-3 text-3xl font-bold text-charcoal">
-            {overallRating} out of 5
+          <p className="mt-4 font-mono text-3xl font-semibold tracking-[-0.01em] text-ink">
+            {overallRating}{" "}
+            <span className="text-ink-faint">out of 5</span>
           </p>
         </div>
 
@@ -83,27 +84,21 @@ export default function ReviewsPage() {
       </Section>
 
       {/* CTA */}
-      <Section className="!bg-surface">
+      <Section surface>
         <div className="text-center">
-          <h2 className="section-title">
+          <h2 className="text-[clamp(28px,3.5vw,42px)] font-semibold tracking-[-0.02em] text-ink">
             Ready to Join Our Satisfied Clients?
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-gray-600">
+          <p className="mx-auto mt-4 max-w-xl text-ink-muted">
             Start with a free property assessment. No obligation, no pressure.
             Just a conversation about what your property needs.
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <Link
-              href="/book"
-              className="btn-primary gap-2 text-sm"
-            >
+            <Link href="/book" className="btn-patina text-[15px]">
               Book Free Assessment
-              <ArrowRight className="h-4 w-4" />
+              <ArrowUpRight className="h-[17px] w-[17px]" />
             </Link>
-            <Link
-              href="/contact"
-              className="btn-secondary gap-2 text-sm"
-            >
+            <Link href="/contact" className="btn-ghost text-[15px]">
               Contact Us
             </Link>
           </div>

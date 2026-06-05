@@ -4,6 +4,10 @@ import { useState, type FormEvent } from "react";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
+const inputCls =
+  "w-full rounded-lg border border-[rgba(237,239,238,0.12)] bg-[var(--color-base)] px-4 py-2.5 text-sm text-ink outline-none transition placeholder:text-ink-faint focus:border-patina focus:ring-2 focus:ring-[rgba(127,178,168,0.18)]";
+const labelCls = "mb-1.5 block text-[13px] font-medium text-ink-muted";
+
 export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [errorMsg, setErrorMsg] = useState("");
@@ -40,18 +44,18 @@ export function ContactForm() {
 
   if (status === "success") {
     return (
-      <div className="rounded-xl border border-green-200 bg-green-50 p-8 text-center">
-        <p className="text-lg font-semibold text-green-800">
+      <div className="rounded-xl border border-[rgba(127,178,168,0.3)] bg-[rgba(127,178,168,0.08)] p-8 text-center">
+        <p className="text-lg font-semibold text-patina-hot">
           Thanks for reaching out!
         </p>
-        <p className="mt-2 text-sm text-green-700">
+        <p className="mt-2 text-sm text-ink-muted">
           We received your message and will get back to you within one business
           day.
         </p>
         <button
           type="button"
           onClick={() => setStatus("idle")}
-          className="mt-4 text-sm font-medium text-brand-500 hover:underline"
+          className="mt-4 text-sm font-medium text-patina hover:underline"
         >
           Send another message
         </button>
@@ -61,87 +65,55 @@ export function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
-      {/* Name + Email side by side */}
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label
-            htmlFor="name"
-            className="mb-1 block text-sm font-medium text-charcoal"
-          >
-            Name
-          </label>
-          <input
-            id="name"
-            name="name"
-            type="text"
-            required
-            className="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm text-charcoal outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-200"
-            placeholder="Your name"
-          />
+          <label htmlFor="name" className={labelCls}>Name</label>
+          <input id="name" name="name" type="text" required className={inputCls} placeholder="Your name" />
         </div>
         <div>
-          <label
-            htmlFor="email"
-            className="mb-1 block text-sm font-medium text-charcoal"
-          >
-            Email
-          </label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            required
-            className="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm text-charcoal outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-200"
-            placeholder="you@example.com"
-          />
+          <label htmlFor="email" className={labelCls}>Email</label>
+          <input id="email" name="email" type="email" required className={inputCls} placeholder="you@example.com" />
         </div>
       </div>
 
-      {/* Phone */}
-      <div>
-        <label
-          htmlFor="phone"
-          className="mb-1 block text-sm font-medium text-charcoal"
-        >
-          Phone
-        </label>
-        <input
-          id="phone"
-          name="phone"
-          type="tel"
-          className="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm text-charcoal outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-200"
-          placeholder="(555) 123-4567"
-        />
+      <div className="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label htmlFor="phone" className={labelCls}>Phone</label>
+          <input id="phone" name="phone" type="tel" className={inputCls} placeholder="(503) 555-1234" />
+        </div>
+        <div>
+          <label htmlFor="property" className={labelCls}>Property type</label>
+          <select id="property" name="property" className={inputCls} defaultValue="">
+            <option value="" disabled>Select one</option>
+            <option value="residential">Residential</option>
+            <option value="commercial">Commercial</option>
+          </select>
+        </div>
       </div>
 
-      {/* Message */}
       <div>
-        <label
-          htmlFor="message"
-          className="mb-1 block text-sm font-medium text-charcoal"
-        >
-          Message
-        </label>
-        <textarea
-          id="message"
-          name="message"
-          rows={5}
-          required
-          className="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm text-charcoal outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-200"
-          placeholder="Tell us about your security needs"
-        />
+        <label htmlFor="message" className={labelCls}>Message</label>
+        <textarea id="message" name="message" rows={5} required className={inputCls} placeholder="Tell us about your security needs" />
       </div>
 
-      {status === "error" && (
-        <p className="text-sm text-red-600">{errorMsg}</p>
-      )}
+      {/* Honeypot — hidden from humans, catches bots */}
+      <input
+        type="text"
+        name="company_website"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden
+        className="absolute left-[-9999px] h-0 w-0 opacity-0"
+      />
+
+      {status === "error" && <p className="text-sm text-red-400">{errorMsg}</p>}
 
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="btn-primary w-full text-sm disabled:opacity-60"
+        className="btn-patina w-full text-sm disabled:opacity-60"
       >
-        {status === "submitting" ? "Sending..." : "Send Message"}
+        {status === "submitting" ? "Sending…" : "Send Message"}
       </button>
     </form>
   );

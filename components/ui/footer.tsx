@@ -21,31 +21,31 @@ const companyLinks = [
 
 export function Footer() {
   return (
-    <footer className="bg-charcoal text-gray-300">
+    <footer className="site-footer border-t border-[rgba(237,239,238,0.09)] bg-[var(--color-base)] text-ink-muted">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {/* Column 1: Logo + description */}
           <div>
-            <Logo className="[&_span]:text-white [&_svg]:text-brand-400" />
-            <p className="mt-4 text-sm leading-relaxed text-gray-400">
-              Professional security systems for homes and businesses across
-              Western Oregon and Southern Washington. We design, install, and maintain fire detection,
-              intrusion alarms, access control, and surveillance solutions you
-              can count on.
+            <Logo />
+            <p className="mt-5 text-sm leading-relaxed text-ink-muted">
+              Whole-property security for homes and businesses across Western
+              Oregon and Southern Washington. Fire, intrusion, access control,
+              surveillance, networking, and communication — designed, installed,
+              and monitored by one licensed team.
             </p>
           </div>
 
           {/* Column 2: Services */}
           <div>
-            <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-white">
+            <h3 className="mb-4 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-patina">
               Services
             </h3>
-            <ul className="space-y-2">
+            <ul className="space-y-2.5">
               {serviceLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-gray-400 transition-colors hover:text-white"
+                    className="text-sm text-ink-muted transition-colors hover:text-ink"
                   >
                     {link.label}
                   </Link>
@@ -56,15 +56,15 @@ export function Footer() {
 
           {/* Column 3: Company */}
           <div>
-            <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-white">
+            <h3 className="mb-4 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-patina">
               Company
             </h3>
-            <ul className="space-y-2">
+            <ul className="space-y-2.5">
               {companyLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-gray-400 transition-colors hover:text-white"
+                    className="text-sm text-ink-muted transition-colors hover:text-ink"
                   >
                     {link.label}
                   </Link>
@@ -75,50 +75,44 @@ export function Footer() {
 
           {/* Column 4: Contact */}
           <div>
-            <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-white">
+            <h3 className="mb-4 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-patina">
               Contact
             </h3>
-            <ul className="space-y-3">
-              <li className="flex items-center gap-2 text-sm text-gray-400">
-                <Phone className="h-4 w-4 shrink-0 text-brand-400" />
-                <a href="tel:+17327377680" className="hover:text-white">
+            <ul className="space-y-3 font-mono text-[13px]">
+              <li className="flex items-center gap-2.5 text-ink-muted">
+                <Phone className="h-4 w-4 shrink-0 text-patina" />
+                <a href="tel:+17327377680" className="hover:text-ink">
                   (732) 737-7680
                 </a>
               </li>
-              <li className="flex items-center gap-2 text-sm text-gray-400">
-                <Mail className="h-4 w-4 shrink-0 text-brand-400" />
+              <li className="flex items-center gap-2.5 text-ink-muted">
+                <Mail className="h-4 w-4 shrink-0 text-patina" />
                 <a
                   href="mailto:customerservice@shielded.solutions"
-                  className="hover:text-white"
+                  className="hover:text-ink"
                 >
                   customerservice@shielded.solutions
                 </a>
               </li>
-              <li className="flex items-start gap-2 text-sm text-gray-400">
-                <MapPin className="h-4 w-4 shrink-0 text-brand-400 mt-0.5" />
-                Western Oregon & Southern Washington
+              <li className="flex items-start gap-2.5 text-ink-muted">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-patina" />
+                Western Oregon &amp; Southern Washington
               </li>
             </ul>
           </div>
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-gray-800 pt-8 sm:flex-row">
-          <p className="text-sm text-gray-500">
-            &copy; {new Date().getFullYear()} Shielded Solutions. All rights
+        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-[rgba(237,239,238,0.09)] pt-8 sm:flex-row">
+          <p className="text-xs text-ink-faint">
+            &copy; {new Date().getFullYear()} Shielded Solutions LLC. All rights
             reserved.
           </p>
           <div className="flex gap-6">
-            <Link
-              href="/privacy"
-              className="text-sm text-gray-500 hover:text-white"
-            >
+            <Link href="/privacy" className="text-xs text-ink-faint hover:text-ink">
               Privacy Policy
             </Link>
-            <Link
-              href="/terms"
-              className="text-sm text-gray-500 hover:text-white"
-            >
+            <Link href="/terms" className="text-xs text-ink-faint hover:text-ink">
               Terms of Service
             </Link>
           </div>

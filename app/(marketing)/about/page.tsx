@@ -15,11 +15,11 @@ export default function AboutPage() {
       {/* Hero */}
       <Section gradient>
         <div className="text-center">
-          <p className="section-label !text-brand-300">About Us</p>
-          <h1 className="mt-2 text-4xl font-extrabold tracking-tight sm:text-5xl">
+          <p className="eyebrow justify-center">About Us</p>
+          <h1 className="mt-2 text-4xl font-semibold tracking-[-0.02em] text-ink sm:text-5xl">
             Security Is Personal for Us
           </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg text-gray-300">
+          <p className="mx-auto mt-6 max-w-2xl text-lg text-ink-muted">
             We started Shielded Solutions because we believe every home and
             business deserves protection that actually works, installed by
             people who actually care about getting it right.
@@ -30,8 +30,10 @@ export default function AboutPage() {
       {/* Our Story */}
       <Section>
         <div className="mx-auto max-w-3xl">
-          <h2 className="section-title">How We Got Here</h2>
-          <div className="mt-6 space-y-4 text-gray-700 leading-relaxed">
+          <h2 className="text-[clamp(28px,3.5vw,42px)] font-semibold tracking-[-0.02em] text-ink">
+            How We Got Here
+          </h2>
+          <div className="mt-6 space-y-4 leading-relaxed text-ink-muted">
             <p>
               Shielded Solutions was founded by two technicians who spent years
               working inside the security industry and saw the same problems
@@ -57,22 +59,27 @@ export default function AboutPage() {
       </Section>
 
       {/* Founders */}
-      <Section className="!bg-surface">
+      <Section surface>
         <div className="text-center">
-          <p className="section-label">Our Team</p>
-          <h2 className="section-title mt-2">Meet the Founders</h2>
+          <p className="eyebrow justify-center">Our Team</p>
+          <h2 className="mt-2 text-[clamp(28px,3.5vw,42px)] font-semibold tracking-[-0.02em] text-ink">
+            Meet the Founders
+          </h2>
         </div>
         <div className="mt-12 grid gap-10 md:grid-cols-2">
           {/* David */}
-          <div className="rounded-xl border border-gray-100 bg-white p-8">
-            <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-brand-50">
-              <Shield className="h-8 w-8 text-brand-500" />
+          <div className="bcn-card p-8">
+            <div className="mb-4 grid h-16 w-16 place-items-center rounded-full border border-[rgba(237,239,238,0.09)] bg-[var(--color-surface2)]">
+              <Shield className="h-8 w-8 text-patina" strokeWidth={1.5} />
             </div>
-            <h3 className="text-xl font-bold text-charcoal">David Wachter</h3>
-            <p className="mt-1 text-sm font-medium text-brand-500">
+            <div className="mb-4 font-mono text-[11px] tracking-[0.1em] text-ink-faint">
+              PHOTO
+            </div>
+            <h3 className="text-xl font-semibold text-ink">David Wachter</h3>
+            <p className="mt-1 font-mono text-sm font-medium text-patina">
               Licensed Limited Energy Technician
             </p>
-            <div className="mt-4 space-y-3 text-gray-700 leading-relaxed">
+            <div className="mt-4 space-y-3 leading-relaxed text-ink-muted">
               <p>
                 David brings over thirteen years of hands-on experience in
                 intrusion detection, fire alarm systems, and access control. He
@@ -90,15 +97,18 @@ export default function AboutPage() {
           </div>
 
           {/* Matt */}
-          <div className="rounded-xl border border-gray-100 bg-white p-8">
-            <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-brand-50">
-              <Users className="h-8 w-8 text-brand-500" />
+          <div className="bcn-card p-8">
+            <div className="mb-4 grid h-16 w-16 place-items-center rounded-full border border-[rgba(237,239,238,0.09)] bg-[var(--color-surface2)]">
+              <Users className="h-8 w-8 text-patina" strokeWidth={1.5} />
             </div>
-            <h3 className="text-xl font-bold text-charcoal">Matthew Fisher</h3>
-            <p className="mt-1 text-sm font-medium text-brand-500">
+            <div className="mb-4 font-mono text-[11px] tracking-[0.1em] text-ink-faint">
+              PHOTO
+            </div>
+            <h3 className="text-xl font-semibold text-ink">Matthew Fisher</h3>
+            <p className="mt-1 font-mono text-sm font-medium text-patina">
               Networking &amp; Communications Specialist
             </p>
-            <div className="mt-4 space-y-3 text-gray-700 leading-relaxed">
+            <div className="mt-4 space-y-3 leading-relaxed text-ink-muted">
               <p>
                 Matt leads our networking and communication systems practice.
                 His expertise ensures that every IP camera, cloud-connected
@@ -119,41 +129,41 @@ export default function AboutPage() {
       {/* Partners */}
       <Section>
         <div className="text-center">
-          <p className="section-label">Our Partners</p>
-          <h2 className="section-title mt-2">
+          <p className="eyebrow justify-center">Our Partners</p>
+          <h2 className="mt-2 text-[clamp(28px,3.5vw,42px)] font-semibold tracking-[-0.02em] text-ink">
             Backed by Industry Leaders
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-gray-600">
+          <p className="mx-auto mt-4 max-w-2xl text-ink-muted">
             We choose our technology partners carefully. Every product we
             install has earned its place through proven reliability and
             long-term support.
           </p>
         </div>
         <div className="mt-12 grid gap-8 sm:grid-cols-3">
-          <div className="rounded-xl border border-gray-100 bg-white p-6 text-center">
-            <Handshake className="mx-auto mb-4 h-10 w-10 text-brand-500" />
-            <h3 className="text-lg font-bold text-charcoal">Honeywell</h3>
-            <p className="mt-2 text-sm text-gray-600 leading-relaxed">
+          <div className="bcn-card p-6 text-center">
+            <Handshake className="mx-auto mb-4 h-10 w-10 text-patina" strokeWidth={1.5} />
+            <h3 className="text-lg font-semibold text-ink">Honeywell</h3>
+            <p className="mt-2 text-sm leading-relaxed text-ink-muted">
               A global leader in building automation and fire safety. Their
               panels, sensors, and detection equipment form the backbone of our
               fire and intrusion systems.
             </p>
           </div>
-          <div className="rounded-xl border border-gray-100 bg-white p-6 text-center">
-            <Handshake className="mx-auto mb-4 h-10 w-10 text-brand-500" />
-            <h3 className="text-lg font-bold text-charcoal">Alarm.com</h3>
-            <p className="mt-2 text-sm text-gray-600 leading-relaxed">
+          <div className="bcn-card p-6 text-center">
+            <Handshake className="mx-auto mb-4 h-10 w-10 text-patina" strokeWidth={1.5} />
+            <h3 className="text-lg font-semibold text-ink">Alarm.com</h3>
+            <p className="mt-2 text-sm leading-relaxed text-ink-muted">
               The pioneer in smart security solutions. Alarm.com powers our
               mobile alerts, video verification, and remote system management
               for both residential and commercial clients.
             </p>
           </div>
-          <div className="rounded-xl border border-gray-100 bg-white p-6 text-center">
-            <Users className="mx-auto mb-4 h-10 w-10 text-brand-500" />
-            <h3 className="text-lg font-bold text-charcoal">
+          <div className="bcn-card p-6 text-center">
+            <Users className="mx-auto mb-4 h-10 w-10 text-patina" strokeWidth={1.5} />
+            <h3 className="text-lg font-semibold text-ink">
               Contractor Network
             </h3>
-            <p className="mt-2 text-sm text-gray-600 leading-relaxed">
+            <p className="mt-2 text-sm leading-relaxed text-ink-muted">
               For larger projects, we work with a vetted pool of skilled
               contractors who meet our quality standards. This allows us to
               scale without cutting corners on workmanship.
@@ -163,32 +173,34 @@ export default function AboutPage() {
       </Section>
 
       {/* Credentials */}
-      <Section className="!bg-surface">
+      <Section surface>
         <div className="text-center">
-          <p className="section-label">Credentials</p>
-          <h2 className="section-title mt-2">Licensed, Insured, Accountable</h2>
+          <p className="eyebrow justify-center">Credentials</p>
+          <h2 className="mt-2 text-[clamp(28px,3.5vw,42px)] font-semibold tracking-[-0.02em] text-ink">
+            Licensed, Insured, Accountable
+          </h2>
         </div>
         <div className="mx-auto mt-10 grid max-w-4xl gap-6 sm:grid-cols-3">
           <div className="flex flex-col items-center text-center">
-            <Award className="mb-3 h-10 w-10 text-brand-500" />
-            <h3 className="font-semibold text-charcoal">Licensed Technician</h3>
-            <p className="mt-1 text-sm text-gray-600">
+            <Award className="mb-3 h-10 w-10 text-patina" strokeWidth={1.5} />
+            <h3 className="font-semibold text-ink">Licensed Technician</h3>
+            <p className="mt-1 text-sm text-ink-muted">
               Led by a Licensed Limited Energy Technician with 13+ years of
               field experience across Oregon &amp; Washington.
             </p>
           </div>
           <div className="flex flex-col items-center text-center">
-            <Shield className="mb-3 h-10 w-10 text-brand-500" />
-            <h3 className="font-semibold text-charcoal">Fully Insured</h3>
-            <p className="mt-1 text-sm text-gray-600">
+            <Shield className="mb-3 h-10 w-10 text-patina" strokeWidth={1.5} />
+            <h3 className="font-semibold text-ink">Fully Insured</h3>
+            <p className="mt-1 text-sm text-ink-muted">
               General liability and workers&apos; compensation coverage on
               every job we perform.
             </p>
           </div>
           <div className="flex flex-col items-center text-center">
-            <Handshake className="mb-3 h-10 w-10 text-brand-500" />
-            <h3 className="font-semibold text-charcoal">13+ Years</h3>
-            <p className="mt-1 text-sm text-gray-600">
+            <Handshake className="mb-3 h-10 w-10 text-patina" strokeWidth={1.5} />
+            <h3 className="font-semibold text-ink">13+ Years</h3>
+            <p className="mt-1 text-sm text-ink-muted">
               Over a decade of real-world experience across residential and
               commercial security.
             </p>
@@ -199,18 +211,15 @@ export default function AboutPage() {
       {/* CTA */}
       <Section gradient>
         <div className="text-center">
-          <h2 className="text-3xl font-bold md:text-4xl">
+          <h2 className="text-[clamp(28px,3.5vw,42px)] font-semibold tracking-[-0.02em] text-ink">
             Let Us Show You What We Can Do
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-lg text-gray-300">
+          <p className="mx-auto mt-4 max-w-xl text-lg text-ink-muted">
             Book a free property assessment. No sales pitch, no obligation.
             Just honest advice from licensed professionals who know security
             inside and out.
           </p>
-          <Link
-            href="/book"
-            className="btn-white mt-8 gap-2 px-8 py-3 text-base"
-          >
+          <Link href="/book" className="btn-patina mt-8 text-base">
             Book Free Assessment
             <ArrowRight className="h-4 w-4" />
           </Link>

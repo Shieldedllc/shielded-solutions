@@ -14,26 +14,30 @@ export function TestimonialCard({
   company,
 }: TestimonialCardProps) {
   return (
-    <div className="rounded-xl border border-gray-100 bg-white p-6">
-      <div className="mb-3 flex gap-0.5">
+    <figure className="bcn-card m-0 p-7">
+      <div
+        className="mb-4 flex gap-0.5"
+        aria-label={`${rating} out of 5 stars`}
+      >
         {Array.from({ length: 5 }).map((_, i) => (
           <Star
             key={i}
-            className={`h-5 w-5 ${
+            aria-hidden
+            className={`h-[15px] w-[15px] ${
               i < rating
-                ? "fill-yellow-400 text-yellow-400"
-                : "fill-gray-200 text-gray-200"
+                ? "fill-patina text-patina"
+                : "fill-[rgba(237,239,238,0.12)] text-[rgba(237,239,238,0.12)]"
             }`}
           />
         ))}
       </div>
-      <p className="mb-4 text-gray-700 leading-relaxed">
+      <blockquote className="text-[15px] leading-relaxed text-ink">
         &ldquo;{quote}&rdquo;
-      </p>
-      <div>
-        <p className="font-semibold text-charcoal">{name}</p>
-        {company && <p className="text-sm text-gray-500">{company}</p>}
-      </div>
-    </div>
+      </blockquote>
+      <figcaption className="mt-5 text-[13.5px] text-ink-muted">
+        <span className="font-semibold text-ink">{name}</span>
+        {company && <> · {company}</>}
+      </figcaption>
+    </figure>
   );
 }

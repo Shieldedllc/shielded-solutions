@@ -15,6 +15,18 @@
   --color-surface: #f0f7ff;
   --color-charcoal: #0f172a;
   --font-sans: "Inter", system-ui, sans-serif;
+
+  /* ── Beacon theme (marketing only; scoped under .bcn) ── */
+  --color-base: #0a0c0d;
+  --color-surface1: #11171a;
+  --color-surface2: #171f22;
+  --color-patina: #7fb2a8;
+  --color-patina-hot: #a4d4cb;
+  --color-ink: #edefee;
+  --color-ink-muted: #8a9398;
+  --color-ink-faint: #5b6468;
+  --font-display: var(--font-geist), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 body {
@@ -84,6 +96,120 @@ body {
   @media (min-width: 768px) {
     font-size: 2.25rem;
   }
+}
+
+/* =============================================================================
+   Beacon — marketing theme. Scoped under .bcn so the admin/portal and the
+   legal-document styles below are completely unaffected.
+   ============================================================================= */
+
+.bcn {
+  background-color: var(--color-base);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+}
+.bcn ::selection {
+  background: rgba(127, 178, 168, 0.3);
+}
+
+/* Film-grain texture overlay */
+.bcn-grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@utility eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-patina);
+}
+
+@utility btn-patina {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1.6rem;
+  border-radius: 999px;
+  background-color: var(--color-patina);
+  color: #06201b;
+  font-weight: 600;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 34px -12px var(--color-patina);
+  }
+}
+
+@utility btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(237, 239, 238, 0.12);
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  transition: border-color 0.15s ease, color 0.15s ease;
+  &:hover {
+    border-color: rgba(127, 178, 168, 0.4);
+    color: var(--color-patina-hot);
+  }
+}
+
+@utility bcn-card {
+  border: 1px solid rgba(237, 239, 238, 0.09);
+  border-radius: 0.9rem;
+  background-color: var(--color-surface1);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+@utility bcn-hover-card {
+  &:hover {
+    background-color: var(--color-surface2);
+    border-color: rgba(127, 178, 168, 0.22);
+  }
+}
+
+@utility eyebrow-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-patina);
+  border: 1px solid rgba(127, 178, 168, 0.22);
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem;
+}
+
+.bcn-reveal {
+  animation: bcnUp 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.bcn-d1 { animation-delay: 0.08s; }
+.bcn-d2 { animation-delay: 0.16s; }
+.bcn-d3 { animation-delay: 0.24s; }
+@keyframes bcnUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bcn-reveal { animation: none; }
 }
 
 /* =============================================================================

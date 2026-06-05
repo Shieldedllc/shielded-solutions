@@ -8,7 +8,7 @@ import {
   Wifi,
   Radio,
   ArrowRight,
-  CheckCircle,
+  Check,
   ChevronDown,
 } from "lucide-react";
 import { Section } from "@/components/ui/section";
@@ -169,11 +169,11 @@ export default function ServicesPage() {
       {/* Hero */}
       <Section gradient>
         <div className="text-center">
-          <p className="section-label !text-brand-300">What We Do</p>
-          <h1 className="mt-2 text-4xl font-extrabold tracking-tight sm:text-5xl">
+          <div className="eyebrow justify-center">What We Do</div>
+          <h1 className="mt-3 text-[clamp(38px,5.5vw,64px)] font-semibold leading-[1.05] tracking-[-0.03em] text-ink">
             Security Services Built Around Your Property
           </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg text-gray-300">
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-ink-muted">
             Six specialized disciplines, backed by over a decade of field
             experience and partnerships with the industry&apos;s most trusted
             manufacturers. Every system we install is designed for your
@@ -186,51 +186,65 @@ export default function ServicesPage() {
       {serviceDetails.map((service, i) => {
         const Icon = service.icon;
         const isAlt = i % 2 === 1;
+        const photoNum = String(i + 1).padStart(2, "0");
         return (
-          <Section
-            key={service.id}
-            id={service.id}
-            className={isAlt ? "!bg-surface" : ""}
-          >
+          <Section key={service.id} id={service.id} surface={isAlt}>
             <div className="flex items-center gap-4">
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-brand-50">
-                <Icon className="h-7 w-7 text-brand-500" />
+              <div className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-[rgba(127,178,168,0.12)]">
+                <Icon className="h-7 w-7 text-patina" strokeWidth={1.5} />
               </div>
-              <h2 className="text-2xl font-bold text-charcoal sm:text-3xl">
+              <h2 className="text-[clamp(28px,3.5vw,42px)] font-semibold tracking-[-0.02em] text-ink">
                 {service.title}
               </h2>
             </div>
 
-            <div className="mt-8 grid gap-10 lg:grid-cols-5">
+            <div className="mt-10 grid gap-10 lg:grid-cols-5">
               <div className="space-y-4 lg:col-span-3">
                 {service.paragraphs.map((p, j) => (
-                  <p key={j} className="leading-relaxed text-gray-700">
+                  <p key={j} className="leading-relaxed text-ink-muted">
                     {p}
                   </p>
                 ))}
+
+                {/* Photo slot */}
+                <div className="relative mt-4 aspect-[16/9] overflow-hidden rounded-2xl border border-[rgba(237,239,238,0.09)] bg-[linear-gradient(160deg,var(--color-surface2),var(--color-base))]">
+                  <div className="absolute inset-0 grid place-items-center text-center text-ink-faint">
+                    <div>
+                      <Icon
+                        className="mx-auto h-9 w-9 text-patina opacity-70"
+                        strokeWidth={1.5}
+                      />
+                      <div className="mt-3 font-mono text-[11px] tracking-[0.1em]">
+                        PHOTO: {service.title.toUpperCase()}
+                      </div>
+                    </div>
+                  </div>
+                  <div className="absolute inset-x-5 bottom-4 flex justify-between font-mono text-[11px] text-ink-muted">
+                    <span>FIG. {photoNum}</span>
+                    <span className="text-patina">● LIVE</span>
+                  </div>
+                </div>
               </div>
+
               <div className="lg:col-span-2">
-                <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-brand-500">
-                  What&apos;s Included
-                </h3>
-                <ul className="space-y-3">
-                  {service.features.map((feature) => (
-                    <li
-                      key={feature}
-                      className="flex items-start gap-2 text-gray-700"
-                    >
-                      <CheckCircle className="mt-0.5 h-5 w-5 shrink-0 text-brand-500" />
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  href="/book"
-                  className="btn-primary mt-8 gap-2 text-sm"
-                >
-                  Get a Free Quote
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
+                <div className="bcn-card p-7">
+                  <h3 className="eyebrow">What&apos;s Included</h3>
+                  <ul className="mt-5 space-y-3">
+                    {service.features.map((feature) => (
+                      <li
+                        key={feature}
+                        className="flex items-start gap-2.5 text-[14.5px] leading-snug text-ink"
+                      >
+                        <Check className="mt-0.5 h-[18px] w-[18px] shrink-0 text-patina" />
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+                  <Link href="/book" className="btn-patina mt-7 text-sm">
+                    Get a Free Quote
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </div>
               </div>
             </div>
           </Section>
@@ -240,39 +254,38 @@ export default function ServicesPage() {
       {/* FAQ */}
       <Section gradient>
         <div className="text-center">
-          <p className="section-label !text-brand-300">FAQ</p>
-          <h2 className="mt-2 text-3xl font-bold md:text-4xl">
+          <div className="eyebrow justify-center">FAQ</div>
+          <h2 className="mt-3 text-[clamp(28px,3.5vw,42px)] font-semibold tracking-[-0.02em] text-ink">
             Common Questions
           </h2>
         </div>
-        <div className="mx-auto mt-12 max-w-3xl divide-y divide-white/10">
+        <div className="mx-auto mt-12 max-w-3xl divide-y divide-[rgba(237,239,238,0.09)] border-y border-[rgba(237,239,238,0.09)]">
           {faqs.map((faq) => (
             <details key={faq.question} className="group py-6">
-              <summary className="flex cursor-pointer items-center justify-between text-lg font-semibold">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold text-ink transition-colors group-hover:text-patina-hot">
                 {faq.question}
-                <ChevronDown className="h-5 w-5 shrink-0 transition-transform group-open:rotate-180" />
+                <ChevronDown className="h-5 w-5 shrink-0 text-patina transition-transform group-open:rotate-180" />
               </summary>
-              <p className="mt-4 leading-relaxed text-gray-300">{faq.answer}</p>
+              <p className="mt-4 leading-relaxed text-ink-muted">
+                {faq.answer}
+              </p>
             </details>
           ))}
         </div>
       </Section>
 
       {/* CTA */}
-      <Section>
+      <Section surface>
         <div className="text-center">
-          <h2 className="section-title">
+          <h2 className="text-[clamp(28px,3.5vw,42px)] font-semibold tracking-[-0.02em] text-ink">
             Not Sure Which Services You Need?
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-gray-600">
+          <p className="mx-auto mt-4 max-w-xl leading-relaxed text-ink-muted">
             That is exactly what our free assessment is for. We will evaluate
             your property and recommend only the systems that make sense for
             your situation.
           </p>
-          <Link
-            href="/book"
-            className="btn-primary mt-8 gap-2 px-8 py-3 text-base"
-          >
+          <Link href="/book" className="btn-patina mt-8 text-base">
             Schedule Your Free Assessment
             <ArrowRight className="h-4 w-4" />
           </Link>

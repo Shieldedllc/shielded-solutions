@@ -14,11 +14,11 @@ export default function PrivacyPage() {
     <>
       <Section gradient>
         <div className="text-center">
-          <p className="section-label !text-brand-300">Privacy</p>
-          <h1 className="mt-2 text-4xl font-extrabold tracking-tight sm:text-5xl">
+          <p className="eyebrow mx-auto w-fit">Privacy</p>
+          <h1 className="mt-2 text-4xl font-semibold tracking-[-0.02em] sm:text-5xl">
             Privacy Policy
           </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg text-gray-300">
+          <p className="mx-auto mt-6 max-w-2xl text-lg text-ink-muted">
             Your security is our business, and that includes your information.
             Last updated {updated}.
           </p>
@@ -26,9 +26,9 @@ export default function PrivacyPage() {
       </Section>
 
       <Section>
-        <div className="legal mx-auto max-w-3xl space-y-8 text-gray-700">
+        <div className="legal mx-auto max-w-3xl space-y-8 text-ink-muted">
           <div>
-            <h2 className="text-xl font-bold text-charcoal">Information we collect</h2>
+            <h2 className="text-xl font-bold text-ink">Information we collect</h2>
             <p className="mt-2 leading-relaxed">
               When you request a quote, book an assessment, or contact us, we
               collect the details you provide such as your name, phone number,
@@ -38,7 +38,7 @@ export default function PrivacyPage() {
             </p>
           </div>
           <div>
-            <h2 className="text-xl font-bold text-charcoal">How we use it</h2>
+            <h2 className="text-xl font-bold text-ink">How we use it</h2>
             <p className="mt-2 leading-relaxed">
               We use your information to respond to inquiries, schedule and
               perform work, provide monitoring and support, send service and
@@ -47,7 +47,7 @@ export default function PrivacyPage() {
             </p>
           </div>
           <div>
-            <h2 className="text-xl font-bold text-charcoal">Sharing</h2>
+            <h2 className="text-xl font-bold text-ink">Sharing</h2>
             <p className="mt-2 leading-relaxed">
               We share information only as needed to deliver our services, for
               example with our monitoring partners, manufacturers whose
@@ -57,7 +57,7 @@ export default function PrivacyPage() {
             </p>
           </div>
           <div>
-            <h2 className="text-xl font-bold text-charcoal">Data security</h2>
+            <h2 className="text-xl font-bold text-ink">Data security</h2>
             <p className="mt-2 leading-relaxed">
               We take reasonable administrative, technical, and physical
               measures to protect your information. No method of transmission or
@@ -66,7 +66,7 @@ export default function PrivacyPage() {
             </p>
           </div>
           <div>
-            <h2 className="text-xl font-bold text-charcoal">Your choices</h2>
+            <h2 className="text-xl font-bold text-ink">Your choices</h2>
             <p className="mt-2 leading-relaxed">
               You may request access to, correction of, or deletion of your
               personal information, and you may opt out of marketing
@@ -75,14 +75,14 @@ export default function PrivacyPage() {
             </p>
           </div>
           <div>
-            <h2 className="text-xl font-bold text-charcoal">Contact</h2>
+            <h2 className="text-xl font-bold text-ink">Contact</h2>
             <p className="mt-2 leading-relaxed">
               Questions about this policy? Email{" "}
-              <a className="text-brand-600 underline" href="mailto:customerservice@shielded.solutions">
+              <a className="text-patina underline hover:text-patina-hot" href="mailto:customerservice@shielded.solutions">
                 customerservice@shielded.solutions
               </a>{" "}
               or call{" "}
-              <a className="text-brand-600 underline" href="tel:+17327377680">
+              <a className="text-patina underline hover:text-patina-hot" href="tel:+17327377680">
                 (732) 737-7680
               </a>
               .
