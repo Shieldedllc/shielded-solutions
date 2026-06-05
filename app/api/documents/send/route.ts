@@ -41,11 +41,11 @@ export async function POST(request: Request) {
     const customer = doc.customers;
     if (customer?.email) {
       const origin =
-        process.env.NEXT_PUBLIC_SITE_URL || "https://shieldedsolutions.com";
+        process.env.NEXT_PUBLIC_SITE_URL || "https://shielded.solutions";
       const signingLink = `${origin}/portal/documents/sign/${doc.access_token}`;
 
       await resend.emails.send({
-        from: "Shielded Solutions <documents@shieldedsolutions.com>",
+        from: "Shielded Solutions <documents@shielded.solutions>",
         to: customer.email,
         subject: `Document ready for signing: ${doc.title}`,
         html: `

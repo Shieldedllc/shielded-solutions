@@ -80,9 +80,9 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <p className="font-semibold text-charcoal">Hours</p>
-                  <p className="text-gray-600">Monday through Friday: 8am to 6pm</p>
-                  <p className="text-gray-600">Saturday: 9am to 2pm</p>
-                  <p className="text-gray-600">Sunday: Closed</p>
+                  <p className="text-gray-600">Phone: Every day, 8am to 10pm</p>
+                  <p className="text-gray-600">Scheduling: Monday&ndash;Friday, 8am to 5pm</p>
+                  <p className="text-gray-600">Emergency availability on request</p>
                 </div>
               </div>
 

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { resend } from "@/lib/resend";
 
-const ADMIN_EMAIL = process.env.ADMIN_EMAIL || "info@shieldedsolutions.com";
+const ADMIN_EMAIL = process.env.ADMIN_EMAIL || "info@shielded.solutions";
 
 export async function POST(request: Request) {
   try {
@@ -35,7 +35,7 @@ export async function POST(request: Request) {
     }
 
     await resend.emails.send({
-      from: "Shielded Solutions <noreply@shieldedsolutions.com>",
+      from: "Shielded Solutions <noreply@shielded.solutions>",
       to: ADMIN_EMAIL,
       replyTo: email,
       subject: `New Contact Form Submission from ${name.trim()}`,

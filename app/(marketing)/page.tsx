@@ -93,7 +93,7 @@ const jsonLd = {
   name: "Shielded Solutions",
   description:
     "Licensed security professionals providing fire alarm, intrusion detection, access control, surveillance, networking, and communication systems for homes and businesses in Oregon & Washington.",
-  url: "https://www.shieldedsolutions.com",
+  url: "https://shielded.solutions",
   telephone: "+17327377680",
   email: "customerservice@shielded.solutions",
   areaServed: {
@@ -118,13 +118,7 @@ const jsonLd = {
       "@type": "OpeningHoursSpecification",
       dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
       opens: "08:00",
-      closes: "18:00",
-    },
-    {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: "Saturday",
-      opens: "09:00",
-      closes: "14:00",
+      closes: "17:00",
     },
   ],
 };

@@ -43,7 +43,7 @@ export async function POST(request: Request) {
     const customer = invoice.customers;
     if (customer?.email) {
       await resend.emails.send({
-        from: "Shielded Solutions <billing@shieldedsolutions.com>",
+        from: "Shielded Solutions <billing@shielded.solutions>",
         to: customer.email,
         subject: `Invoice from Shielded Solutions for ${formatCurrency(invoice.amount)}`,
         html: `

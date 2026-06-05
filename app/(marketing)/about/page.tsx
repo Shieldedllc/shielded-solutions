@@ -171,10 +171,10 @@ export default function AboutPage() {
         <div className="mx-auto mt-10 grid max-w-4xl gap-6 sm:grid-cols-3">
           <div className="flex flex-col items-center text-center">
             <Award className="mb-3 h-10 w-10 text-brand-500" />
-            <h3 className="font-semibold text-charcoal">PA Licensed</h3>
+            <h3 className="font-semibold text-charcoal">Licensed Technician</h3>
             <p className="mt-1 text-sm text-gray-600">
-              Limited Energy Technician license held by our
-              principal installer.
+              Led by a Licensed Limited Energy Technician with 13+ years of
+              field experience across Oregon &amp; Washington.
             </p>
           </div>
           <div className="flex flex-col items-center text-center">

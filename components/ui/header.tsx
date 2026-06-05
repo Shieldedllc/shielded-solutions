@@ -1,13 +1,9 @@
-import { createClient } from "@/lib/supabase/server";
 import { HeaderClient } from "./header-client";
 
-export async function Header() {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  const isAdmin = user?.user_metadata?.role === "admin";
-
-  return <HeaderClient isSignedIn={!!user} isAdmin={isAdmin} />;
+// The marketing header is intentionally auth-agnostic so public pages can be
+// statically rendered (better TTFB/CWV). Signed-in users reach their area via
+// the Sign In link; the admin and portal sections have their own auth-aware
+// layouts.
+export function Header() {
+  return <HeaderClient isSignedIn={false} isAdmin={false} />;
 }
