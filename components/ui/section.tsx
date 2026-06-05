@@ -34,7 +34,7 @@ export function Section({
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(900px 520px at 78% 6%, rgba(127,178,168,0.10), transparent 60%), radial-gradient(700px 480px at 6% 92%, rgba(127,178,168,0.05), transparent 55%)",
+              "radial-gradient(900px 520px at 78% 6%, rgba(90,166,214,0.10), transparent 60%), radial-gradient(700px 480px at 6% 92%, rgba(90,166,214,0.05), transparent 55%)",
           }}
         />
       )}

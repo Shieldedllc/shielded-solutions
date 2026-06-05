@@ -97,7 +97,7 @@ export default function HomePage() {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(900px 520px at 78% 4%, rgba(127,178,168,0.10), transparent 60%), radial-gradient(700px 480px at 6% 92%, rgba(127,178,168,0.05), transparent 55%)",
+              "radial-gradient(900px 520px at 78% 4%, rgba(90,166,214,0.10), transparent 60%), radial-gradient(700px 480px at 6% 92%, rgba(90,166,214,0.05), transparent 55%)",
           }}
         />
         <div className="relative mx-auto grid max-w-7xl items-center gap-14 pb-24 lg:grid-cols-[1.15fr_0.85fr]">
@@ -217,7 +217,7 @@ export default function HomePage() {
               ["One accountable team", "The people who design it install it and service it. No subcontractor roulette."],
             ].map(([t, d]) => (
               <div key={t} className="flex gap-3.5 rounded-xl border border-[rgba(237,239,238,0.09)] bg-[var(--color-base)] p-5">
-                <div className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[rgba(127,178,168,0.12)]">
+                <div className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[rgba(90,166,214,0.12)]">
                   <Check className="h-[17px] w-[17px] text-patina" />
                 </div>
                 <div>
@@ -271,7 +271,7 @@ export default function HomePage() {
               availability on request.
             </p>
           </div>
-          <div className="flex flex-col justify-center gap-4 rounded-2xl border border-[rgba(127,178,168,0.22)] bg-[linear-gradient(150deg,rgba(127,178,168,0.08),var(--color-base))] p-8">
+          <div className="flex flex-col justify-center gap-4 rounded-2xl border border-[rgba(90,166,214,0.22)] bg-[linear-gradient(150deg,rgba(90,166,214,0.08),var(--color-base))] p-8">
             <h3 className="text-2xl font-semibold">Ready when you are.</h3>
             <p className="text-[15px] text-ink-muted">
               Free, no-pressure on-site assessment. We walk the property and

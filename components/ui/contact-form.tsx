@@ -5,7 +5,7 @@ import { useState, type FormEvent } from "react";
 type Status = "idle" | "submitting" | "success" | "error";
 
 const inputCls =
-  "w-full rounded-lg border border-[rgba(237,239,238,0.12)] bg-[var(--color-base)] px-4 py-2.5 text-sm text-ink outline-none transition placeholder:text-ink-faint focus:border-patina focus:ring-2 focus:ring-[rgba(127,178,168,0.18)]";
+  "w-full rounded-lg border border-[rgba(237,239,238,0.12)] bg-[var(--color-base)] px-4 py-2.5 text-sm text-ink outline-none transition placeholder:text-ink-faint focus:border-patina focus:ring-2 focus:ring-[rgba(90,166,214,0.18)]";
 const labelCls = "mb-1.5 block text-[13px] font-medium text-ink-muted";
 
 export function ContactForm() {
@@ -44,7 +44,7 @@ export function ContactForm() {
 
   if (status === "success") {
     return (
-      <div className="rounded-xl border border-[rgba(127,178,168,0.3)] bg-[rgba(127,178,168,0.08)] p-8 text-center">
+      <div className="rounded-xl border border-[rgba(90,166,214,0.3)] bg-[rgba(90,166,214,0.08)] p-8 text-center">
         <p className="text-lg font-semibold text-patina-hot">
           Thanks for reaching out!
         </p>

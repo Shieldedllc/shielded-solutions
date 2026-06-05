@@ -76,7 +76,7 @@ export default function ServiceAreaPage() {
         <div className="mx-auto mt-10 grid max-w-4xl gap-8 sm:grid-cols-3">
           {hours.map((h) => (
             <div key={h.name} className="bcn-card p-6 text-center">
-              <div className="mx-auto mb-4 flex h-11 w-11 items-center justify-center rounded-lg bg-[rgba(127,178,168,0.12)]">
+              <div className="mx-auto mb-4 flex h-11 w-11 items-center justify-center rounded-lg bg-[rgba(90,166,214,0.12)]">
                 <h.icon className="h-5 w-5 text-patina" />
               </div>
               <h3 className="font-mono text-[13px] uppercase tracking-[0.12em] text-ink">

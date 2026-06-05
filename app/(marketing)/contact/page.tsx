@@ -45,7 +45,7 @@ export default function ContactPage() {
             </h2>
             <div className="space-y-6">
               <div className="flex items-start gap-4">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[rgba(127,178,168,0.12)]">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[rgba(90,166,214,0.12)]">
                   <Phone className="h-5 w-5 text-patina" />
                 </div>
                 <div>
@@ -60,7 +60,7 @@ export default function ContactPage() {
               </div>
 
               <div className="flex items-start gap-4">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[rgba(127,178,168,0.12)]">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[rgba(90,166,214,0.12)]">
                   <Mail className="h-5 w-5 text-patina" />
                 </div>
                 <div>
@@ -75,7 +75,7 @@ export default function ContactPage() {
               </div>
 
               <div className="flex items-start gap-4">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[rgba(127,178,168,0.12)]">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[rgba(90,166,214,0.12)]">
                   <Clock className="h-5 w-5 text-patina" />
                 </div>
                 <div>
@@ -87,7 +87,7 @@ export default function ContactPage() {
               </div>
 
               <div className="flex items-start gap-4">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[rgba(127,178,168,0.12)]">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[rgba(90,166,214,0.12)]">
                   <MapPin className="h-5 w-5 text-patina" />
                 </div>
                 <div>

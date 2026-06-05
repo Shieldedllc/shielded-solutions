@@ -78,14 +78,14 @@ const themes = [
     palette: [
       { name: "Base", hex: "#0A0C0D" },
       { name: "Surface", hex: "#13191C" },
-      { name: "Patina", hex: "#7FB2A8" },
+      { name: "Patina", hex: "#5aa6d6" },
       { name: "Ink", hex: "#EDEFEE" },
       { name: "Muted", hex: "#8A9398" },
     ],
     preview: {
       bg: "#0A0C0D",
       surface: "#13191C",
-      accent: "#7FB2A8",
+      accent: "#5aa6d6",
       accentSoft: "#1A2124",
       ink: "#EDEFEE",
       muted: "#8A9398",

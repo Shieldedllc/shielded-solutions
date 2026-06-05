@@ -22,13 +22,13 @@ export const metadata: Metadata = {
 const BASE = "#0A0C0D";
 const SURFACE = "#11171A";
 const SURFACE_2 = "#171F22";
-const PATINA = "#7FB2A8";
-const PATINA_HOT = "#A4D4CB";
+const PATINA = "#5aa6d6";
+const PATINA_HOT = "#8fc9ec";
 const INK = "#EDEFEE";
 const INK_MUTED = "#8A9398";
 const FAINT = "#5B6468";
 const HAIR = "rgba(237,239,238,0.09)";
-const HAIR_HOT = "rgba(127,178,168,0.22)";
+const HAIR_HOT = "rgba(90,166,214,0.22)";
 
 const FONT = "var(--font-geist), system-ui, sans-serif";
 const MONO = "var(--font-geist-mono), ui-monospace, monospace";
@@ -82,7 +82,7 @@ export default function BeaconPreview() {
 
       {/* ── Hero ── */}
       <section style={{ position: "relative" }}>
-        <div style={{ position: "absolute", inset: 0, background: `radial-gradient(900px 520px at 78% 8%, rgba(127,178,168,0.10), transparent 60%), radial-gradient(700px 500px at 8% 90%, rgba(127,178,168,0.05), transparent 55%)`, pointerEvents: "none" }} />
+        <div style={{ position: "absolute", inset: 0, background: `radial-gradient(900px 520px at 78% 8%, rgba(90,166,214,0.10), transparent 60%), radial-gradient(700px 500px at 8% 90%, rgba(90,166,214,0.05), transparent 55%)`, pointerEvents: "none" }} />
         <div style={{ position: "relative", maxWidth: 1240, margin: "0 auto", padding: "104px 28px 88px", display: "grid", gridTemplateColumns: "1.15fr 0.85fr", gap: 56, alignItems: "center" }} className="bcn-hero">
           <div className="bcn-reveal">
             <div style={{ display: "inline-flex", alignItems: "center", gap: 10, fontSize: 11, letterSpacing: "0.2em", textTransform: "uppercase", color: PATINA, fontFamily: MONO, border: `1px solid ${HAIR_HOT}`, borderRadius: 999, padding: "6px 14px", marginBottom: 30 }}>
@@ -166,7 +166,7 @@ export default function BeaconPreview() {
               ["One accountable team", "The people who design it install it and service it. No subcontractor roulette."],
             ].map(([t, d]) => (
               <div key={t} style={{ display: "flex", gap: 14, padding: "20px 22px", borderRadius: 13, border: `1px solid ${HAIR}`, background: BASE }}>
-                <div style={{ flexShrink: 0, width: 34, height: 34, borderRadius: 9, display: "grid", placeItems: "center", background: "rgba(127,178,168,0.12)" }}><Check size={17} style={{ color: PATINA }} /></div>
+                <div style={{ flexShrink: 0, width: 34, height: 34, borderRadius: 9, display: "grid", placeItems: "center", background: "rgba(90,166,214,0.12)" }}><Check size={17} style={{ color: PATINA }} /></div>
                 <div><div style={{ fontWeight: 600, fontSize: 15.5 }}>{t}</div><div style={{ color: INK_MUTED, fontSize: 14, marginTop: 3, lineHeight: 1.5 }}>{d}</div></div>
               </div>
             ))}
@@ -197,7 +197,7 @@ export default function BeaconPreview() {
             <h2 style={{ fontSize: "clamp(26px,3vw,38px)", fontWeight: 600, letterSpacing: "-0.02em", margin: "12px 0 16px", lineHeight: 1.1 }}>Western Oregon &amp; Southern Washington.</h2>
             <p style={{ color: INK_MUTED, fontSize: 15.5, lineHeight: 1.6 }}>Serving the greater Portland metro on both sides of the river. Phone every day 8am–10pm · scheduling Mon–Fri 8am–5pm · emergency availability on request.</p>
           </div>
-          <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", gap: 18, padding: "32px 30px", borderRadius: 16, border: `1px solid ${HAIR_HOT}`, background: `linear-gradient(150deg, rgba(127,178,168,0.08), ${BASE})` }}>
+          <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", gap: 18, padding: "32px 30px", borderRadius: 16, border: `1px solid ${HAIR_HOT}`, background: `linear-gradient(150deg, rgba(90,166,214,0.08), ${BASE})` }}>
             <h3 style={{ fontSize: 24, fontWeight: 600, margin: 0 }}>Ready when you are.</h3>
             <p style={{ color: INK_MUTED, margin: 0, fontSize: 15 }}>Free, no-pressure on-site assessment. We walk the property and give you a straight recommendation.</p>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
@@ -242,7 +242,7 @@ export default function BeaconPreview() {
 
 function Mark() {
   return (
-    <span style={{ display: "grid", placeItems: "center", width: 30, height: 30, borderRadius: 8, border: "1px solid rgba(127,178,168,0.4)", color: "#7FB2A8" }}>
+    <span style={{ display: "grid", placeItems: "center", width: 30, height: 30, borderRadius: 8, border: "1px solid rgba(90,166,214,0.4)", color: "#5aa6d6" }}>
       <ShieldCheck size={16} strokeWidth={1.75} />
     </span>
   );
