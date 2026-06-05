@@ -27,7 +27,7 @@ const PATINA_HOT = "#8fc9ec";
 const INK = "#EDEFEE";
 const INK_MUTED = "#8A9398";
 const FAINT = "#5B6468";
-const HAIR = "rgba(237,239,238,0.09)";
+const HAIR = "rgba(15,27,45,0.10)";
 const HAIR_HOT = "rgba(90,166,214,0.22)";
 
 const FONT = "var(--font-geist), system-ui, sans-serif";
@@ -58,7 +58,7 @@ export default function BeaconPreview() {
       <Grain />
 
       {/* ── Header ── */}
-      <header style={{ position: "sticky", top: 0, zIndex: 50, backdropFilter: "blur(14px)", backgroundColor: "rgba(10,12,13,0.72)", borderBottom: `1px solid ${HAIR}` }}>
+      <header style={{ position: "sticky", top: 0, zIndex: 50, backdropFilter: "blur(14px)", backgroundColor: "rgba(255,255,255,0.82)", borderBottom: `1px solid ${HAIR}` }}>
         <div style={{ maxWidth: 1240, margin: "0 auto", padding: "16px 28px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 11 }}>
             <Mark />

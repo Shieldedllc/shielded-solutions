@@ -26,7 +26,7 @@ export function TestimonialCard({
             className={`h-[15px] w-[15px] ${
               i < rating
                 ? "fill-patina text-patina"
-                : "fill-[rgba(237,239,238,0.12)] text-[rgba(237,239,238,0.12)]"
+                : "fill-[rgba(15,27,45,0.14)] text-[rgba(15,27,45,0.14)]"
             }`}
           />
         ))}

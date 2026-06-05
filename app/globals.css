@@ -17,14 +17,14 @@
   --font-sans: "Inter", system-ui, sans-serif;
 
   /* ── Beacon theme (marketing only; scoped under .bcn) ── */
-  --color-base: #0a0c0d;
-  --color-surface1: #11171a;
-  --color-surface2: #171f22;
-  --color-patina: #5aa6d6;
-  --color-patina-hot: #8fc9ec;
-  --color-ink: #edefee;
-  --color-ink-muted: #8a9398;
-  --color-ink-faint: #5b6468;
+  --color-base: #ffffff;
+  --color-surface1: #f4f7fb;
+  --color-surface2: #e9f0f7;
+  --color-patina: #2563eb;
+  --color-patina-hot: #1d4ed8;
+  --color-ink: #0e1b2e;
+  --color-ink-muted: #4a5a72;
+  --color-ink-faint: #8493a8;
   --font-display: var(--font-geist), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
@@ -119,7 +119,7 @@ body {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.04;
+  opacity: 0;
   mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
@@ -143,7 +143,7 @@ body {
   padding: 0.9rem 1.6rem;
   border-radius: 999px;
   background-color: var(--color-patina);
-  color: #04121f;
+  color: #ffffff;
   font-weight: 600;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
   &:hover {
@@ -159,7 +159,7 @@ body {
   gap: 0.5rem;
   padding: 0.9rem 1.6rem;
   border-radius: 999px;
-  border: 1px solid rgba(237, 239, 238, 0.12);
+  border: 1px solid rgba(15,27,45,0.14);
   color: var(--color-ink);
   font-family: var(--font-mono);
   font-weight: 500;
@@ -171,7 +171,7 @@ body {
 }
 
 @utility bcn-card {
-  border: 1px solid rgba(237, 239, 238, 0.09);
+  border: 1px solid rgba(15,27,45,0.10);
   border-radius: 0.9rem;
   background-color: var(--color-surface1);
   transition: background-color 0.2s ease, border-color 0.2s ease;
