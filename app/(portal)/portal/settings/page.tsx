@@ -82,7 +82,7 @@ export default function SettingsPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-24">
-        <Loader2 className="h-6 w-6 animate-spin text-gray-400" />
+        <Loader2 className="h-6 w-6 animate-spin text-ink-faint" />
       </div>
     );
   }
@@ -90,19 +90,19 @@ export default function SettingsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-charcoal">Settings</h1>
-        <p className="mt-1 text-gray-500">Manage your account information.</p>
+        <h1 className="text-2xl font-bold text-ink">Settings</h1>
+        <p className="mt-1 text-ink-muted">Manage your account information.</p>
       </div>
 
-      <div className="max-w-lg rounded-xl border border-gray-200 bg-white p-6">
+      <div className="bcn-card max-w-lg p-6">
         {error && (
-          <div className="mb-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
+          <div className="mb-4 rounded-lg bg-red-500/15 px-3 py-2 text-sm text-red-400">
             {error}
           </div>
         )}
 
         {success && (
-          <div className="mb-4 rounded-lg bg-green-50 px-3 py-2 text-sm text-green-700">
+          <div className="mb-4 rounded-lg bg-green-500/15 px-3 py-2 text-sm text-green-400">
             Settings saved successfully.
           </div>
         )}
@@ -111,7 +111,7 @@ export default function SettingsPage() {
           <div>
             <label
               htmlFor="name"
-              className="mb-1 block text-sm font-medium text-gray-700"
+              className="mb-1 block text-sm font-medium text-ink-muted"
             >
               Name
             </label>
@@ -121,14 +121,14 @@ export default function SettingsPage() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               required
-              className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500"
+              className="w-full rounded-lg border border-[var(--color-surface2)] bg-[var(--color-base)] px-3 py-2 text-sm text-ink outline-none focus:border-patina"
             />
           </div>
 
           <div>
             <label
               htmlFor="email"
-              className="mb-1 block text-sm font-medium text-gray-700"
+              className="mb-1 block text-sm font-medium text-ink-muted"
             >
               Email
             </label>
@@ -137,9 +137,9 @@ export default function SettingsPage() {
               type="email"
               value={email}
               disabled
-              className="w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-500"
+              className="w-full rounded-lg border border-[var(--color-surface2)] bg-[var(--color-surface2)] px-3 py-2 text-sm text-ink-muted"
             />
-            <p className="mt-1 text-xs text-gray-400">
+            <p className="mt-1 text-xs text-ink-faint">
               To change your email, please contact support.
             </p>
           </div>
@@ -147,7 +147,7 @@ export default function SettingsPage() {
           <div>
             <label
               htmlFor="phone"
-              className="mb-1 block text-sm font-medium text-gray-700"
+              className="mb-1 block text-sm font-medium text-ink-muted"
             >
               Phone
             </label>
@@ -156,7 +156,7 @@ export default function SettingsPage() {
               type="tel"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500"
+              className="w-full rounded-lg border border-[var(--color-surface2)] bg-[var(--color-base)] px-3 py-2 text-sm text-ink outline-none focus:border-patina"
               placeholder="(555) 123-4567"
             />
           </div>
@@ -164,7 +164,7 @@ export default function SettingsPage() {
           <button
             type="submit"
             disabled={saving}
-            className="btn-primary text-sm disabled:opacity-50"
+            className="btn-patina text-sm disabled:opacity-50"
           >
             {saving ? (
               <Loader2 className="h-4 w-4 animate-spin" />

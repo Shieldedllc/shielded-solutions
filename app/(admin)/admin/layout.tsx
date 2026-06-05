@@ -12,7 +12,7 @@ export default function AdminLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex min-h-screen bg-white">
+    <div className="bcn flex min-h-screen bg-[var(--color-base)]">
       <Sidebar />
       <main className="ml-64 flex-1 p-8">{children}</main>
     </div>

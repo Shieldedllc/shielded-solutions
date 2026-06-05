@@ -51,16 +51,16 @@ export default async function AdminDocumentDetailPage({ params }: PageProps) {
     <div>
       <Link
         href="/admin/documents"
-        className="no-print inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-charcoal"
+        className="no-print inline-flex items-center gap-1.5 text-sm text-ink-muted hover:text-ink"
       >
         <ArrowLeft className="h-4 w-4" />
         Back to Documents
       </Link>
 
-      <h1 className="no-print mt-4 text-2xl font-bold text-charcoal">
+      <h1 className="no-print mt-4 text-2xl font-bold text-ink">
         {document.title}
       </h1>
-      <p className="no-print mt-1 text-sm text-gray-500">
+      <p className="no-print mt-1 text-sm text-ink-muted">
         Customer: {customer.name}
         {customer.company ? ` · ${customer.company}` : ""}
       </p>
@@ -77,7 +77,7 @@ export default async function AdminDocumentDetailPage({ params }: PageProps) {
       </div>
 
       {document.content_hash && (
-        <p className="print-footer mt-6 text-xs text-gray-400">
+        <p className="print-footer mt-6 text-xs text-ink-faint">
           Document ID: <code>{document.id}</code> · Content hash:{" "}
           <code>{document.content_hash}</code>
         </p>

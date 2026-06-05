@@ -78,7 +78,7 @@ export default function InvoicesPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-500 border-t-transparent" />
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-patina border-t-transparent" />
       </div>
     );
   }
@@ -87,26 +87,26 @@ export default function InvoicesPage() {
     <div>
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-charcoal">Invoices</h1>
-          <p className="mt-1 text-gray-500">
+          <h1 className="text-2xl font-bold text-ink">Invoices</h1>
+          <p className="mt-1 text-ink-muted">
             Create and manage customer invoices.
           </p>
         </div>
-        <Link href="/admin/invoices/new" className="btn-primary gap-2">
+        <Link href="/admin/invoices/new" className="btn-patina gap-2">
           <Plus className="h-4 w-4" />
           New Invoice
         </Link>
       </div>
 
-      <div className="mt-6 flex gap-1 rounded-lg bg-gray-100 p-1">
+      <div className="mt-6 flex gap-1 rounded-lg bg-[var(--color-surface2)] p-1">
         {statusTabs.map((tab) => (
           <button
             key={tab.value}
             onClick={() => setFilter(tab.value)}
             className={`rounded-md px-4 py-2 text-sm font-medium transition-colors ${
               filter === tab.value
-                ? "bg-white text-charcoal shadow-sm"
-                : "text-gray-500 hover:text-charcoal"
+                ? "bg-[var(--color-surface1)] text-ink shadow-sm"
+                : "text-ink-muted hover:text-ink"
             }`}
           >
             {tab.label}
@@ -127,10 +127,10 @@ export default function InvoicesPage() {
 
 function StatusBadge({ status }: { status: InvoiceStatus }) {
   const styles: Record<InvoiceStatus, string> = {
-    draft: "bg-gray-100 text-gray-600",
-    sent: "bg-blue-100 text-blue-700",
-    paid: "bg-green-100 text-green-700",
-    void: "bg-red-100 text-red-700",
+    draft: "bg-slate-500/15 text-slate-300",
+    sent: "bg-blue-500/15 text-blue-300",
+    paid: "bg-green-500/15 text-green-300",
+    void: "bg-red-500/15 text-red-300",
   };
   return (
     <span

@@ -38,7 +38,7 @@ export function Sidebar() {
   }
 
   return (
-    <aside className="fixed left-0 top-0 z-40 flex h-screen w-64 flex-col border-r border-gray-200 bg-white">
+    <aside className="fixed left-0 top-0 z-40 flex h-screen w-64 flex-col border-r border-[var(--color-surface2)] bg-[var(--color-surface1)]">
       <div className="flex h-16 items-center px-6">
         <Logo />
       </div>
@@ -53,8 +53,8 @@ export function Sidebar() {
               href={item.href}
               className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
                 active
-                  ? "bg-brand-50 text-brand-500"
-                  : "text-gray-600 hover:bg-gray-50 hover:text-charcoal"
+                  ? "bg-[var(--color-surface2)] text-patina"
+                  : "text-ink-muted hover:bg-[var(--color-surface2)] hover:text-ink"
               }`}
             >
               <Icon className="h-5 w-5" />
@@ -64,11 +64,11 @@ export function Sidebar() {
         })}
       </nav>
 
-      <div className="border-t border-gray-200 p-3">
+      <div className="border-t border-[var(--color-surface2)] p-3">
         <button
           type="button"
           onClick={handleSignOut}
-          className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-50 hover:text-charcoal"
+          className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-ink-muted transition-colors hover:bg-[var(--color-surface2)] hover:text-ink"
         >
           <LogOut className="h-5 w-5" />
           Sign Out

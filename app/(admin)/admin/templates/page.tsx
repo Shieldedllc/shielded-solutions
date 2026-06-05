@@ -26,9 +26,9 @@ export default function TemplatesPage() {
   }, []);
 
   const typeStyles: Record<DocumentType, string> = {
-    msa: "bg-purple-100 text-purple-700",
-    installation: "bg-blue-100 text-blue-700",
-    monitoring: "bg-orange-100 text-orange-700",
+    msa: "bg-purple-500/15 text-purple-300",
+    installation: "bg-blue-500/15 text-blue-300",
+    monitoring: "bg-orange-500/15 text-orange-300",
   };
 
   const columns = [
@@ -59,15 +59,15 @@ export default function TemplatesPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-500 border-t-transparent" />
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-patina border-t-transparent" />
       </div>
     );
   }
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-charcoal">Templates</h1>
-      <p className="mt-1 text-gray-500">
+      <h1 className="text-2xl font-bold text-ink">Templates</h1>
+      <p className="mt-1 text-ink-muted">
         Manage document templates used for agreements and contracts.
       </p>
 

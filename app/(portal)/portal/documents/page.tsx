@@ -15,11 +15,11 @@ const typeLabels: Record<string, string> = {
 };
 
 const statusStyles: Record<string, string> = {
-  draft: "bg-gray-100 text-gray-700",
-  sent: "bg-blue-50 text-blue-700",
-  viewed: "bg-yellow-50 text-yellow-700",
-  partially_signed: "bg-amber-50 text-amber-700",
-  signed: "bg-green-50 text-green-700",
+  draft: "bg-[var(--color-surface2)] text-ink-muted",
+  sent: "bg-[var(--color-surface2)] text-patina",
+  viewed: "bg-amber-500/15 text-amber-400",
+  partially_signed: "bg-amber-500/15 text-amber-400",
+  signed: "bg-green-500/15 text-green-400",
 };
 
 const statusLabels: Record<string, string> = {
@@ -31,9 +31,9 @@ const statusLabels: Record<string, string> = {
 };
 
 const typeStyles: Record<string, string> = {
-  msa: "bg-purple-50 text-purple-700",
-  installation: "bg-orange-50 text-orange-700",
-  monitoring: "bg-cyan-50 text-cyan-700",
+  msa: "bg-[var(--color-surface2)] text-patina",
+  installation: "bg-[var(--color-surface2)] text-patina",
+  monitoring: "bg-[var(--color-surface2)] text-patina",
 };
 
 export default async function DocumentsPage() {
@@ -62,37 +62,37 @@ export default async function DocumentsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-charcoal">Documents</h1>
-        <p className="mt-1 text-gray-500">
+        <h1 className="text-2xl font-bold text-ink">Documents</h1>
+        <p className="mt-1 text-ink-muted">
           Review and sign your documents from Shielded Solutions.
         </p>
       </div>
 
-      <div className="overflow-hidden rounded-xl border border-gray-200 bg-white">
+      <div className="bcn-card overflow-hidden">
         {!documents?.length ? (
-          <p className="p-8 text-center text-sm text-gray-500">
+          <p className="p-8 text-center text-sm text-ink-muted">
             No documents yet.
           </p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead>
-                <tr className="border-b border-gray-100 bg-gray-50">
-                  <th className="px-4 py-3 font-medium text-gray-500">
+                <tr className="border-b border-[var(--color-surface2)] bg-[var(--color-surface2)]">
+                  <th className="px-4 py-3 font-medium text-ink-muted">
                     Title
                   </th>
-                  <th className="px-4 py-3 font-medium text-gray-500">Type</th>
-                  <th className="px-4 py-3 font-medium text-gray-500">
+                  <th className="px-4 py-3 font-medium text-ink-muted">Type</th>
+                  <th className="px-4 py-3 font-medium text-ink-muted">
                     Status
                   </th>
-                  <th className="px-4 py-3 font-medium text-gray-500">Date</th>
-                  <th className="px-4 py-3 font-medium text-gray-500" />
+                  <th className="px-4 py-3 font-medium text-ink-muted">Date</th>
+                  <th className="px-4 py-3 font-medium text-ink-muted" />
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100">
+              <tbody className="divide-y divide-[var(--color-surface2)]">
                 {documents.map((doc) => (
-                  <tr key={doc.id} className="hover:bg-gray-50">
-                    <td className="px-4 py-3 font-medium text-charcoal">
+                  <tr key={doc.id} className="hover:bg-[var(--color-surface2)]">
+                    <td className="px-4 py-3 font-medium text-ink">
                       {doc.title}
                     </td>
                     <td className="px-4 py-3">
@@ -109,7 +109,7 @@ export default async function DocumentsPage() {
                         {statusLabels[doc.status] || doc.status}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-gray-500">
+                    <td className="px-4 py-3 text-ink-muted">
                       {formatDate(doc.created_at)}
                     </td>
                     <td className="px-4 py-3 text-right">
@@ -120,8 +120,8 @@ export default async function DocumentsPage() {
                           doc.status === "partially_signed";
                         const label = isActionable ? "Sign" : "View";
                         const className = isActionable
-                          ? "btn-primary inline-block px-3 py-1.5 text-xs"
-                          : "btn-secondary inline-block px-3 py-1.5 text-xs";
+                          ? "btn-patina inline-block px-3 py-1.5 text-xs"
+                          : "btn-ghost inline-block px-3 py-1.5 text-xs";
                         return (
                           <Link
                             href={`/portal/documents/sign/${doc.access_token}`}

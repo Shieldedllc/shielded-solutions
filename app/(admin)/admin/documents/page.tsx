@@ -63,17 +63,17 @@ export default function DocumentsPage() {
   });
 
   const typeStyles: Record<DocumentType, string> = {
-    msa: "bg-purple-100 text-purple-700",
-    installation: "bg-blue-100 text-blue-700",
-    monitoring: "bg-orange-100 text-orange-700",
+    msa: "bg-purple-500/15 text-purple-300",
+    installation: "bg-blue-500/15 text-blue-300",
+    monitoring: "bg-orange-500/15 text-orange-300",
   };
 
   const statusStyles: Record<DocumentStatus, string> = {
-    draft: "bg-gray-100 text-gray-600",
-    sent: "bg-blue-100 text-blue-700",
-    viewed: "bg-yellow-100 text-yellow-700",
-    partially_signed: "bg-amber-100 text-amber-700",
-    signed: "bg-green-100 text-green-700",
+    draft: "bg-slate-500/15 text-slate-300",
+    sent: "bg-blue-500/15 text-blue-300",
+    viewed: "bg-yellow-500/15 text-yellow-300",
+    partially_signed: "bg-amber-500/15 text-amber-300",
+    signed: "bg-green-500/15 text-green-300",
   };
 
   const statusLabels: Record<DocumentStatus, string> = {
@@ -130,7 +130,7 @@ export default function DocumentsPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-500 border-t-transparent" />
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-patina border-t-transparent" />
       </div>
     );
   }
@@ -139,20 +139,20 @@ export default function DocumentsPage() {
     <div>
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-charcoal">Documents</h1>
-          <p className="mt-1 text-gray-500">
+          <h1 className="text-2xl font-bold text-ink">Documents</h1>
+          <p className="mt-1 text-ink-muted">
             Manage agreements and contracts.
           </p>
         </div>
         <div className="flex gap-3">
           <Link
             href="/admin/documents/upload"
-            className="btn-secondary gap-2"
+            className="btn-ghost gap-2"
           >
             <Upload className="h-4 w-4" />
             Upload
           </Link>
-          <Link href="/admin/documents/new" className="btn-primary gap-2">
+          <Link href="/admin/documents/new" className="btn-patina gap-2">
             <Plus className="h-4 w-4" />
             New Document
           </Link>
@@ -160,15 +160,15 @@ export default function DocumentsPage() {
       </div>
 
       <div className="mt-6 flex items-center gap-4">
-        <div className="flex gap-1 rounded-lg bg-gray-100 p-1">
+        <div className="flex gap-1 rounded-lg bg-[var(--color-surface2)] p-1">
           {statusFilters.map((tab) => (
             <button
               key={tab.value}
               onClick={() => setStatusFilter(tab.value)}
               className={`rounded-md px-4 py-2 text-sm font-medium transition-colors ${
                 statusFilter === tab.value
-                  ? "bg-white text-charcoal shadow-sm"
-                  : "text-gray-500 hover:text-charcoal"
+                  ? "bg-[var(--color-surface1)] text-ink shadow-sm"
+                  : "text-ink-muted hover:text-ink"
               }`}
             >
               {tab.label}
@@ -181,7 +181,7 @@ export default function DocumentsPage() {
           onChange={(e) =>
             setTypeFilter(e.target.value as DocumentType | "all")
           }
-          className="rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:border-brand-500"
+          className="rounded-lg border border-[var(--color-surface2)] bg-[var(--color-base)] px-3 py-2 text-sm text-ink outline-none focus:border-patina"
         >
           {typeFilters.map((t) => (
             <option key={t.value} value={t.value}>

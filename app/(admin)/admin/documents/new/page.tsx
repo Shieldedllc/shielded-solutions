@@ -195,7 +195,7 @@ export default function NewDocumentPage() {
     <Suspense
       fallback={
         <div className="flex items-center justify-center py-20">
-          <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-500 border-t-transparent" />
+          <div className="h-8 w-8 animate-spin rounded-full border-2 border-patina border-t-transparent" />
         </div>
       }
     >
@@ -341,33 +341,33 @@ function NewDocumentContent() {
     <div>
       <Link
         href="/admin/documents"
-        className="inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-charcoal"
+        className="inline-flex items-center gap-1.5 text-sm text-ink-muted hover:text-ink"
       >
         <ArrowLeft className="h-4 w-4" />
         Back to Documents
       </Link>
 
-      <h1 className="mt-4 text-2xl font-bold text-charcoal">New Document</h1>
-      <p className="mt-1 text-gray-500">
+      <h1 className="mt-4 text-2xl font-bold text-ink">New Document</h1>
+      <p className="mt-1 text-ink-muted">
         Pick a customer and a template, fill in the deal-specific details, and
         send it for signing.
       </p>
 
       {error && (
-        <div className="mt-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div className="mt-4 rounded-lg bg-red-500/15 px-4 py-3 text-sm text-red-300">
           {error}
         </div>
       )}
 
       <div className="mt-8 grid grid-cols-2 gap-6">
         <div>
-          <label className="mb-1.5 block text-sm font-medium text-charcoal">
+          <label className="mb-1.5 block text-sm font-medium text-ink">
             Customer <span className="text-red-500">*</span>
           </label>
           <select
             value={customerId}
             onChange={(e) => setCustomerId(e.target.value)}
-            className="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500"
+            className="w-full rounded-lg border border-[var(--color-surface2)] bg-[var(--color-base)] px-4 py-2.5 text-sm text-ink outline-none focus:border-patina"
           >
             <option value="">Select a customer</option>
             {customers.map((c) => (
@@ -379,13 +379,13 @@ function NewDocumentContent() {
         </div>
 
         <div>
-          <label className="mb-1.5 block text-sm font-medium text-charcoal">
+          <label className="mb-1.5 block text-sm font-medium text-ink">
             Template Type <span className="text-red-500">*</span>
           </label>
           <select
             value={type}
             onChange={(e) => setType(e.target.value as DocumentType)}
-            className="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500"
+            className="w-full rounded-lg border border-[var(--color-surface2)] bg-[var(--color-base)] px-4 py-2.5 text-sm text-ink outline-none focus:border-patina"
           >
             <option value="">Select a type</option>
             {docTypes.map((d) => (
@@ -400,17 +400,17 @@ function NewDocumentContent() {
       {ready && (
         <div className="mt-8 grid grid-cols-2 gap-6">
           <div>
-            <h2 className="text-sm font-semibold text-charcoal">
+            <h2 className="text-sm font-semibold text-ink">
               Deal details
             </h2>
-            <p className="mt-0.5 text-xs text-gray-500">
+            <p className="mt-0.5 text-xs text-ink-muted">
               These fill in the blanks for this specific agreement. Customer
               name, address, and contact info come from the customer record
               automatically.
             </p>
 
             {fieldSpecs.length === 0 ? (
-              <div className="mt-4 rounded-lg border border-dashed border-gray-200 bg-gray-50 px-4 py-6 text-center text-sm text-gray-500">
+              <div className="mt-4 rounded-lg border border-dashed border-[var(--color-surface2)] bg-[var(--color-surface1)] px-4 py-6 text-center text-sm text-ink-muted">
                 This template has no deal-specific fields. Ready to send.
               </div>
             ) : (
@@ -419,7 +419,7 @@ function NewDocumentContent() {
                   <div key={spec.key}>
                     <label
                       htmlFor={`field-${spec.key}`}
-                      className="mb-1 block text-sm font-medium text-charcoal"
+                      className="mb-1 block text-sm font-medium text-ink"
                     >
                       {spec.label} <span className="text-red-500">*</span>
                     </label>
@@ -430,7 +430,7 @@ function NewDocumentContent() {
                         onChange={(e) => updateField(spec.key, e.target.value)}
                         placeholder={spec.placeholder}
                         rows={spec.key === "payment_terms" ? 5 : 4}
-                        className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500"
+                        className="w-full rounded-lg border border-[var(--color-surface2)] bg-[var(--color-base)] px-3 py-2 text-sm text-ink outline-none focus:border-patina"
                       />
                     ) : (
                       <input
@@ -439,11 +439,11 @@ function NewDocumentContent() {
                         value={fieldValues[spec.key] ?? ""}
                         onChange={(e) => updateField(spec.key, e.target.value)}
                         placeholder={spec.placeholder}
-                        className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500"
+                        className="w-full rounded-lg border border-[var(--color-surface2)] bg-[var(--color-base)] px-3 py-2 text-sm text-ink outline-none focus:border-patina"
                       />
                     )}
                     {spec.helper && (
-                      <p className="mt-1 text-xs text-gray-500">
+                      <p className="mt-1 text-xs text-ink-muted">
                         {spec.helper}
                       </p>
                     )}
@@ -454,13 +454,13 @@ function NewDocumentContent() {
           </div>
 
           <div>
-            <h2 className="text-sm font-semibold text-charcoal">Preview</h2>
-            <p className="mt-0.5 text-xs text-gray-500">
+            <h2 className="text-sm font-semibold text-ink">Preview</h2>
+            <p className="mt-0.5 text-xs text-ink-muted">
               This is what the customer will see when they open the signing
               link.
             </p>
             <div
-              className="prose prose-sm mt-4 h-[600px] max-w-none overflow-auto rounded-lg border border-gray-200 bg-white p-6"
+              className="prose prose-sm mt-4 h-[600px] max-w-none overflow-auto rounded-lg border border-[var(--color-surface2)] bg-white p-6 text-[#0f172a]"
               dangerouslySetInnerHTML={{ __html: previewHtml }}
             />
           </div>
@@ -473,7 +473,7 @@ function NewDocumentContent() {
             type="button"
             onClick={handleSend}
             disabled={saving}
-            className="btn-primary gap-2"
+            className="btn-patina gap-2"
           >
             <Send className="h-4 w-4" />
             {saving ? "Sending..." : "Send for Signing"}
