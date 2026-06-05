@@ -190,7 +190,7 @@ export default function ServicesPage() {
         return (
           <Section key={service.id} id={service.id} surface={isAlt}>
             <div className="flex items-center gap-4">
-              <div className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-[rgba(90,166,214,0.12)]">
+              <div className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-[rgba(37,99,235,0.12)]">
                 <Icon className="h-7 w-7 text-patina" strokeWidth={1.5} />
               </div>
               <h2 className="text-[clamp(28px,3.5vw,42px)] font-semibold tracking-[-0.02em] text-ink">

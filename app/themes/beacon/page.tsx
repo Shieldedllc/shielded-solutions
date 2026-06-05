@@ -43,7 +43,7 @@ const INK = "#EDEFEE";
 const INK_MUTED = "#8A9398";
 const MUTED = "#5B6468";
 const HAIRLINE = "rgba(237,239,238,0.08)";
-const HAIRLINE_HOT = "rgba(90,166,214,0.24)";
+const HAIRLINE_HOT = "rgba(37,99,235,0.24)";
 
 const services = [
   {
@@ -222,7 +222,7 @@ export default function BeaconThemePreview() {
             className="inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[11px] tracking-tight"
             style={{
               borderColor: HAIRLINE_HOT,
-              backgroundColor: "rgba(90,166,214,0.06)",
+              backgroundColor: "rgba(37,99,235,0.06)",
             }}
           >
             <span className="relative flex h-1.5 w-1.5">
@@ -432,7 +432,7 @@ export default function BeaconThemePreview() {
         <div
           className="absolute inset-0 opacity-[0.35]"
           style={{
-            background: `radial-gradient(ellipse 900px 500px at 20% 30%, rgba(90,166,214,0.12), transparent 55%), radial-gradient(ellipse 700px 400px at 80% 70%, rgba(90,166,214,0.08), transparent 55%)`,
+            background: `radial-gradient(ellipse 900px 500px at 20% 30%, rgba(37,99,235,0.12), transparent 55%), radial-gradient(ellipse 700px 400px at 80% 70%, rgba(37,99,235,0.08), transparent 55%)`,
           }}
         />
         <div className="relative mx-auto max-w-[1280px] px-8 py-28">
@@ -490,7 +490,7 @@ export default function BeaconThemePreview() {
                   backgroundColor: SURFACE,
                   borderColor: HAIRLINE,
                   boxShadow:
-                    "0 40px 80px -40px rgba(90,166,214,0.25), 0 0 0 1px rgba(90,166,214,0.08)",
+                    "0 40px 80px -40px rgba(37,99,235,0.25), 0 0 0 1px rgba(37,99,235,0.08)",
                 }}
               >
                 {/* Fake window chrome */}
@@ -522,7 +522,7 @@ export default function BeaconThemePreview() {
                   <div
                     className="flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-medium"
                     style={{
-                      backgroundColor: "rgba(90,166,214,0.12)",
+                      backgroundColor: "rgba(37,99,235,0.12)",
                       color: PATINA,
                       border: `1px solid ${HAIRLINE_HOT}`,
                     }}
@@ -538,7 +538,7 @@ export default function BeaconThemePreview() {
                   <div
                     className="rounded-xl border p-5"
                     style={{
-                      backgroundColor: "rgba(90,166,214,0.05)",
+                      backgroundColor: "rgba(37,99,235,0.05)",
                       borderColor: HAIRLINE_HOT,
                     }}
                   >
@@ -549,7 +549,7 @@ export default function BeaconThemePreview() {
                       <span
                         className="flex items-center gap-1 rounded-full px-2 py-0.5 font-mono text-[9px] font-semibold"
                         style={{
-                          backgroundColor: "rgba(90,166,214,0.2)",
+                          backgroundColor: "rgba(37,99,235,0.2)",
                           color: PATINA_HOT,
                         }}
                       >
@@ -585,8 +585,8 @@ export default function BeaconThemePreview() {
                     className="relative rounded-xl border-2 p-5"
                     style={{
                       borderColor: PATINA,
-                      backgroundColor: "rgba(90,166,214,0.03)",
-                      boxShadow: "0 0 0 4px rgba(90,166,214,0.1)",
+                      backgroundColor: "rgba(37,99,235,0.03)",
+                      boxShadow: "0 0 0 4px rgba(37,99,235,0.1)",
                     }}
                   >
                     <div
@@ -741,8 +741,8 @@ function AmbientLight() {
       className="pointer-events-none fixed inset-0 z-0"
       style={{
         background: `
-          radial-gradient(ellipse 1200px 800px at 15% -10%, rgba(90,166,214,0.06), transparent 60%),
-          radial-gradient(ellipse 800px 600px at 95% 10%, rgba(90,166,214,0.04), transparent 55%)
+          radial-gradient(ellipse 1200px 800px at 15% -10%, rgba(37,99,235,0.06), transparent 60%),
+          radial-gradient(ellipse 800px 600px at 95% 10%, rgba(37,99,235,0.04), transparent 55%)
         `,
       }}
     />
