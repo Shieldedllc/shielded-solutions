@@ -3,12 +3,12 @@ import { Phone, Mail, MapPin } from "lucide-react";
 import { Logo } from "./logo";
 
 const serviceLinks = [
-  { label: "Fire Detection", href: "/#fire" },
-  { label: "Intrusion Alarms", href: "/#intrusion" },
-  { label: "Access Control", href: "/#access" },
-  { label: "Surveillance", href: "/#surveillance" },
-  { label: "Networking", href: "/#networking" },
-  { label: "Communication", href: "/#communication" },
+  { label: "Fire Detection", href: "/services#fire" },
+  { label: "Intrusion Alarms", href: "/services#intrusion" },
+  { label: "Access Control", href: "/services#access" },
+  { label: "Surveillance", href: "/services#surveillance" },
+  { label: "Networking", href: "/services#networking" },
+  { label: "Communication", href: "/services#communication" },
 ];
 
 const companyLinks = [

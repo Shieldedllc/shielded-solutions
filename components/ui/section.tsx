@@ -19,7 +19,7 @@ export function Section({
     <section
       id={id}
       className={clsx(
-        "px-4 py-16 sm:px-6 md:py-24 lg:px-8",
+        "scroll-mt-20 px-4 py-16 sm:px-6 md:py-24 lg:px-8",
         dark && "bg-charcoal text-white",
         gradient && "bg-gradient-to-b from-charcoal to-brand-700 text-white",
         !dark && !gradient && "bg-white",
