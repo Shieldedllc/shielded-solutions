@@ -16,7 +16,7 @@ export function PortalSignOut() {
   return (
     <button
       onClick={handleSignOut}
-      className="inline-flex items-center gap-1.5 rounded-md border border-gray-200 px-3 py-1.5 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-50"
+      className="inline-flex items-center gap-1.5 rounded-md border border-[var(--color-surface2)] px-3 py-1.5 text-sm font-medium text-ink-muted transition-colors hover:bg-[var(--color-surface2)] hover:text-patina"
     >
       <LogOut className="h-3.5 w-3.5" />
       Sign Out

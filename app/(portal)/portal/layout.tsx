@@ -30,8 +30,8 @@ export default async function PortalLayout({
   const name = user?.user_metadata?.name || user?.email || "Customer";
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <header className="sticky top-0 z-40 border-b border-gray-200 bg-white">
+    <div className="bcn min-h-screen bg-[var(--color-base)]">
+      <header className="sticky top-0 z-40 border-b border-[var(--color-surface2)] bg-[var(--color-base)]">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
           <div className="flex items-center gap-8">
             <Logo />
@@ -40,7 +40,7 @@ export default async function PortalLayout({
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="inline-flex items-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-charcoal"
+                  className="inline-flex items-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium text-ink-muted transition-colors hover:bg-[var(--color-surface2)] hover:text-patina"
                 >
                   <link.icon className="h-4 w-4" />
                   {link.label}
@@ -50,7 +50,7 @@ export default async function PortalLayout({
           </div>
 
           <div className="flex items-center gap-4">
-            <span className="hidden text-sm text-gray-500 sm:block">
+            <span className="hidden text-sm text-ink-muted sm:block">
               {name}
             </span>
             <PortalSignOut />

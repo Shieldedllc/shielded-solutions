@@ -103,34 +103,34 @@ export default function UploadDocumentPage() {
     <div className="mx-auto max-w-2xl">
       <Link
         href="/admin/documents"
-        className="inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-charcoal"
+        className="inline-flex items-center gap-1.5 text-sm text-ink-muted hover:text-ink"
       >
         <ArrowLeft className="h-4 w-4" />
         Back to Documents
       </Link>
 
-      <h1 className="mt-4 text-2xl font-bold text-charcoal">
+      <h1 className="mt-4 text-2xl font-bold text-ink">
         Upload Document
       </h1>
-      <p className="mt-1 text-gray-500">
+      <p className="mt-1 text-ink-muted">
         Upload a PDF document to send for signing.
       </p>
 
       {error && (
-        <div className="mt-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div className="mt-4 rounded-lg bg-red-500/15 px-4 py-3 text-sm text-red-300">
           {error}
         </div>
       )}
 
       <div className="mt-8 space-y-6">
         <div>
-          <label className="mb-1.5 block text-sm font-medium text-charcoal">
+          <label className="mb-1.5 block text-sm font-medium text-ink">
             Customer <span className="text-red-500">*</span>
           </label>
           <select
             value={customerId}
             onChange={(e) => setCustomerId(e.target.value)}
-            className="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500"
+            className="w-full rounded-lg border border-[var(--color-surface2)] bg-[var(--color-base)] px-4 py-2.5 text-sm text-ink outline-none focus:border-patina"
           >
             <option value="">Select a customer</option>
             {customers.map((c) => (
@@ -142,13 +142,13 @@ export default function UploadDocumentPage() {
         </div>
 
         <div>
-          <label className="mb-1.5 block text-sm font-medium text-charcoal">
+          <label className="mb-1.5 block text-sm font-medium text-ink">
             Document Type <span className="text-red-500">*</span>
           </label>
           <select
             value={type}
             onChange={(e) => setType(e.target.value as DocumentType)}
-            className="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500"
+            className="w-full rounded-lg border border-[var(--color-surface2)] bg-[var(--color-base)] px-4 py-2.5 text-sm text-ink outline-none focus:border-patina"
           >
             <option value="">Select a type</option>
             {docTypes.map((d) => (
@@ -160,30 +160,30 @@ export default function UploadDocumentPage() {
         </div>
 
         <div>
-          <label className="mb-1.5 block text-sm font-medium text-charcoal">
+          <label className="mb-1.5 block text-sm font-medium text-ink">
             Title <span className="text-red-500">*</span>
           </label>
           <input
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            className="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500"
+            className="w-full rounded-lg border border-[var(--color-surface2)] bg-[var(--color-base)] px-4 py-2.5 text-sm text-ink outline-none focus:border-patina"
           />
         </div>
 
         <div>
-          <label className="mb-1.5 block text-sm font-medium text-charcoal">
+          <label className="mb-1.5 block text-sm font-medium text-ink">
             File (PDF, max 10MB) <span className="text-red-500">*</span>
           </label>
           <div
             onClick={() => fileRef.current?.click()}
-            className="flex cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-gray-300 px-6 py-10 transition-colors hover:border-brand-500"
+            className="flex cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-[var(--color-surface2)] px-6 py-10 transition-colors hover:border-patina"
           >
-            <Upload className="h-10 w-10 text-gray-400" />
-            <p className="mt-2 text-sm text-gray-500">
+            <Upload className="h-10 w-10 text-ink-faint" />
+            <p className="mt-2 text-sm text-ink-muted">
               {file ? file.name : "Click to select a PDF file"}
             </p>
             {file && (
-              <p className="mt-1 text-xs text-gray-400">
+              <p className="mt-1 text-xs text-ink-faint">
                 {(file.size / 1024 / 1024).toFixed(2)} MB
               </p>
             )}
@@ -202,7 +202,7 @@ export default function UploadDocumentPage() {
             type="button"
             onClick={() => handleSubmit(false)}
             disabled={saving}
-            className="btn-secondary"
+            className="btn-ghost"
           >
             {saving ? "Uploading..." : "Upload Only"}
           </button>
@@ -210,7 +210,7 @@ export default function UploadDocumentPage() {
             type="button"
             onClick={() => handleSubmit(true)}
             disabled={saving}
-            className="btn-primary gap-2"
+            className="btn-patina gap-2"
           >
             <Send className="h-4 w-4" />
             {saving ? "Sending..." : "Upload & Send for Signing"}

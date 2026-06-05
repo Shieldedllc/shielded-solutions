@@ -10,16 +10,16 @@ type StatsCardProps = {
 
 export function StatsCard({ label, value, icon: Icon, trend }: StatsCardProps) {
   return (
-    <div className="rounded-xl border border-gray-200 bg-white p-6">
+    <div className="bcn-card p-6">
       <div className="flex items-center justify-between">
-        <p className="text-sm font-medium text-gray-500">{label}</p>
+        <p className="text-sm font-medium text-ink-faint">{label}</p>
         {Icon && (
-          <div className="rounded-lg bg-brand-50 p-2">
-            <Icon className="h-5 w-5 text-brand-500" />
+          <div className="rounded-lg bg-[var(--color-surface2)] p-2">
+            <Icon className="h-5 w-5 text-patina" />
           </div>
         )}
       </div>
-      <p className="mt-3 text-3xl font-bold text-charcoal">{value}</p>
+      <p className="mt-3 text-3xl font-bold text-ink">{value}</p>
       {trend && (
         <p
           className={cn(

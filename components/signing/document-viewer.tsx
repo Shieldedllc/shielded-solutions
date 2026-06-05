@@ -158,22 +158,22 @@ export function DocumentViewer({
   return (
     <div>
       {/* Status banner */}
-      <div className="no-print mb-4 flex items-center justify-between gap-4 rounded-xl border border-gray-200 bg-white px-5 py-4">
+      <div className="no-print mb-4 flex items-center justify-between gap-4 rounded-xl border border-[var(--color-surface2)] bg-[var(--color-surface1)] px-5 py-4">
         <div className="flex items-center gap-3">
           <ShieldCheck
             className={`h-5 w-5 ${
-              bothSigned ? "text-green-600" : "text-gray-400"
+              bothSigned ? "text-green-400" : "text-ink-faint"
             }`}
           />
           <div>
-            <p className="text-sm font-semibold text-charcoal">
+            <p className="text-sm font-semibold text-ink">
               {bothSigned
                 ? "Fully executed"
                 : provider || client
                   ? "Partially signed — one party has signed"
                   : "Awaiting signatures"}
             </p>
-            <p className="text-xs text-gray-500">
+            <p className="text-xs text-ink-muted">
               Provider: {provider ? "signed" : "pending"} &middot; Client:{" "}
               {client ? "signed" : "pending"}
             </p>
@@ -183,7 +183,7 @@ export function DocumentViewer({
           <button
             type="button"
             onClick={() => window.print()}
-            className="btn-secondary gap-2 text-sm"
+            className="btn-ghost gap-2 text-sm"
             title="Save as PDF or print"
           >
             <Printer className="h-4 w-4" />
@@ -194,7 +194,7 @@ export function DocumentViewer({
               type="button"
               onClick={handleSign}
               disabled={saving}
-              className="btn-primary gap-2 text-sm disabled:opacity-60"
+              className="btn-patina gap-2 text-sm disabled:opacity-60"
             >
               {saving ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -208,13 +208,13 @@ export function DocumentViewer({
       </div>
 
       {error && (
-        <div className="no-print mb-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div className="no-print mb-4 rounded-lg bg-red-500/15 px-4 py-3 text-sm text-red-400">
           {error}
         </div>
       )}
 
       {justSigned && (
-        <div className="no-print mb-4 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800">
+        <div className="no-print mb-4 rounded-lg border border-green-500/30 bg-green-500/15 px-4 py-3 text-sm text-green-400">
           <strong>Signed.</strong>{" "}
           {justSigned === "provider" && !client
             ? "This document is now partially executed. The client will be notified."
@@ -224,8 +224,9 @@ export function DocumentViewer({
         </div>
       )}
 
-      {/* The document itself */}
-      <div className="rounded-xl border border-gray-200 bg-white p-8">
+      {/* The document itself — stays white "paper" in both themes so it
+          reads and prints like a page in a PDF viewer. */}
+      <div className="rounded-xl bg-white p-8 text-[#0f172a]">
         <div
           className="doc-prose"
           dangerouslySetInnerHTML={{ __html: before }}

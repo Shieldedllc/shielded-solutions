@@ -164,9 +164,9 @@ export default function TemplateEditorPage() {
   const [loading, setLoading] = useState(true);
 
   const typeStyles: Record<DocumentType, string> = {
-    msa: "bg-purple-100 text-purple-700",
-    installation: "bg-blue-100 text-blue-700",
-    monitoring: "bg-orange-100 text-orange-700",
+    msa: "bg-purple-500/15 text-purple-300",
+    installation: "bg-blue-500/15 text-blue-300",
+    monitoring: "bg-orange-500/15 text-orange-300",
   };
 
   useEffect(() => {
@@ -215,14 +215,14 @@ export default function TemplateEditorPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-500 border-t-transparent" />
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-patina border-t-transparent" />
       </div>
     );
   }
 
   if (!template) {
     return (
-      <div className="py-20 text-center text-gray-400">
+      <div className="py-20 text-center text-ink-faint">
         Template not found.
       </div>
     );
@@ -232,7 +232,7 @@ export default function TemplateEditorPage() {
     <div>
       <Link
         href="/admin/templates"
-        className="inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-charcoal"
+        className="inline-flex items-center gap-1.5 text-sm text-ink-muted hover:text-ink"
       >
         <ArrowLeft className="h-4 w-4" />
         Back to Templates
@@ -240,25 +240,25 @@ export default function TemplateEditorPage() {
 
       <div className="mt-4 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <h1 className="text-2xl font-bold text-charcoal">{template.name}</h1>
+          <h1 className="text-2xl font-bold text-ink">{template.name}</h1>
           <span
             className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium uppercase ${typeStyles[template.type]}`}
           >
             {template.type}
           </span>
-          <span className="text-sm text-gray-400">v{template.version}</span>
+          <span className="text-sm text-ink-faint">v{template.version}</span>
         </div>
         <button
           onClick={handleSave}
           disabled={saving}
-          className="btn-primary gap-2"
+          className="btn-patina gap-2"
         >
           <Save className="h-4 w-4" />
           {saving ? "Saving..." : saved ? "Saved!" : "Save"}
         </button>
       </div>
 
-      <p className="mt-2 max-w-3xl text-sm text-gray-500">
+      <p className="mt-2 max-w-3xl text-sm text-ink-muted">
         Edit the wording below. Blue pills are placeholders — they&apos;ll be
         filled in with real customer data when you create a document. The live
         preview on the right shows the template with mock customer data.
@@ -267,7 +267,7 @@ export default function TemplateEditorPage() {
       <div className="mt-6 grid grid-cols-12 gap-6">
         {/* Editor */}
         <div className="col-span-7">
-          <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-gray-500">
+          <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-muted">
             Template
           </div>
           <TemplateEditor
@@ -279,12 +279,12 @@ export default function TemplateEditorPage() {
 
         {/* Live preview */}
         <div className="col-span-5">
-          <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-gray-500">
+          <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-muted">
             Preview with mock data
           </div>
           <div className="sticky top-8">
             <div
-              className="doc-prose max-h-[calc(100vh-8rem)] overflow-auto rounded-xl border border-gray-200 bg-white p-6"
+              className="doc-prose max-h-[calc(100vh-8rem)] overflow-auto rounded-xl border border-[var(--color-surface2)] bg-white p-6"
               dangerouslySetInnerHTML={{ __html: previewHtml }}
             />
           </div>
@@ -293,7 +293,7 @@ export default function TemplateEditorPage() {
 
       {/* Placeholder catalog */}
       <div className="mt-8">
-        <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-gray-500">
+        <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-muted">
           Available placeholders — click to insert
         </div>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -302,26 +302,26 @@ export default function TemplateEditorPage() {
               key={p.name}
               type="button"
               onClick={() => insertPlaceholder(p.name)}
-              className="group flex items-start justify-between gap-3 rounded-lg border border-gray-200 bg-white px-4 py-3 text-left transition-colors hover:border-brand-300 hover:bg-brand-50/40"
+              className="group flex items-start justify-between gap-3 rounded-lg border border-[var(--color-surface2)] bg-[var(--color-surface1)] px-4 py-3 text-left transition-colors hover:border-patina hover:bg-[var(--color-surface2)]"
             >
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="text-sm font-semibold text-charcoal">
+                  <span className="text-sm font-semibold text-ink">
                     {p.label}
                   </span>
                   <span
                     className={`inline-flex rounded-full px-2 py-0.5 text-[10px] font-medium uppercase ${
                       p.autoFill
-                        ? "bg-green-50 text-green-700"
-                        : "bg-amber-50 text-amber-700"
+                        ? "bg-green-500/15 text-green-300"
+                        : "bg-amber-500/15 text-amber-300"
                     }`}
                   >
                     {p.autoFill ? "Auto-filled" : "Per document"}
                   </span>
                 </div>
-                <p className="mt-0.5 text-xs text-gray-500">{p.description}</p>
+                <p className="mt-0.5 text-xs text-ink-muted">{p.description}</p>
               </div>
-              <Plus className="h-4 w-4 shrink-0 text-gray-300 group-hover:text-brand-500" />
+              <Plus className="h-4 w-4 shrink-0 text-ink-faint group-hover:text-patina" />
             </button>
           ))}
         </div>

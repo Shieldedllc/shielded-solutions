@@ -21,26 +21,26 @@ export function DataTable<T extends Record<string, any>>({
   emptyMessage = "No results found.",
 }: DataTableProps<T>) {
   return (
-    <div className="overflow-hidden rounded-xl border border-gray-200 bg-white">
+    <div className="bcn-card overflow-hidden">
       <table className="w-full text-left text-sm">
         <thead>
-          <tr className="border-b border-gray-200 bg-gray-50">
+          <tr className="border-b border-[var(--color-surface2)] bg-[var(--color-surface2)]">
             {columns.map((col) => (
               <th
                 key={col.key}
-                className="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-gray-500"
+                className="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-ink-muted"
               >
                 {col.label}
               </th>
             ))}
           </tr>
         </thead>
-        <tbody className="divide-y divide-gray-100">
+        <tbody className="divide-y divide-[var(--color-surface2)]">
           {data.length === 0 ? (
             <tr>
               <td
                 colSpan={columns.length}
-                className="px-4 py-12 text-center text-gray-400"
+                className="px-4 py-12 text-center text-ink-faint"
               >
                 {emptyMessage}
               </td>
@@ -50,12 +50,12 @@ export function DataTable<T extends Record<string, any>>({
               <tr
                 key={i}
                 onClick={() => onRowClick?.(row)}
-                className={`transition-colors hover:bg-gray-50 ${
+                className={`transition-colors hover:bg-[var(--color-surface2)] ${
                   onRowClick ? "cursor-pointer" : ""
                 }`}
               >
                 {columns.map((col) => (
-                  <td key={col.key} className="px-4 py-3 text-charcoal">
+                  <td key={col.key} className="px-4 py-3 text-ink">
                     {col.render
                       ? col.render(row)
                       : (row[col.key] as React.ReactNode)}

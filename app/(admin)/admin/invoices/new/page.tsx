@@ -17,7 +17,7 @@ export default function NewInvoicePage() {
     <Suspense
       fallback={
         <div className="flex items-center justify-center py-20">
-          <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-500 border-t-transparent" />
+          <div className="h-8 w-8 animate-spin rounded-full border-2 border-patina border-t-transparent" />
         </div>
       }
     >
@@ -123,19 +123,19 @@ function NewInvoiceContent() {
     <div className="mx-auto max-w-3xl">
       <Link
         href="/admin/invoices"
-        className="inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-charcoal"
+        className="inline-flex items-center gap-1.5 text-sm text-ink-muted hover:text-ink"
       >
         <ArrowLeft className="h-4 w-4" />
         Back to Invoices
       </Link>
 
-      <h1 className="mt-4 text-2xl font-bold text-charcoal">New Invoice</h1>
-      <p className="mt-1 text-gray-500">
+      <h1 className="mt-4 text-2xl font-bold text-ink">New Invoice</h1>
+      <p className="mt-1 text-ink-muted">
         Create and optionally send an invoice to a customer.
       </p>
 
       {error && (
-        <div className="mt-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div className="mt-4 rounded-lg bg-red-500/15 px-4 py-3 text-sm text-red-300">
           {error}
         </div>
       )}
@@ -143,13 +143,13 @@ function NewInvoiceContent() {
       <div className="mt-8 space-y-6">
         <div className="grid grid-cols-2 gap-6">
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-charcoal">
+            <label className="mb-1.5 block text-sm font-medium text-ink">
               Customer <span className="text-red-500">*</span>
             </label>
             <select
               value={customerId}
               onChange={(e) => setCustomerId(e.target.value)}
-              className="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500"
+              className="w-full rounded-lg border border-[var(--color-surface2)] bg-[var(--color-base)] px-4 py-2.5 text-sm text-ink outline-none focus:border-patina"
             >
               <option value="">Select a customer</option>
               {customers.map((c) => (
@@ -161,33 +161,33 @@ function NewInvoiceContent() {
           </div>
 
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-charcoal">
+            <label className="mb-1.5 block text-sm font-medium text-ink">
               Due Date <span className="text-red-500">*</span>
             </label>
             <input
               type="date"
               value={dueDate}
               onChange={(e) => setDueDate(e.target.value)}
-              className="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500"
+              className="w-full rounded-lg border border-[var(--color-surface2)] bg-[var(--color-base)] px-4 py-2.5 text-sm text-ink outline-none focus:border-patina"
             />
           </div>
         </div>
 
         <div>
-          <label className="mb-1.5 block text-sm font-medium text-charcoal">
+          <label className="mb-1.5 block text-sm font-medium text-ink">
             Description
           </label>
           <textarea
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             rows={3}
-            className="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500"
+            className="w-full rounded-lg border border-[var(--color-surface2)] bg-[var(--color-base)] px-4 py-2.5 text-sm text-ink outline-none focus:border-patina"
           />
         </div>
 
         <div>
           <div className="mb-3 flex items-center justify-between">
-            <label className="text-sm font-medium text-charcoal">
+            <label className="text-sm font-medium text-ink">
               Line Items <span className="text-red-500">*</span>
             </label>
             <button
@@ -195,7 +195,7 @@ function NewInvoiceContent() {
               onClick={() =>
                 setLineItems((prev) => [...prev, emptyLineItem()])
               }
-              className="inline-flex items-center gap-1 text-sm font-medium text-brand-500 hover:text-brand-600"
+              className="inline-flex items-center gap-1 text-sm font-medium text-patina hover:text-[var(--color-patina-hot)]"
             >
               <Plus className="h-4 w-4" />
               Add Item
@@ -206,7 +206,7 @@ function NewInvoiceContent() {
             {lineItems.map((item, i) => (
               <div
                 key={i}
-                className="flex items-start gap-3 rounded-lg border border-gray-200 p-4"
+                className="flex items-start gap-3 rounded-lg border border-[var(--color-surface2)] p-4"
               >
                 <div className="flex-1">
                   <input
@@ -215,7 +215,7 @@ function NewInvoiceContent() {
                     onChange={(e) =>
                       updateLineItem(i, "description", e.target.value)
                     }
-                    className="w-full rounded border border-gray-200 px-3 py-2 text-sm outline-none focus:border-brand-500"
+                    className="w-full rounded border border-[var(--color-surface2)] bg-[var(--color-base)] px-3 py-2 text-sm text-ink outline-none focus:border-patina"
                   />
                 </div>
                 <div className="w-24">
@@ -227,7 +227,7 @@ function NewInvoiceContent() {
                     onChange={(e) =>
                       updateLineItem(i, "quantity", parseInt(e.target.value) || 0)
                     }
-                    className="w-full rounded border border-gray-200 px-3 py-2 text-sm outline-none focus:border-brand-500"
+                    className="w-full rounded border border-[var(--color-surface2)] bg-[var(--color-base)] px-3 py-2 text-sm text-ink outline-none focus:border-patina"
                   />
                 </div>
                 <div className="w-32">
@@ -243,14 +243,14 @@ function NewInvoiceContent() {
                         parseInt(e.target.value) || 0
                       )
                     }
-                    className="w-full rounded border border-gray-200 px-3 py-2 text-sm outline-none focus:border-brand-500"
+                    className="w-full rounded border border-[var(--color-surface2)] bg-[var(--color-base)] px-3 py-2 text-sm text-ink outline-none focus:border-patina"
                   />
                 </div>
                 {lineItems.length > 1 && (
                   <button
                     type="button"
                     onClick={() => removeLineItem(i)}
-                    className="mt-1 text-gray-400 hover:text-red-500"
+                    className="mt-1 text-ink-faint hover:text-red-400"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
@@ -260,9 +260,9 @@ function NewInvoiceContent() {
           </div>
         </div>
 
-        <div className="flex items-center justify-between rounded-lg bg-gray-50 px-6 py-4">
-          <span className="text-sm font-medium text-gray-500">Total</span>
-          <span className="text-2xl font-bold text-charcoal">
+        <div className="flex items-center justify-between rounded-lg bg-[var(--color-surface2)] px-6 py-4">
+          <span className="text-sm font-medium text-ink-muted">Total</span>
+          <span className="text-2xl font-bold text-ink">
             {formatCurrency(total)}
           </span>
         </div>
@@ -272,7 +272,7 @@ function NewInvoiceContent() {
             type="button"
             onClick={() => handleSubmit(false)}
             disabled={saving}
-            className="btn-secondary"
+            className="btn-ghost"
           >
             {saving ? "Saving..." : "Save as Draft"}
           </button>
@@ -280,7 +280,7 @@ function NewInvoiceContent() {
             type="button"
             onClick={() => handleSubmit(true)}
             disabled={saving}
-            className="btn-primary"
+            className="btn-patina"
           >
             {saving ? "Sending..." : "Create & Send"}
           </button>

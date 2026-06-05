@@ -53,8 +53,8 @@ export default async function AdminOverview() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-charcoal">Overview</h1>
-      <p className="mt-1 text-gray-500">Welcome to the admin dashboard.</p>
+      <h1 className="text-2xl font-bold text-ink">Overview</h1>
+      <p className="mt-1 text-ink-muted">Welcome to the admin dashboard.</p>
 
       <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
         <StatsCard
@@ -81,12 +81,12 @@ export default async function AdminOverview() {
 
       <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-2">
         <section>
-          <h2 className="text-lg font-semibold text-charcoal">
+          <h2 className="text-lg font-semibold text-ink">
             Recent Invoices
           </h2>
           <div className="mt-4 space-y-3">
             {(recentInvoices ?? []).length === 0 ? (
-              <p className="text-sm text-gray-400">No invoices yet.</p>
+              <p className="text-sm text-ink-faint">No invoices yet.</p>
             ) : (
               (recentInvoices ?? []).map(
                 (
@@ -94,19 +94,19 @@ export default async function AdminOverview() {
                 ) => (
                   <div
                     key={inv.id}
-                    className="flex items-center justify-between rounded-lg border border-gray-200 px-4 py-3"
+                    className="flex items-center justify-between rounded-lg border border-[var(--color-surface2)] bg-[var(--color-surface1)] px-4 py-3"
                   >
                     <div>
-                      <p className="text-sm font-medium text-charcoal">
+                      <p className="text-sm font-medium text-ink">
                         {inv.customers?.name}
                       </p>
-                      <p className="text-xs text-gray-500">
+                      <p className="text-xs text-ink-faint">
                         {formatDate(inv.created_at)}
                       </p>
                     </div>
                     <div className="flex items-center gap-3">
                       <StatusBadge status={inv.status} />
-                      <span className="text-sm font-semibold">
+                      <span className="text-sm font-semibold text-ink">
                         {formatCurrency(inv.amount)}
                       </span>
                     </div>
@@ -118,12 +118,12 @@ export default async function AdminOverview() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-charcoal">
+          <h2 className="text-lg font-semibold text-ink">
             Recent Documents
           </h2>
           <div className="mt-4 space-y-3">
             {(recentDocuments ?? []).length === 0 ? (
-              <p className="text-sm text-gray-400">No documents yet.</p>
+              <p className="text-sm text-ink-faint">No documents yet.</p>
             ) : (
               (recentDocuments ?? []).map(
                 (
@@ -133,13 +133,13 @@ export default async function AdminOverview() {
                 ) => (
                   <div
                     key={doc.id}
-                    className="flex items-center justify-between rounded-lg border border-gray-200 px-4 py-3"
+                    className="flex items-center justify-between rounded-lg border border-[var(--color-surface2)] bg-[var(--color-surface1)] px-4 py-3"
                   >
                     <div>
-                      <p className="text-sm font-medium text-charcoal">
+                      <p className="text-sm font-medium text-ink">
                         {doc.title}
                       </p>
-                      <p className="text-xs text-gray-500">
+                      <p className="text-xs text-ink-faint">
                         {doc.customers?.name} &middot;{" "}
                         {formatDate(doc.created_at)}
                       </p>
@@ -158,18 +158,18 @@ export default async function AdminOverview() {
 
 function StatusBadge({ status }: { status: string }) {
   const styles: Record<string, string> = {
-    draft: "bg-gray-100 text-gray-600",
-    sent: "bg-blue-100 text-blue-700",
-    paid: "bg-green-100 text-green-700",
-    void: "bg-red-100 text-red-700",
-    viewed: "bg-yellow-100 text-yellow-700",
-    signed: "bg-green-100 text-green-700",
+    draft: "bg-slate-500/15 text-slate-300",
+    sent: "bg-blue-500/15 text-blue-300",
+    paid: "bg-green-500/15 text-green-300",
+    void: "bg-red-500/15 text-red-300",
+    viewed: "bg-yellow-500/15 text-yellow-300",
+    signed: "bg-green-500/15 text-green-300",
   };
 
   return (
     <span
       className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium capitalize ${
-        styles[status] ?? "bg-gray-100 text-gray-600"
+        styles[status] ?? "bg-slate-500/15 text-slate-300"
       }`}
     >
       {status}

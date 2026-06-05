@@ -79,14 +79,14 @@ export default function CustomerDetailPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-500 border-t-transparent" />
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-patina border-t-transparent" />
       </div>
     );
   }
 
   if (!customer) {
     return (
-      <div className="py-20 text-center text-gray-400">
+      <div className="py-20 text-center text-ink-faint">
         Customer not found.
       </div>
     );
@@ -135,25 +135,25 @@ export default function CustomerDetailPage() {
     <div>
       <Link
         href="/admin/customers"
-        className="inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-charcoal"
+        className="inline-flex items-center gap-1.5 text-sm text-ink-muted hover:text-ink"
       >
         <ArrowLeft className="h-4 w-4" />
         Back to Customers
       </Link>
 
       <div className="mt-4 flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-charcoal">{customer.name}</h1>
+        <h1 className="text-2xl font-bold text-ink">{customer.name}</h1>
         <div className="flex gap-3">
           <Link
             href={`/admin/invoices/new?customer=${id}`}
-            className="btn-primary gap-2"
+            className="btn-patina gap-2"
           >
             <Receipt className="h-4 w-4" />
             Create Invoice
           </Link>
           <Link
             href={`/admin/documents/new?customer=${id}`}
-            className="btn-secondary gap-2"
+            className="btn-ghost gap-2"
           >
             <FileText className="h-4 w-4" />
             Send Document
@@ -162,25 +162,25 @@ export default function CustomerDetailPage() {
       </div>
 
       {error && (
-        <div className="mt-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div className="mt-4 rounded-lg bg-red-500/15 px-4 py-3 text-sm text-red-300">
           {error}
         </div>
       )}
 
       <form onSubmit={handleSave} className="mt-8 grid grid-cols-2 gap-6">
         <div>
-          <label className="mb-1.5 block text-sm font-medium text-charcoal">
+          <label className="mb-1.5 block text-sm font-medium text-ink">
             Name
           </label>
           <input
             name="name"
             defaultValue={customer.name}
             required
-            className="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500"
+            className="w-full rounded-lg border border-[var(--color-surface2)] bg-[var(--color-base)] px-4 py-2.5 text-sm text-ink outline-none focus:border-patina"
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-sm font-medium text-charcoal">
+          <label className="mb-1.5 block text-sm font-medium text-ink">
             Email
           </label>
           <input
@@ -188,50 +188,50 @@ export default function CustomerDetailPage() {
             type="email"
             defaultValue={customer.email}
             required
-            className="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500"
+            className="w-full rounded-lg border border-[var(--color-surface2)] bg-[var(--color-base)] px-4 py-2.5 text-sm text-ink outline-none focus:border-patina"
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-sm font-medium text-charcoal">
+          <label className="mb-1.5 block text-sm font-medium text-ink">
             Company
           </label>
           <input
             name="company"
             defaultValue={customer.company ?? ""}
-            className="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500"
+            className="w-full rounded-lg border border-[var(--color-surface2)] bg-[var(--color-base)] px-4 py-2.5 text-sm text-ink outline-none focus:border-patina"
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-sm font-medium text-charcoal">
+          <label className="mb-1.5 block text-sm font-medium text-ink">
             Phone
           </label>
           <input
             name="phone"
             type="tel"
             defaultValue={customer.phone ?? ""}
-            className="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500"
+            className="w-full rounded-lg border border-[var(--color-surface2)] bg-[var(--color-base)] px-4 py-2.5 text-sm text-ink outline-none focus:border-patina"
           />
         </div>
         <div className="col-span-2">
-          <label className="mb-1.5 block text-sm font-medium text-charcoal">
+          <label className="mb-1.5 block text-sm font-medium text-ink">
             Address
           </label>
           <textarea
             name="address"
             rows={3}
             defaultValue={customer.address ?? ""}
-            className="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500"
+            className="w-full rounded-lg border border-[var(--color-surface2)] bg-[var(--color-base)] px-4 py-2.5 text-sm text-ink outline-none focus:border-patina"
           />
         </div>
         <div>
-          <button type="submit" disabled={saving} className="btn-primary">
+          <button type="submit" disabled={saving} className="btn-patina">
             {saving ? "Saving..." : "Save Changes"}
           </button>
         </div>
       </form>
 
       <div className="mt-12">
-        <h2 className="text-lg font-semibold text-charcoal">
+        <h2 className="text-lg font-semibold text-ink">
           Recent Invoices
         </h2>
         <div className="mt-4">
@@ -244,7 +244,7 @@ export default function CustomerDetailPage() {
       </div>
 
       <div className="mt-10">
-        <h2 className="text-lg font-semibold text-charcoal">
+        <h2 className="text-lg font-semibold text-ink">
           Recent Documents
         </h2>
         <div className="mt-4">
@@ -261,17 +261,17 @@ export default function CustomerDetailPage() {
 
 function StatusBadge({ status }: { status: string }) {
   const styles: Record<string, string> = {
-    draft: "bg-gray-100 text-gray-600",
-    sent: "bg-blue-100 text-blue-700",
-    paid: "bg-green-100 text-green-700",
-    void: "bg-red-100 text-red-700",
-    viewed: "bg-yellow-100 text-yellow-700",
-    signed: "bg-green-100 text-green-700",
+    draft: "bg-slate-500/15 text-slate-300",
+    sent: "bg-blue-500/15 text-blue-300",
+    paid: "bg-green-500/15 text-green-300",
+    void: "bg-red-500/15 text-red-300",
+    viewed: "bg-yellow-500/15 text-yellow-300",
+    signed: "bg-green-500/15 text-green-300",
   };
   return (
     <span
       className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium capitalize ${
-        styles[status] ?? "bg-gray-100 text-gray-600"
+        styles[status] ?? "bg-slate-500/15 text-slate-300"
       }`}
     >
       {status}

@@ -90,17 +90,17 @@ export const TemplateEditor = forwardRef<
 
   if (!editor) {
     return (
-      <div className="rounded-lg border border-gray-200 bg-gray-50 p-8 text-center text-sm text-gray-400">
+      <div className="rounded-lg border border-[var(--color-surface2)] bg-[var(--color-surface1)] p-8 text-center text-sm text-ink-faint">
         Loading editor...
       </div>
     );
   }
 
   return (
-    <div className="overflow-hidden rounded-xl border border-gray-200 bg-gray-50">
+    <div className="overflow-hidden rounded-xl border border-[var(--color-surface2)] bg-[var(--color-surface1)]">
       <Toolbar editor={editor} />
       <EditorContent editor={editor} />
-      <div className="border-t border-gray-200 bg-gray-50 px-4 py-2 text-xs text-gray-500">
+      <div className="border-t border-[var(--color-surface2)] bg-[var(--color-surface1)] px-4 py-2 text-xs text-ink-muted">
         Signature block is added automatically at the end of every document.
       </div>
     </div>
@@ -111,10 +111,10 @@ type ToolbarProps = { editor: Editor };
 
 function Toolbar({ editor }: ToolbarProps) {
   const active = (checker: () => boolean) =>
-    checker() ? "bg-brand-50 text-brand-600" : "text-gray-600 hover:bg-gray-100";
+    checker() ? "bg-[var(--color-surface2)] text-patina" : "text-ink-muted hover:bg-[var(--color-surface2)]";
 
   return (
-    <div className="flex flex-wrap items-center gap-1 border-b border-gray-200 bg-white px-3 py-2">
+    <div className="flex flex-wrap items-center gap-1 border-b border-[var(--color-surface2)] bg-[var(--color-surface1)] px-3 py-2">
       <ToolbarButton
         title="Heading 2"
         onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}
@@ -176,7 +176,7 @@ function Toolbar({ editor }: ToolbarProps) {
       <ToolbarButton
         title="Horizontal rule"
         onClick={() => editor.chain().focus().setHorizontalRule().run()}
-        className="text-gray-600 hover:bg-gray-100"
+        className="text-ink-muted hover:bg-[var(--color-surface2)]"
       >
         <Minus className="h-4 w-4" />
       </ToolbarButton>
@@ -185,14 +185,14 @@ function Toolbar({ editor }: ToolbarProps) {
         <ToolbarButton
           title="Undo"
           onClick={() => editor.chain().focus().undo().run()}
-          className="text-gray-600 hover:bg-gray-100"
+          className="text-ink-muted hover:bg-[var(--color-surface2)]"
         >
           <Undo2 className="h-4 w-4" />
         </ToolbarButton>
         <ToolbarButton
           title="Redo"
           onClick={() => editor.chain().focus().redo().run()}
-          className="text-gray-600 hover:bg-gray-100"
+          className="text-ink-muted hover:bg-[var(--color-surface2)]"
         >
           <Redo2 className="h-4 w-4" />
         </ToolbarButton>
@@ -225,7 +225,7 @@ function ToolbarButton({
 }
 
 function Divider() {
-  return <span className="mx-1 h-6 w-px bg-gray-200" />;
+  return <span className="mx-1 h-6 w-px bg-[var(--color-surface2)]" />;
 }
 
 // ---------------------------------------------------------------------------

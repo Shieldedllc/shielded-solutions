@@ -47,31 +47,33 @@ export default async function DocumentSignPage({
   const client = toRecord(signatures.find((s) => s.role === "client"));
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-12">
-      <div className="no-print mb-6">
-        <h1 className="text-2xl font-bold text-charcoal">{document.title}</h1>
-        <p className="mt-1 text-sm text-gray-500">
-          Please review the document below. You can sign your block inline when
-          you&apos;re ready.
-        </p>
+    <div className="bcn min-h-screen bg-[var(--color-base)]">
+      <div className="mx-auto max-w-4xl px-4 py-12">
+        <div className="no-print mb-6">
+          <h1 className="text-2xl font-bold text-ink">{document.title}</h1>
+          <p className="mt-1 text-sm text-ink-muted">
+            Please review the document below. You can sign your block inline when
+            you&apos;re ready.
+          </p>
+        </div>
+
+        <DocumentViewer
+          documentId={document.id}
+          contentHtml={document.content_html ?? ""}
+          clientLabel={customer.company || customer.name}
+          canSignAs="client"
+          provider={provider}
+          client={client}
+          signPayload={{ access_token: token }}
+        />
+
+        {document.content_hash && (
+          <p className="print-footer mt-6 text-center text-xs text-ink-faint">
+            Document ID: <code>{document.id}</code> · Content hash:{" "}
+            <code>{document.content_hash}</code>
+          </p>
+        )}
       </div>
-
-      <DocumentViewer
-        documentId={document.id}
-        contentHtml={document.content_html ?? ""}
-        clientLabel={customer.company || customer.name}
-        canSignAs="client"
-        provider={provider}
-        client={client}
-        signPayload={{ access_token: token }}
-      />
-
-      {document.content_hash && (
-        <p className="print-footer mt-6 text-center text-xs text-gray-400">
-          Document ID: <code>{document.id}</code> · Content hash:{" "}
-          <code>{document.content_hash}</code>
-        </p>
-      )}
     </div>
   );
 }
