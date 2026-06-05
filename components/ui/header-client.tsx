@@ -31,7 +31,7 @@ export function HeaderClient({ isSignedIn, isAdmin }: HeaderClientProps) {
     : { href: "/login", label: "Sign In" };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[rgba(15,27,45,0.10)] bg-[rgba(255,255,255,0.82)] backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-[rgba(15,27,45,0.07)] bg-[rgba(255,255,255,0.85)] backdrop-blur-xl shadow-[0_8px_30px_-22px_rgba(15,23,42,0.5)]">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
         <Logo />
 
@@ -80,7 +80,7 @@ export function HeaderClient({ isSignedIn, isAdmin }: HeaderClientProps) {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <nav className="border-t border-[rgba(15,27,45,0.10)] bg-[var(--color-base)] px-4 pb-6 pt-4 md:hidden">
+        <nav className="border-t border-[rgba(15,27,45,0.07)] bg-[var(--color-base)] px-4 pb-6 pt-4 md:hidden">
           <div className="flex flex-col gap-4">
             {navLinks.map((link) => (
               <Link
@@ -92,7 +92,7 @@ export function HeaderClient({ isSignedIn, isAdmin }: HeaderClientProps) {
                 {link.label}
               </Link>
             ))}
-            <hr className="border-[rgba(15,27,45,0.10)]" />
+            <hr className="border-[rgba(15,27,45,0.07)]" />
             <a
               href={TEL}
               className="flex items-center gap-2 font-mono text-sm text-ink"

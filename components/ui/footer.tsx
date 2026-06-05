@@ -21,7 +21,7 @@ const companyLinks = [
 
 export function Footer() {
   return (
-    <footer className="site-footer border-t border-[rgba(15,27,45,0.10)] bg-[var(--color-base)] text-ink-muted">
+    <footer className="site-footer border-t border-[rgba(15,27,45,0.07)] bg-[var(--color-base)] text-ink-muted">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {/* Column 1: Logo + description */}
@@ -103,7 +103,7 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-[rgba(15,27,45,0.10)] pt-8 sm:flex-row">
+        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-[rgba(15,27,45,0.07)] pt-8 sm:flex-row">
           <p className="text-xs text-ink-faint">
             &copy; {new Date().getFullYear()} Shielded Solutions LLC. All rights
             reserved.

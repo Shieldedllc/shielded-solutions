@@ -27,7 +27,7 @@ const PATINA_HOT = "#8fc9ec";
 const INK = "#EDEFEE";
 const INK_MUTED = "#8A9398";
 const FAINT = "#5B6468";
-const HAIR = "rgba(15,27,45,0.10)";
+const HAIR = "rgba(15,27,45,0.07)";
 const HAIR_HOT = "rgba(37,99,235,0.22)";
 
 const FONT = "var(--font-geist), system-ui, sans-serif";

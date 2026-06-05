@@ -207,7 +207,7 @@ export default function ServicesPage() {
                 ))}
 
                 {/* Photo slot */}
-                <div className="relative mt-4 aspect-[16/9] overflow-hidden rounded-2xl border border-[rgba(15,27,45,0.10)] bg-[linear-gradient(160deg,var(--color-surface2),var(--color-base))]">
+                <div className="relative mt-4 aspect-[16/9] overflow-hidden rounded-2xl border border-[rgba(15,27,45,0.07)] bg-[linear-gradient(160deg,var(--color-surface2),var(--color-base))]">
                   <div className="absolute inset-0 grid place-items-center text-center text-ink-faint">
                     <div>
                       <Icon
@@ -259,7 +259,7 @@ export default function ServicesPage() {
             Common Questions
           </h2>
         </div>
-        <div className="mx-auto mt-12 max-w-3xl divide-y divide-[rgba(15,27,45,0.10)] border-y border-[rgba(15,27,45,0.10)]">
+        <div className="mx-auto mt-12 max-w-3xl divide-y divide-[rgba(15,27,45,0.07)] border-y border-[rgba(15,27,45,0.07)]">
           {faqs.map((faq) => (
             <details key={faq.question} className="group py-6">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold text-ink transition-colors group-hover:text-patina-hot">
