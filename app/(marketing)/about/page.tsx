@@ -1,7 +1,31 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, Shield, Award, Users, Handshake } from "lucide-react";
 import { Section } from "@/components/ui/section";
+
+const jobPhotos = [
+  {
+    src: "/photos/install-entry.jpg",
+    alt: "Shielded Solutions technician installing signage at a property entrance",
+    caption: "Site work — entry walkway install.",
+  },
+  {
+    src: "/photos/install-sign.jpg",
+    alt: "Shielded Solutions technician installing signage at St. Barnabas Episcopal Church",
+    caption: "On site at St. Barnabas Episcopal Church.",
+  },
+  {
+    src: "/photos/install-drill.jpg",
+    alt: "Shielded Solutions technician on a residential install",
+    caption: "Residential install in Western Oregon.",
+  },
+  {
+    src: "/photos/install-post.jpg",
+    alt: "Shielded Solutions technician mounting hardware to a wooden post",
+    caption: "Rural property — mounting hardware on site.",
+  },
+];
 
 export const metadata: Metadata = {
   title: "About",
@@ -126,8 +150,42 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      {/* Partners */}
+      {/* On the Job */}
       <Section>
+        <div className="text-center">
+          <p className="eyebrow justify-center">In the Field</p>
+          <h2 className="mt-2 text-[clamp(28px,3.5vw,42px)] font-semibold tracking-[-0.02em] text-ink">
+            On the Job
+          </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-ink-muted">
+            Real installs at real customer properties across Western Oregon
+            and Southern Washington. Same people, same standards, every site.
+          </p>
+        </div>
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {jobPhotos.map((photo) => (
+            <figure
+              key={photo.src}
+              className="group relative aspect-[3/4] overflow-hidden rounded-2xl border border-[rgba(15,27,45,0.07)] bg-[var(--color-surface2)]"
+            >
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                fill
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/65 to-transparent" />
+              <figcaption className="pointer-events-none absolute inset-x-4 bottom-4 font-mono text-[11px] leading-snug text-white/95">
+                {photo.caption}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </Section>
+
+      {/* Partners */}
+      <Section surface>
         <div className="text-center">
           <p className="eyebrow justify-center">Our Partners</p>
           <h2 className="mt-2 text-[clamp(28px,3.5vw,42px)] font-semibold tracking-[-0.02em] text-ink">
@@ -173,7 +231,7 @@ export default function AboutPage() {
       </Section>
 
       {/* Credentials */}
-      <Section surface>
+      <Section>
         <div className="text-center">
           <p className="eyebrow justify-center">Credentials</p>
           <h2 className="mt-2 text-[clamp(28px,3.5vw,42px)] font-semibold tracking-[-0.02em] text-ink">
