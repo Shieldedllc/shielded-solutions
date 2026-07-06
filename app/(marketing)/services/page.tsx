@@ -27,7 +27,7 @@ const serviceDetails = [
     paragraphs: [
       "A fire alarm system is not just a code requirement. It is the difference between a minor incident and a catastrophic loss. Our fire detection systems are engineered to catch problems at the earliest possible stage, giving your people time to evacuate and your property a fighting chance.",
       "We work with Honeywell fire panels and components trusted by thousands of commercial buildings nationwide. Every system we install meets NFPA and local fire code standards, and we handle the permitting and inspection coordination so you do not have to.",
-      "David Wachter brings over thirteen years of hands-on fire system experience to every project, from single-zone residential installs to multi-panel commercial facilities. Whether you need a new build or a retrofit of an aging system, we design around your building, not a one-size-fits-all template.",
+      "Shielded Solutions brings over a decade of hands-on fire system experience to every project, from single-zone residential installs to multi-panel commercial facilities. Whether you need a new build or a retrofit of an aging system, we design around your building, not a one-size-fits-all template.",
     ],
     features: [
       "Addressable and conventional panel options",
@@ -154,7 +154,7 @@ const faqs = [
   {
     question: "Are your technicians licensed?",
     answer:
-      "Absolutely. Our lead technician David Wachter holds a Limited Energy Technician license with over thirteen years of field experience. All of our installers are trained, insured, and held to the highest professional standards.",
+      "Absolutely. Our work is carried out under a Limited Energy Technician license, and all of our installers are trained, insured, and held to the highest professional standards.",
   },
   {
     question: "What does the free assessment include?",

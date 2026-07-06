@@ -1,7 +1,31 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, Shield, Award, Users, Handshake } from "lucide-react";
 import { Section } from "@/components/ui/section";
+
+const jobPhotos = [
+  {
+    src: "/photos/install-entry.jpg",
+    alt: "Shielded Solutions technician installing signage at a property entrance",
+    caption: "Site work — entry walkway install.",
+  },
+  {
+    src: "/photos/install-sign.jpg",
+    alt: "Shielded Solutions technician installing signage at St. Barnabas Episcopal Church",
+    caption: "On site at St. Barnabas Episcopal Church.",
+  },
+  {
+    src: "/photos/install-drill.jpg",
+    alt: "Shielded Solutions technician on a residential install",
+    caption: "Residential install in Western Oregon.",
+  },
+  {
+    src: "/photos/install-post.jpg",
+    alt: "Shielded Solutions technician mounting hardware to a wooden post",
+    caption: "Rural property — mounting hardware on site.",
+  },
+];
 
 export const metadata: Metadata = {
   title: "About",
@@ -35,7 +59,7 @@ export default function AboutPage() {
           </h2>
           <div className="mt-6 space-y-4 leading-relaxed text-ink-muted">
             <p>
-              Shielded Solutions was founded by two technicians who spent years
+              Shielded Solutions was founded by technicians who spent years
               working inside the security industry and saw the same problems
               over and over: cookie-cutter system designs, rushed installations,
               and companies that disappeared the moment the contract was signed.
@@ -94,6 +118,40 @@ export default function AboutPage() {
               </p>
             </div>
           </div>
+        </div>
+      </Section>
+
+      {/* On the Job */}
+      <Section>
+        <div className="text-center">
+          <p className="eyebrow justify-center">In the Field</p>
+          <h2 className="mt-2 text-[clamp(28px,3.5vw,42px)] font-semibold tracking-[-0.02em] text-ink">
+            On the Job
+          </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-ink-muted">
+            Real installs at real customer properties across Western Oregon and
+            Southern Washington. Same standards, every site.
+          </p>
+        </div>
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {jobPhotos.map((photo) => (
+            <figure
+              key={photo.src}
+              className="group relative aspect-[3/4] overflow-hidden rounded-2xl border border-[rgba(237,239,238,0.14)] bg-[var(--color-surface2)]"
+            >
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                fill
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/65 to-transparent" />
+              <figcaption className="pointer-events-none absolute inset-x-4 bottom-4 font-mono text-[11px] leading-snug text-white/95">
+                {photo.caption}
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </Section>
 
@@ -156,8 +214,8 @@ export default function AboutPage() {
             <Award className="mb-3 h-10 w-10 text-patina" strokeWidth={1.5} />
             <h3 className="font-semibold text-ink">Licensed Technician</h3>
             <p className="mt-1 text-sm text-ink-muted">
-              Led by a Licensed Limited Energy Technician with 13+ years of
-              field experience across Oregon &amp; Washington.
+              Work performed under a Limited Energy Technician license, backed by
+              13+ years serving homes and businesses across Oregon &amp; Washington.
             </p>
           </div>
           <div className="flex flex-col items-center text-center">

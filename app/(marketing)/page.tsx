@@ -207,12 +207,11 @@ export default function HomePage() {
               Your security is only as strong as the network it runs on.
             </h2>
             <p className="mt-5 text-base leading-relaxed text-ink-muted">
-              Founders <span className="text-ink">David Wachter</span> (licensed
-              limited energy technician, 13+ years) and{" "}
-              <span className="text-ink">Matthew Fisher</span> (networking &amp;
-              communications) bring the rare combination of life-safety
-              credentials and real IT. Cameras, access, and alarms all live on
-              the network we build — so nothing is bolted on as an afterthought.
+              Led by <span className="text-ink">Matthew Fisher</span> on
+              networking and communications, Shielded Solutions pairs licensed,
+              code-compliant life-safety work with real IT. Cameras, access, and
+              alarms all live on the network we build — so nothing is bolted on
+              as an afterthought.
             </p>
           </div>
           <div className="grid gap-3.5">
