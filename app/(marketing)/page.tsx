@@ -110,7 +110,7 @@ export default function HomePage() {
             <h1 className="text-[clamp(42px,6vw,76px)] font-semibold leading-[1.03] tracking-[-0.03em]">
               Whole-property security,
               <br />
-              <span className="text-patina">engineered by one team.</span>
+              <span className="text-patina">handled by one team.</span>
             </h1>
             <p className="mt-7 max-w-[46ch] text-lg leading-relaxed text-ink-muted">
               Fire, intrusion, access control, surveillance, networking, and
