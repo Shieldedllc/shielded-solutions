@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import {
   Flame,
   ShieldCheck,
@@ -125,19 +126,20 @@ export default function HomePage() {
               </a>
             </div>
           </div>
-          {/* Hero photo slot */}
+          {/* Hero photo */}
           <div className="bcn-reveal bcn-d2 relative aspect-[4/5] overflow-hidden rounded-2xl border border-[rgba(237,239,238,0.14)] bg-[linear-gradient(160deg,var(--color-surface2),var(--color-base))]">
-            <div className="absolute inset-0 grid place-items-center text-center text-ink-faint">
-              <div>
-                <Cctv className="mx-auto h-10 w-10 text-patina opacity-70" />
-                <div className="mt-3 font-mono text-[11px] tracking-[0.1em]">
-                  PHOTO: install / team / truck
-                </div>
-              </div>
-            </div>
-            <div className="absolute inset-x-5 bottom-5 flex justify-between font-mono text-[11px] text-ink-muted">
+            <Image
+              src="/photos/founder-pose.jpg"
+              alt="Shielded Solutions technician on site at a customer property"
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover"
+            />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/60 to-transparent" />
+            <div className="pointer-events-none absolute inset-x-5 bottom-5 flex justify-between font-mono text-[11px] text-white/95">
               <span>EST. 2013</span>
-              <span className="text-patina">● ARMED</span>
+              <span className="text-[#7ed4ff]">● ARMED</span>
             </div>
           </div>
         </div>
