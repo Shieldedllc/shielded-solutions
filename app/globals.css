@@ -17,9 +17,10 @@
   --font-sans: "Inter", system-ui, sans-serif;
 
   /* ── Beacon theme (marketing only; scoped under .bcn) ── */
+  /* surface1 lifted off the near-black base so cards read as distinct panels. */
   --color-base: #0a0c0d;
-  --color-surface1: #11171a;
-  --color-surface2: #171f22;
+  --color-surface1: #161d22;
+  --color-surface2: #1d262b;
   --color-patina: #5aa6d6;
   --color-patina-hot: #8fc9ec;
   --color-ink: #edefee;
@@ -171,16 +172,29 @@ body {
 }
 
 @utility bcn-card {
-  border: 1px solid rgba(237, 239, 238, 0.09);
+  border: 1px solid rgba(237, 239, 238, 0.14);
   border-radius: 0.9rem;
   background-color: var(--color-surface1);
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.04),
+    0 12px 32px -18px rgba(0,0,0,0.75);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+  &:hover {
+    transform: translateY(-3px);
+    border-color: rgba(90,166,214,0.42);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.06),
+      0 20px 44px -18px rgba(0,0,0,0.85),
+      0 0 0 1px rgba(90,166,214,0.12);
+  }
 }
 
 @utility bcn-hover-card {
+  transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
   &:hover {
     background-color: var(--color-surface2);
-    border-color: rgba(90, 166, 214, 0.22);
+    border-color: rgba(90, 166, 214, 0.28);
+    box-shadow: inset 0 0 0 1px rgba(90,166,214,0.16);
   }
 }
 
