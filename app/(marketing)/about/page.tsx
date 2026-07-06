@@ -93,7 +93,7 @@ export default function AboutPage() {
         <div className="mt-12 grid gap-10 md:grid-cols-2">
           {/* David */}
           <div className="bcn-card p-8">
-            <div className="mb-4 grid h-16 w-16 place-items-center rounded-full border border-[rgba(15,27,45,0.07)] bg-[var(--color-surface2)]">
+            <div className="mb-4 grid h-16 w-16 place-items-center rounded-full border border-[rgba(15,27,45,0.12)] bg-[var(--color-surface2)]">
               <Shield className="h-8 w-8 text-patina" strokeWidth={1.5} />
             </div>
             <div className="mb-4 font-mono text-[11px] tracking-[0.1em] text-ink-faint">
@@ -122,7 +122,7 @@ export default function AboutPage() {
 
           {/* Matt */}
           <div className="bcn-card p-8">
-            <div className="mb-4 grid h-16 w-16 place-items-center rounded-full border border-[rgba(15,27,45,0.07)] bg-[var(--color-surface2)]">
+            <div className="mb-4 grid h-16 w-16 place-items-center rounded-full border border-[rgba(15,27,45,0.12)] bg-[var(--color-surface2)]">
               <Users className="h-8 w-8 text-patina" strokeWidth={1.5} />
             </div>
             <div className="mb-4 font-mono text-[11px] tracking-[0.1em] text-ink-faint">
@@ -166,7 +166,7 @@ export default function AboutPage() {
           {jobPhotos.map((photo) => (
             <figure
               key={photo.src}
-              className="group relative aspect-[3/4] overflow-hidden rounded-2xl border border-[rgba(15,27,45,0.07)] bg-[var(--color-surface2)]"
+              className="group relative aspect-[3/4] overflow-hidden rounded-2xl border border-[rgba(15,27,45,0.12)] bg-[var(--color-surface2)]"
             >
               <Image
                 src={photo.src}

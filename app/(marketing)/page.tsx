@@ -98,7 +98,7 @@ export default function HomePage() {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(1000px 560px at 80% -6%, rgba(37,99,235,0.12), transparent 58%), radial-gradient(760px 520px at 2% 100%, rgba(37,99,235,0.06), transparent 55%), linear-gradient(180deg, #ffffff, transparent 72%)",
+              "radial-gradient(1000px 560px at 80% -6%, rgba(37,99,235,0.10), transparent 58%), radial-gradient(760px 520px at 2% 100%, rgba(37,99,235,0.05), transparent 55%), linear-gradient(180deg, rgba(255,255,255,0.45), transparent 72%)",
           }}
         />
         <div className="relative mx-auto grid max-w-7xl items-center gap-14 pb-24 lg:grid-cols-[1.15fr_0.85fr]">
@@ -127,7 +127,7 @@ export default function HomePage() {
             </div>
           </div>
           {/* Hero photo */}
-          <div className="bcn-reveal bcn-d2 relative aspect-[4/5] overflow-hidden rounded-2xl border border-[rgba(15,27,45,0.07)] bg-[linear-gradient(160deg,var(--color-surface2),var(--color-base))]">
+          <div className="bcn-reveal bcn-d2 relative aspect-[4/5] overflow-hidden rounded-2xl border border-[rgba(15,27,45,0.12)] bg-[linear-gradient(160deg,var(--color-surface2),var(--color-base))]">
             <Image
               src="/photos/founder-pose.jpg"
               alt="Shielded Solutions technician on site at a customer property"
@@ -144,7 +144,7 @@ export default function HomePage() {
           </div>
         </div>
         {/* Trust strip */}
-        <div className="border-y border-[rgba(15,27,45,0.07)]">
+        <div className="border-y border-[rgba(15,27,45,0.12)]">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-10 gap-y-3 py-5 font-mono text-[13px] text-ink-muted">
             <span className="text-[11px] uppercase tracking-[0.14em] text-ink-faint">
               Trusted partners
@@ -172,12 +172,12 @@ export default function HomePage() {
             actually talk to each other.
           </p>
         </div>
-        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-[rgba(15,27,45,0.07)] bg-[rgba(15,27,45,0.07)] sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-[rgba(15,27,45,0.12)] bg-[rgba(15,27,45,0.12)] sm:grid-cols-2 lg:grid-cols-3">
           {services.map((s) => (
             <Link
               key={s.n}
               href={s.href}
-              className="bcn-hover-card group relative bg-[var(--color-base)] p-9 transition-colors"
+              className="bcn-hover-card group relative bg-[var(--color-surface1)] p-9 transition-colors"
             >
               <div className="flex items-start justify-between">
                 <s.icon className="h-7 w-7 text-patina" strokeWidth={1.5} />
@@ -196,7 +196,7 @@ export default function HomePage() {
       </section>
 
       {/* ── Differentiator ── */}
-      <section className="border-y border-[rgba(15,27,45,0.07)] bg-[var(--color-surface1)]">
+      <section className="border-y border-[rgba(15,27,45,0.12)] bg-[var(--color-surface1)]">
         <div className="mx-auto grid max-w-7xl items-center gap-14 px-4 py-22 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div>
             <div className="eyebrow">Why Shielded</div>
@@ -218,7 +218,7 @@ export default function HomePage() {
               ["24/7 professional monitoring", "Alarm.com-powered, with smart control from your phone."],
               ["One accountable team", "The people who design it install it and service it. No subcontractor roulette."],
             ].map(([t, d]) => (
-              <div key={t} className="flex gap-3.5 rounded-xl border border-[rgba(15,27,45,0.07)] bg-[var(--color-base)] p-5">
+              <div key={t} className="flex gap-3.5 rounded-xl border border-[rgba(15,27,45,0.12)] bg-[var(--color-surface1)] p-5">
                 <div className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[rgba(37,99,235,0.12)]">
                   <Check className="h-[17px] w-[17px] text-patina" />
                 </div>
@@ -258,7 +258,7 @@ export default function HomePage() {
       </section>
 
       {/* ── Coverage + CTA ── */}
-      <section className="border-t border-[rgba(15,27,45,0.07)] bg-[var(--color-surface2)]">
+      <section className="border-t border-[rgba(15,27,45,0.12)] bg-[var(--color-surface2)]">
         <div className="mx-auto grid max-w-7xl gap-14 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div>
             <div className="eyebrow">
