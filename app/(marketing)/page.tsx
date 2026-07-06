@@ -65,7 +65,6 @@ const jsonLd = {
     { "@type": "City", name: "Vancouver, WA" },
   ],
   founder: [
-    { "@type": "Person", name: "David Wachter", jobTitle: "Licensed Limited Energy Technician" },
     { "@type": "Person", name: "Matthew Fisher", jobTitle: "Networking & Communications Specialist" },
   ],
   aggregateRating: {

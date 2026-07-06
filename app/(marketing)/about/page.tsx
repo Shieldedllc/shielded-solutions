@@ -63,39 +63,10 @@ export default function AboutPage() {
         <div className="text-center">
           <p className="eyebrow justify-center">Our Team</p>
           <h2 className="mt-2 text-[clamp(28px,3.5vw,42px)] font-semibold tracking-[-0.02em] text-ink">
-            Meet the Founders
+            Meet the Company
           </h2>
         </div>
-        <div className="mt-12 grid gap-10 md:grid-cols-2">
-          {/* David */}
-          <div className="bcn-card p-8">
-            <div className="mb-4 grid h-16 w-16 place-items-center rounded-full border border-[rgba(237,239,238,0.14)] bg-[var(--color-surface2)]">
-              <Shield className="h-8 w-8 text-patina" strokeWidth={1.5} />
-            </div>
-            <div className="mb-4 font-mono text-[11px] tracking-[0.1em] text-ink-faint">
-              PHOTO
-            </div>
-            <h3 className="text-xl font-semibold text-ink">David Wachter</h3>
-            <p className="mt-1 font-mono text-sm font-medium text-patina">
-              Licensed Limited Energy Technician
-            </p>
-            <div className="mt-4 space-y-3 leading-relaxed text-ink-muted">
-              <p>
-                David brings over thirteen years of hands-on experience in
-                intrusion detection, fire alarm systems, and access control. He
-                holds a Limited Energy Technician license and has
-                designed and installed security systems for everything from
-                single-family homes to large commercial facilities.
-              </p>
-              <p>
-                His approach is methodical and detail-oriented. He maps out
-                every risk area before recommending a single piece of equipment,
-                and he does not sign off on a job until he is confident the
-                system performs exactly as designed.
-              </p>
-            </div>
-          </div>
-
+        <div className="mx-auto mt-12 max-w-2xl">
           {/* Matt */}
           <div className="bcn-card p-8">
             <div className="mb-4 grid h-16 w-16 place-items-center rounded-full border border-[rgba(237,239,238,0.14)] bg-[var(--color-surface2)]">
