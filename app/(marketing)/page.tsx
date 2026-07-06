@@ -222,9 +222,9 @@ export default function HomePage() {
               ["24/7 professional monitoring", "Alarm.com-powered, with smart control from your phone."],
               ["One accountable team", "The people who design it install it and service it. No subcontractor roulette."],
             ].map(([t, d]) => (
-              <div key={t} className="flex gap-3.5 rounded-xl border border-[rgba(15,27,45,0.12)] bg-[var(--color-surface1)] p-5">
-                <div className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[rgba(37,99,235,0.12)]">
-                  <Check className="h-[17px] w-[17px] text-patina" />
+              <div key={t} className="bcn-card group flex gap-4 p-5">
+                <div className="icon-chip h-10 w-10 shrink-0 transition-transform duration-300 group-hover:scale-105">
+                  <Check className="h-[18px] w-[18px] text-patina" />
                 </div>
                 <div>
                   <div className="text-[15.5px] font-semibold">{t}</div>
