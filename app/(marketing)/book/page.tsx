@@ -71,11 +71,11 @@ export default function BookPage() {
           <p className="mt-5 flex items-center justify-center gap-2 text-sm text-ink-muted">
             Booking not loading? Call us directly at
             <a
-              href="tel:+17327377680"
+              href="tel:+18778775692"
               className="inline-flex items-center gap-1.5 font-mono text-ink transition-colors hover:text-patina-hot"
             >
               <Phone className="h-4 w-4 text-patina" />
-              (732) 737-7680
+              (877) 877-5692
             </a>
           </p>
         </div>

@@ -281,7 +281,7 @@ export default function BeaconThemePreview() {
                   }}
                 >
                   <Phone className="h-3.5 w-3.5" style={{ color: PATINA }} />
-                  (732) 737-7680
+                  (877) 877-5692
                 </a>
               </div>
             </div>

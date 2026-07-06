@@ -252,7 +252,7 @@ export default function IronwoodThemePreview() {
                   style={{ color: PAPER }}
                 >
                   <Phone className="h-3.5 w-3.5" style={{ color: BRASS }} />
-                  (732) 737-7680
+                  (877) 877-5692
                 </a>
               </div>
             </div>
@@ -695,7 +695,7 @@ export default function IronwoodThemePreview() {
             {
               heading: "Contact",
               items: [
-                "(732) 737-7680",
+                "(877) 877-5692",
                 "matt@shielded.solutions",
                 "Portland, OR",
               ],
