@@ -172,24 +172,28 @@ export default function HomePage() {
             actually talk to each other.
           </p>
         </div>
-        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-[rgba(15,27,45,0.12)] bg-[rgba(15,27,45,0.12)] sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((s) => (
             <Link
               key={s.n}
               href={s.href}
-              className="bcn-hover-card group relative bg-[var(--color-surface1)] p-9 transition-colors"
+              className="bcn-card group relative overflow-hidden p-7"
             >
-              <div className="flex items-start justify-between">
-                <s.icon className="h-7 w-7 text-patina" strokeWidth={1.5} />
+              <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-patina/10 opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100" />
+              <div className="relative flex items-start justify-between">
+                <div className="icon-chip h-12 w-12 transition-transform duration-300 group-hover:scale-105">
+                  <s.icon className="h-6 w-6 text-patina" strokeWidth={1.5} />
+                </div>
                 <span className="font-mono text-[13px] text-ink-faint">{s.n}</span>
               </div>
-              <h3 className="mt-6 flex items-center gap-1.5 text-xl font-semibold">
+              <h3 className="relative mt-6 flex items-center gap-1.5 text-xl font-semibold">
                 {s.title}
-                <ArrowUpRight className="h-4 w-4 text-patina opacity-0 transition-opacity group-hover:opacity-100" />
+                <ArrowUpRight className="h-4 w-4 -translate-x-1 text-patina opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
               </h3>
-              <p className="mt-2.5 text-[14.5px] leading-relaxed text-ink-muted">
+              <p className="relative mt-2.5 text-[14.5px] leading-relaxed text-ink-muted">
                 {s.blurb}
               </p>
+              <div className="relative mt-6 h-px w-10 bg-patina/40 transition-all duration-300 group-hover:w-20" />
             </Link>
           ))}
         </div>
