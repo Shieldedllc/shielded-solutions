@@ -22,8 +22,8 @@ export const metadata: Metadata = {
     "Professional fire alarm, intrusion detection, access control, surveillance, networking, and communication systems. Licensed technicians serving Western Oregon and Southern Washington homes and businesses.",
 };
 
-const PHONE = "(732) 737-7680";
-const TEL = "tel:+17327377680";
+const PHONE = "(877) 877-5692";
+const TEL = "tel:+18778775692";
 const BOOK = "/book";
 
 const services = [
@@ -48,7 +48,7 @@ const jsonLd = {
   description:
     "Licensed security professionals providing fire alarm, intrusion detection, access control, surveillance, networking, and communication systems for homes and businesses across Western Oregon and Southern Washington.",
   url: "https://shielded.solutions",
-  telephone: "+17327377680",
+  telephone: "+18778775692",
   email: "customerservice@shielded.solutions",
   priceRange: "$$",
   address: {

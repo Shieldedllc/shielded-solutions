@@ -82,8 +82,8 @@ export default function PrivacyPage() {
                 customerservice@shielded.solutions
               </a>{" "}
               or call{" "}
-              <a className="text-patina underline hover:text-patina-hot" href="tel:+17327377680">
-                (732) 737-7680
+              <a className="text-patina underline hover:text-patina-hot" href="tel:+18778775692">
+                (877) 877-5692
               </a>
               .
             </p>

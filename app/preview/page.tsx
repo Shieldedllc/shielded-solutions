@@ -33,8 +33,8 @@ const HAIR_HOT = "rgba(90,166,214,0.22)";
 const FONT = "var(--font-geist), system-ui, sans-serif";
 const MONO = "var(--font-geist-mono), ui-monospace, monospace";
 
-const PHONE = "(732) 737-7680";
-const TEL = "tel:+17327377680";
+const PHONE = "(877) 877-5692";
+const TEL = "tel:+18778775692";
 const BOOK = "https://cal.com/shielded-solutions-c9lhtw/assessment";
 
 const services = [

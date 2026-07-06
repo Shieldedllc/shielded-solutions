@@ -263,7 +263,7 @@ export default function ShieldThemePreview() {
                 style={{ borderColor: HAIRLINE, color: INK }}
               >
                 <Phone className="h-3.5 w-3.5" style={{ color: ACCENT }} />
-                (732) 737-7680
+                (877) 877-5692
               </a>
             </div>
           </div>

@@ -13,8 +13,8 @@ const navLinks = [
   { label: "Contact", href: "/contact" },
 ];
 
-const PHONE = "(732) 737-7680";
-const TEL = "tel:+17327377680";
+const PHONE = "(877) 877-5692";
+const TEL = "tel:+18778775692";
 
 type HeaderClientProps = {
   isSignedIn: boolean;

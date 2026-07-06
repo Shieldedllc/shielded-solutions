@@ -51,10 +51,10 @@ export default function ContactPage() {
                 <div>
                   <p className="font-semibold text-ink">Phone</p>
                   <a
-                    href="tel:+17327377680"
+                    href="tel:+18778775692"
                     className="font-mono text-ink transition-colors hover:text-patina-hot"
                   >
-                    (732) 737-7680
+                    (877) 877-5692
                   </a>
                 </div>
               </div>
